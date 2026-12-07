@@ -42,7 +42,7 @@ class WebProductsTests(unittest.TestCase):
         prefix={'launcher':'launcher','writer':'writer','cell':'cells','plate':'plate'}[product]
         tag=prefix+('-web-v' if legacy else '-v')+version
         identity=dict(product=product,productName={'writer':'Writer','cell':'Cells','launcher':'Launcher','plate':'Plate'}[product],repository=repo,version=version,tag=tag,commit='a'*40,
-            sdk="10.0.403",workload="10.0.114/10.0.100",workloadSet=["10.0.403", ""],runtimeMode=web.artifact.MODE,publishTrimmed=True,runAotCompilation=False,dirty=False,verificationOnly=False)
+            sdk="10.0.403",workload="10.0.114/10.0.100",workloadSet=["10.0.403", ""],runtimeMode=web.artifact.MODE,publishTrimmed=True,runAotCompilation=True,dirty=False,verificationOnly=False)
         meta=web.artifact.pack(source,self.root/('release-'+str(release_id)),identity)
         archive=meta.parent/json.loads(meta.read_text())['archive']
         assets=[dict(id=release_id*10+i,name=p.name,size=p.stat().st_size) for i,p in enumerate((meta,archive))]
@@ -140,6 +140,23 @@ class WebProductsTests(unittest.TestCase):
         release,data=self.fixture()
         with patch.object(web,'asset_bytes',side_effect=lambda repo,a:data[a['id']]),patch.object(web,'source_commit',return_value='b'*40):
             with self.assertRaises(ValueError):web.install(web.PRODUCTS['writer'][0],'writer',release,self.out,self.root/'cache')
+
+    def test_site_retains_legacy_interpreter_release_and_promotes_new_aot_release(self):
+        old,old_data=self.fixture(version='0.1.0-preview.1',release_id=1)
+        old_meta_asset=old['assets'][0]
+        old_meta=json.loads(old_data[old_meta_asset['id']])
+        old_meta['runtimeMode']='trimmed-interpreter'
+        old_meta['runAotCompilation']=False
+        old_data[old_meta_asset['id']]=json.dumps(old_meta).encode()
+        old_meta_asset['size']=len(old_data[old_meta_asset['id']])
+        new,new_data=self.fixture(version='0.2.0-preview.1',release_id=2)
+        data={**old_data,**new_data}
+        with patch.object(web,'releases',side_effect=lambda repo:[new,old] if repo.endswith('Broiler.Writer') else []),patch.object(web,'asset_bytes',side_effect=lambda repo,a:data[a['id']]),patch.object(web,'source_commit',return_value='a'*40):
+            ledger=web.resolve(self.out)
+        self.assertEqual(ledger['products'][0]['version'],'0.2.0-preview.1')
+        self.assertEqual(ledger['products'][0]['runtimeMode'],'trimmed-aot')
+        self.assertEqual([h['runtimeMode'] for h in ledger['history']],['trimmed-aot','trimmed-interpreter'])
+        web.verify(self.out)
 
 
 if __name__=='__main__':unittest.main()
