@@ -1,6 +1,6 @@
 # broiler-platform.github.io
 
-The public website for [Broiler](https://github.com/Broiler-Platform/Broiler) â€” an open-source
+The public website for [Broiler](https://github.com/Broiler-Platform/Broiler) an open-source
 browser, word processor, viewer, code editor, mail app and spreadsheet built on one platform
 written from scratch in .NET. Broiler stands for Browser and Office in Intermediate Language with Enhance Reliability.
 
