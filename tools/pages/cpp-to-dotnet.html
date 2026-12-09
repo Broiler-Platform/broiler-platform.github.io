@@ -1,0 +1,206 @@
+{"title": "From C/C++ to .NET — Broiler", "desc": "From C/C++ to .NET, NativeAOT, and how the plan for a single browser grew into a full software platform.", "nav": "cpp-to-dotnet"}
+---
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Technology &amp; Origins</span>
+    <h1>From C/C++ to .NET</h1>
+    <p class="lede">
+      A somewhat difficult relationship, NativeAOT — and how the plan for a single browser grew
+      into a full software platform.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="doc">
+      <div class="doc-body">
+
+<h2 id="schwierige-beziehung">From C/C++ to .NET — a somewhat difficult relationship</h2>
+
+<p>
+  My original developer world consisted mainly of C and C++.
+</p>
+
+<p>
+  I liked the control over my programs, the comparatively small executables, and the ability to
+  develop software very close to the operating system.
+</p>
+
+<p>
+  When Microsoft introduced the .NET Framework, I was therefore anything but enthusiastic at
+  first.
+</p>
+
+<p>
+  On the contrary: at the beginning I had very little use for it. ;-)
+</p>
+
+<p>
+  The framework seemed huge and unnecessarily complex to me. By .NET Framework 3.5 at the
+  latest, whose full installer could run to several hundred megabytes, I wondered why
+  comparatively small applications needed such an extensive runtime environment.
+</p>
+
+<p>
+  Added to that was the perceived startup speed.
+</p>
+
+<p>
+  While my C/C++ programs started practically instantaneously, some .NET applications took
+  noticeably longer.
+</p>
+
+<p>
+  To be fair, though, I have to admit that on Windows I liked to link both the C Runtime and
+  the Microsoft Foundation Classes (MFC) statically. So the starting conditions weren’t quite
+  comparable. ;-)
+</p>
+
+<p>
+  An acquaintance with whom I regularly met for joint coding sessions, by contrast, was
+  decidedly enthusiastic about .NET.
+</p>
+
+<p>
+  So the topic never quite let me go.
+</p>
+
+<p>
+  The real entry eventually came through my work. Starting around 2010, I worked increasingly
+  with C# and .NET and came to appreciate the platform’s advantages more and more.
+</p>
+
+<p>
+  Still, a certain longing for the simplicity and speed of native applications remained.
+</p>
+
+<h2 id="nativeaot">NativeAOT — when the circle slowly closed</h2>
+
+<p>
+  The decisive turning point for me came with <strong>NativeAOT</strong>.
+</p>
+
+<p>
+  Suddenly I could develop applications with C# and .NET that were compiled directly into native
+  machine code and no longer required a separately installed .NET runtime.
+</p>
+
+<p>
+  And the astonishing part was: for suitable applications, the difference compared to equivalent
+  C/C++ programs in startup speed and resource usage was barely noticeable anymore.
+</p>
+
+<p>
+  For the first time, .NET connected two worlds for me that I had long regarded as opposites.
+</p>
+
+<p>
+  The productivity, type safety, and capabilities of a modern managed platform on the one hand.
+</p>
+
+<p>
+  And the direct execution of native programs on the other.
+</p>
+
+<p>
+  However, there was a catch.
+</p>
+
+<p>
+  Of all things, the established Windows UI frameworks WinForms and WPF did not support
+  NativeAOT.
+</p>
+
+<p>
+  For a complete graphical application, I was therefore still missing a crucial building block.
+</p>
+
+<p>
+  So eventually the idea arose to develop a dedicated, as-independent-as-possible component for
+  that as well.
+</p>
+
+<p>
+  What originally began as a technical limitation later became one of Broiler’s core ideas: as
+  few mandatory dependencies as possible and a platform whose parts can be combined flexibly.
+</p>
+
+<h2 id="nur-einen-browser">I actually just wanted to build a browser ...</h2>
+
+<p>
+  The original plan was surprisingly straightforward.
+</p>
+
+<p>
+  I wanted to connect an HTML renderer, the JavaScript engine YantraJS, and WPF.
+</p>
+
+<p class="pullout">
+  HTML renderer + YantraJS + WPF = Broiler Browser.
+</p>
+
+<p>
+  At least in theory. ;-)
+</p>
+
+<p>
+  During development, however, it became apparent time and again that existing components did
+  not quite fit the requirements I had set for myself in the meantime.
+</p>
+
+<p>
+  A limitation here, a dependency there, missing features elsewhere, or architectural decisions
+  that were hard to reconcile with what I had in mind.
+</p>
+
+<p>
+  So I began replacing individual parts.
+</p>
+
+<p>
+  Then more of them.
+</p>
+
+<p>
+  And eventually I realized that practically nothing was left of the three original building
+  blocks.
+</p>
+
+<p>
+  Instead, dedicated components emerged for HTML, CSS, layout, JavaScript, graphics, input
+  handling, and user interfaces.
+</p>
+
+<p>
+  And because many of these technologies can also be used for other applications, it naturally
+  did not stop at a browser.
+</p>
+
+<p>
+  Office applications, document formats, and numerous other components were added.
+</p>
+
+<p>
+  What began as a fairly small undertaking gradually turned into a complete software platform.
+</p>
+
+<p class="pullout">
+  I actually just wanted to build a browser. Today, among other things, I am developing the
+  technologies on which that browser can be built in the first place.
+</p>
+
+<p>
+  Sometimes projects just turn out a little differently than planned. :-)
+</p>
+
+<div class="pager">
+  <a href="/story.html"><span class="dir">Previous</span><span class="ttl">The story behind Broiler</span></a>
+  <a class="next" href="/status.html"><span class="dir">Next</span><span class="ttl">Where it stands</span></a>
+</div>
+
+      </div>
+      <aside class="toc" data-toc aria-label="On this page"><p class="toc-title">On this page</p></aside>
+    </div>
+  </div>
+</section>

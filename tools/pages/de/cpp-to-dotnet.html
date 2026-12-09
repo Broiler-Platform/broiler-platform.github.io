@@ -1,0 +1,213 @@
+{"title": "Von C/C++ zu .NET — Broiler", "desc": "Von C/C++ zu .NET, NativeAOT und wie aus der Idee für einen Browser eine ganze Softwareplattform wurde.", "nav": "cpp-to-dotnet"}
+---
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Technik &amp; Entstehung</span>
+    <h1>Von C/C++ zu .NET</h1>
+    <p class="lede">
+      Eine etwas schwierige Beziehung, NativeAOT – und wie aus dem Plan für einen einzelnen Browser
+      eine ganze Softwareplattform wurde.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="doc">
+      <div class="doc-body">
+
+<h2 id="schwierige-beziehung">Von C/C++ zu .NET – eine etwas schwierige Beziehung</h2>
+
+<p>
+  Meine ursprüngliche Entwicklerwelt bestand vor allem aus C und C++.
+</p>
+
+<p>
+  Ich mochte die Kontrolle über meine Programme, die vergleichsweise kleinen ausführbaren Dateien
+  und die Möglichkeit, Software sehr nah am Betriebssystem zu entwickeln.
+</p>
+
+<p>
+  Als Microsoft das .NET Framework vorstellte, war ich deshalb zunächst alles andere als
+  begeistert.
+</p>
+
+<p>
+  Im Gegenteil: Ich konnte damit anfangs herzlich wenig anfangen. ;-)
+</p>
+
+<p>
+  Das Framework wirkte auf mich riesig und unnötig komplex. Spätestens bei .NET Framework 3.5,
+  dessen vollständiges Installationspaket mehrere hundert Megabyte umfassen konnte, fragte ich
+  mich, warum man für vergleichsweise kleine Anwendungen eine derart umfangreiche Laufzeitumgebung
+  benötigte.
+</p>
+
+<p>
+  Hinzu kam die gefühlte Startgeschwindigkeit.
+</p>
+
+<p>
+  Während meine C/C++-Programme praktisch sofort starteten, ließen sich manche .NET-Anwendungen
+  deutlich mehr Zeit.
+</p>
+
+<p>
+  Fairerweise muss ich allerdings zugeben, dass ich unter Windows sowohl die C Runtime als auch
+  die Microsoft Foundation Classes (MFC) gerne statisch eingebunden habe. Ganz vergleichbar waren
+  die Voraussetzungen also nicht. ;-)
+</p>
+
+<p>
+  Ein Bekannter, mit dem ich mich regelmäßig zu gemeinsamen Entwicklungssessions traf, war dagegen
+  ausgesprochen begeistert von .NET.
+</p>
+
+<p>
+  So ganz ließ mich das Thema deshalb nie los.
+</p>
+
+<p>
+  Der eigentliche Einstieg kam schließlich über meinen Beruf. Etwa ab 2010 arbeitete ich zunehmend
+  mit C# und .NET und lernte die Vorteile der Plattform immer mehr zu schätzen.
+</p>
+
+<p>
+  Trotzdem blieb eine gewisse Sehnsucht nach der Einfachheit und Geschwindigkeit nativer
+  Anwendungen.
+</p>
+
+<h2 id="nativeaot">NativeAOT – als sich der Kreis langsam schloss</h2>
+
+<p>
+  Der entscheidende Wendepunkt kam für mich mit <strong>NativeAOT</strong>.
+</p>
+
+<p>
+  Plötzlich konnte ich Anwendungen mit C# und .NET entwickeln, die direkt in nativen
+  Maschinencode übersetzt wurden und keine separat installierte .NET-Laufzeitumgebung mehr
+  benötigten.
+</p>
+
+<p>
+  Und das Erstaunliche daran war: Bei geeigneten Anwendungen war der Unterschied zu vergleichbaren
+  C/C++-Programmen hinsichtlich Startgeschwindigkeit und Ressourcenverbrauch kaum noch
+  wahrnehmbar.
+</p>
+
+<p>
+  Damit verband .NET für mich erstmals zwei Welten, die ich lange als Gegensätze betrachtet hatte.
+</p>
+
+<p>
+  Die Produktivität, Typsicherheit und Möglichkeiten einer modernen Managed-Plattform auf der
+  einen Seite.
+</p>
+
+<p>
+  Und die unmittelbare Ausführung nativer Programme auf der anderen.
+</p>
+
+<p>
+  Allerdings gab es einen Haken.
+</p>
+
+<p>
+  Ausgerechnet die etablierten Windows-Oberflächenframeworks WinForms und WPF unterstützten
+  NativeAOT nicht.
+</p>
+
+<p>
+  Für eine vollständige grafische Anwendung fehlte mir damit noch ein entscheidender Baustein.
+</p>
+
+<p>
+  Also entstand irgendwann die Idee, auch dafür eine eigene, möglichst unabhängige Komponente zu
+  entwickeln.
+</p>
+
+<p>
+  Was ursprünglich als technische Einschränkung begann, wurde später zu einem der Grundgedanken
+  von Broiler: möglichst wenige zwingende Abhängigkeiten und eine Plattform, deren Bestandteile
+  sich flexibel kombinieren lassen.
+</p>
+
+<h2 id="nur-einen-browser">Eigentlich wollte ich doch nur einen Browser bauen ...</h2>
+
+<p>
+  Der ursprüngliche Plan war erstaunlich überschaubar.
+</p>
+
+<p>
+  Ich wollte einen HTML-Renderer, die JavaScript-Engine YantraJS und WPF miteinander verbinden.
+</p>
+
+<p class="pullout">
+  HTML-Renderer + YantraJS + WPF = Broiler Browser.
+</p>
+
+<p>
+  So zumindest die Theorie. ;-)
+</p>
+
+<p>
+  Doch während der Entwicklung zeigte sich immer wieder, dass vorhandene Komponenten nicht ganz
+  zu den Anforderungen passten, die ich mir inzwischen gesetzt hatte.
+</p>
+
+<p>
+  Hier eine Einschränkung, dort eine Abhängigkeit, an anderer Stelle fehlende Funktionen oder
+  Architekturentscheidungen, die sich nur schwer mit meinen Vorstellungen vereinbaren ließen.
+</p>
+
+<p>
+  Also begann ich, einzelne Teile zu ersetzen.
+</p>
+
+<p>
+  Dann weitere.
+</p>
+
+<p>
+  Und irgendwann stellte ich fest, dass von den drei ursprünglichen Bausteinen praktisch nichts
+  mehr übrig geblieben war.
+</p>
+
+<p>
+  Stattdessen entstanden eigene Komponenten für HTML, CSS, Layout, JavaScript, Grafik,
+  Eingabeverarbeitung und Benutzeroberflächen.
+</p>
+
+<p>
+  Und weil sich viele dieser Technologien auch für andere Anwendungen verwenden lassen, blieb es
+  natürlich nicht bei einem Browser.
+</p>
+
+<p>
+  Es kamen Office-Anwendungen, Dokumentenformate und zahlreiche weitere Komponenten hinzu.
+</p>
+
+<p>
+  Aus einem ursprünglich recht kleinen Vorhaben wurde nach und nach eine vollständige
+  Softwareplattform.
+</p>
+
+<p class="pullout">
+  Eigentlich wollte ich nur einen Browser bauen. Heute entwickle ich unter anderem die
+  Technologien, auf denen dieser Browser überhaupt erst aufbauen kann.
+</p>
+
+<p>
+  Manchmal entwickeln sich Projekte eben etwas anders als geplant. :-)
+</p>
+
+<div class="pager">
+  <a href="/de/story.html"><span class="dir">Zurück</span><span class="ttl">Die Geschichte hinter Broiler</span></a>
+  <a class="next" href="/de/status.html"><span class="dir">Weiter</span><span class="ttl">Entwicklungsstand</span></a>
+</div>
+
+      </div>
+      <aside class="toc" data-toc aria-label="Auf dieser Seite"><p class="toc-title">Auf dieser Seite</p></aside>
+    </div>
+  </div>
+</section>
