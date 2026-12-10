@@ -42,6 +42,28 @@
       });
     }
 
+    Array.prototype.forEach.call(document.querySelectorAll('.nav-group'), function (group) {
+      var btn = group.querySelector('[data-sub-toggle]');
+      if (!btn) return;
+      btn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        var open = group.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (ev) {
+        if (!group.contains(ev.target)) {
+          group.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') {
+          group.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+
     /* ---------- Copy buttons ---------- */
     Array.prototype.forEach.call(document.querySelectorAll('.code'), function (block) {
       var pre = block.querySelector('pre');

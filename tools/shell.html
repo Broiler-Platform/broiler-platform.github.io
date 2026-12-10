@@ -29,9 +29,17 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="/applications.html" data-nav="apps">Apps</a>
-      <a href="/about.html" data-nav="about">About</a>
-      <a href="/story.html" data-nav="story">Story Part I</a>
-      <a href="/cpp-to-dotnet.html" data-nav="cpp-to-dotnet">Story Part II</a>
+      <div class="nav-group">
+        <a href="/about.html" data-nav="about">About</a>
+        <button class="nav-sub-toggle" data-sub-toggle type="button" aria-expanded="false" aria-label="About sub-contents">
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-sub">
+          <a href="/about.html">About Broiler</a>
+          <a href="/story.html" data-nav="story">Story Part I: Story behind Broiler</a>
+          <a href="/cpp-to-dotnet.html" data-nav="cpp-to-dotnet">Story Part II: From C/C++ to .NET</a>
+        </div>
+      </div>
       <a href="/status.html" data-nav="status">Status</a>
       <a href="/developers.html" data-nav="developers">Developers</a>
     </nav>
@@ -62,7 +70,7 @@
           Broiler
         </a>
         <p>
-          A browser, a word processor, a viewer, a code editor, a mail app and a spreadsheet, all built on
+          A browser, a word processor, a viewer, a mail app and a spreadsheet, all built on
           one open-source platform written from scratch in .NET. An early preview — free
           software, and not finished yet.
         </p>
@@ -73,7 +81,7 @@
           <li><a href="/applications/browser.html">Broiler Browser</a></li>
           <li><a href="/applications/writer.html">Broiler Writer</a></li>
           <li><a href="/applications/plate.html">Broiler Plate</a></li>
-          <li><a href="/applications/code.html">Broiler Code</a></li>
+
           <li><a href="/applications/mail.html">Broiler Mail</a></li>
           <li><a href="/applications/cells.html">Broiler Cells</a></li>
         </ul>
@@ -81,9 +89,13 @@
       <div>
         <h4>The project</h4>
         <ul>
-          <li><a href="/about.html">About Broiler</a></li>
-          <li><a href="/story.html">Story Part I: Story behind Broiler</a></li>
-          <li><a href="/cpp-to-dotnet.html">Story Part II: From C/C++ to .NET</a></li>
+          <li>
+            <a href="/about.html">About Broiler</a>
+            <ul class="footer-sub">
+              <li><a href="/story.html">Story Part I: Story behind Broiler</a></li>
+              <li><a href="/cpp-to-dotnet.html">Story Part II: From C/C++ to .NET</a></li>
+            </ul>
+          </li>
           <li><a href="/status.html">Where it stands</a></li>
           <li><a href="/security.html">Safety &amp; limits</a></li>
           <li><a href="https://github.com/sponsors/MaiRat">Sponsor</a></li>

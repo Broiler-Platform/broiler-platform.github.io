@@ -121,7 +121,7 @@
   <tbody>
     <tr>
       <td><strong>Windows</strong></td>
-      <td>The most complete version: hardware-accelerated drawing, real system windows for dialogs, and PDF reading. Compiles to <strong>a single 9.2&nbsp;MB file</strong> that runs with no .NET installed.</td>
+      <td>The most complete version: hardware-accelerated drawing, real system windows for dialogs, and PDF reading. NativeAOT build that runs with no .NET installed (<strong>9&nbsp;MB download, 21&nbsp;MB executable, 30&nbsp;MB private working set</strong> after start on Windows&nbsp;11).</td>
     </tr>
     <tr>
       <td><strong>Linux</strong></td>
@@ -137,6 +137,27 @@
     </tr>
   </tbody>
 </table>
+</div>
+
+<h2 id="footprint">Footprint &amp; resources</h2>
+
+<p>
+  Measured on <strong>Windows&nbsp;11 (NativeAOT)</strong> — no separate .NET runtime required:
+</p>
+
+<div class="stats" style="margin:1.2rem 0 1.8rem">
+  <div class="stat">
+    <span class="stat-num accent">9&nbsp;MB</span>
+    <span class="stat-label">Download size</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">21&nbsp;MB</span>
+    <span class="stat-label">Executable size</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">30&nbsp;MB</span>
+    <span class="stat-label">Private working set (own RAM) after start</span>
+  </div>
 </div>
 
 <h2 id="safety">Your documents</h2>
@@ -171,7 +192,7 @@
   <table>
     <thead><tr><th>Download</th><th>What it is</th></tr></thead>
     <tbody>
-      <tr><td><strong>Windows</strong> <code>…-win-x64.zip</code></td><td>One program file, about 5&nbsp;MB zipped. Unzip and run it; nothing to install. <strong>Not code-signed</strong>, so Windows SmartScreen may warn you before the first start.</td></tr>
+      <tr><td><strong>Windows</strong> <code>…-win-x64.zip</code></td><td>NativeAOT single-file executable — 9&nbsp;MB download, 21&nbsp;MB executable, 30&nbsp;MB private working set (own RAM) after start on Windows&nbsp;11. Unzip and run it; nothing to install. <strong>Not code-signed</strong>, so Windows SmartScreen may warn you before the first start.</td></tr>
       <tr><td><strong>Linux</strong> <code>…-linux-x64.zip</code></td><td>One program file for X11, about 6&nbsp;MB zipped. Also not code-signed.</td></tr>
       <tr><td><strong>Android</strong> <code>…-arm64.apk</code></td><td>Installed by hand (sideloaded). Signed with the Broiler release key, whose fingerprint the release notes quote. Emulator-tested only.</td></tr>
     </tbody>

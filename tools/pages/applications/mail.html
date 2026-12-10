@@ -1,4 +1,4 @@
-{"title": "Broiler Mail — a small mail app, in development", "desc": "Broiler Mail is a mail app for one account, on Windows and in development for Android: receive and read mail over IMAP, formatted mail included, and — in the version now being finished — write and send it. Unsigned test builds only.", "nav": "apps"}
+{"title": "Broiler Mail — a small mail app in preview", "desc": "Broiler Mail is a mail app for one account on Windows and Android: receive and read mail over IMAP, render formatted mail, and write and send replies over encrypted connections.", "nav": "apps"}
 ---
 <section class="app-head">
   <div class="wrap">
@@ -9,13 +9,13 @@
         <h1>Broiler Mail</h1>
         <p class="lede">
           A small, straightforward mail app for one account, built on the same toolkit as the
-          other Broiler apps. It receives and reads mail today, formatted messages included;
-          sending is the version being finished now.
+          other Broiler apps. It receives and reads mail over IMAP, renders formatted messages,
+          and supports composing, replying and sending over encrypted connections.
         </p>
         <div class="tag-row" style="margin-top:1.2rem;margin-bottom:0">
           <span class="plat on">Windows</span>
           <span class="plat on">Android</span>
-          <span class="pill pill-pending">In development</span>
+          <span class="pill pill-preview">Preview</span>
         </div>
       </div>
     </div>
@@ -43,19 +43,18 @@
   <li>Light, dark or system theme, a keyboard shortcut for every tab, and clipboard support</li>
 </ul>
 
-<h3 id="v2">Being built now: sending</h3>
+<h3 id="v2">Writing, replying and formatted mail</h3>
 
 <p>
-  The second version adds writing mail: a plain-text editor with Reply, Reply all and Forward,
-  sending over an encrypted connection to your provider, and a draft that is saved on your
-  machine and comes back if the app closes. That code has landed, but it has only been checked
-  against test servers the project controls — not against a real mail provider yet.
+  Mail includes a plain-text editor with Reply, Reply all and Forward, sending over an
+  encrypted connection to your provider, and a draft that is saved on your machine and comes
+  back if the app closes. Sending has been checked against test servers the project controls;
+  live testing against public mail providers is still pending.
 </p>
 
 <p>
-  The same version adds a preview of formatted (HTML) email, drawn by Broiler's own renderer.
-  Running that renderer in a separate, locked-down process is still an open release
-  condition.
+  It also renders formatted (HTML) email using Broiler's own renderer. Running that renderer
+  in a separate, locked-down process remains an open hardening step before a final release.
 </p>
 
 <h2 id="doesnt">What it doesn't do yet</h2>
@@ -96,13 +95,12 @@
 <h2 id="get">Getting it</h2>
 
 <div class="status-band">
-  <h3>No download</h3>
+  <h3>Preview builds — not yet code-signed</h3>
   <p style="margin-bottom:0">
-    Nothing has been released for everyday use. The repository's automated builds produce
-    unsigned test packages for Windows (x64 and ARM64) and Android, and a draft release is not a
-    download. If you can build .NET software, the
-    <a href="https://github.com/Broiler-Platform/Broiler.Mail">repository</a> explains how — including
-    a demo mode that shows the whole app with made-up messages and no account at all.
+    Broiler Mail is in a working preview state. Automated builds produce unsigned preview
+    packages for Windows (x64 and ARM64) and Android; you can also build directly from the
+    <a href="https://github.com/Broiler-Platform/Broiler.Mail">repository</a> — including
+    a demo mode that shows the whole app with sample messages and no account at all.
   </p>
 </div>
 
@@ -124,7 +122,7 @@
 </div>
 
 <div class="pager">
-  <a href="/applications/code.html"><span class="dir">Previous</span><span class="ttl">Broiler Code</span></a>
+  <a href="/applications/plate.html"><span class="dir">Previous</span><span class="ttl">Broiler Plate</span></a>
   <a class="next" href="/applications/cells.html"><span class="dir">Next</span><span class="ttl">Broiler Cells</span></a>
 </div>
 

@@ -5,9 +5,9 @@
     <span class="eyebrow">Status</span>
     <h1>Where Broiler actually stands</h1>
     <p class="lede">
-      Early preview. The apps run and do real work, and three of them can now be downloaded as
-      previews — but nothing here should be trusted with anything that matters. This page says
-      why, in detail, without the usual softening.
+      Early preview. The main apps run and do real work, with downloadable previews and
+      automated preview builds — but nothing here should be trusted with anything that matters.
+      This page says why, in detail, without the usual softening.
     </p>
   </div>
 </section>
@@ -53,16 +53,10 @@
         <td><span class="pill pill-pending">Pending · summary only</span></td>
       </tr>
       <tr>
-        <td><strong>Code</strong></td>
-        <td>Nothing. Its automated build has been failing since 17 Sep.</td>
-        <td>—</td>
-        <td><span class="pill pill-pending">Pending · 0 of 1,499</span></td>
-      </tr>
-      <tr>
         <td><strong>Mail</strong></td>
-        <td>Nothing for everyday use. Its automated builds make unsigned test packages for Windows and Android.</td>
+        <td>Preview state — automated builds for Windows and Android (<a href="/applications/mail.html#get">details</a>).</td>
         <td><strong>No</strong></td>
-        <td><span class="pill pill-pending">Pending</span></td>
+        <td><span class="pill pill-pending">Pending · 0 of 420</span></td>
       </tr>
       <tr>
         <td><strong>Cells</strong></td>
@@ -92,7 +86,7 @@
 </div>
 
 <div class="progress-row">
-  <div class="stage done"><b>Done</b><span>Apps that build and run on their supported systems; first preview downloads of the Browser, Writer, Plate and Cells</span></div>
+  <div class="stage done"><b>Done</b><span>Apps that build and run on their supported systems; preview builds of Browser, Writer, Plate, Mail and Cells</span></div>
   <div class="stage now"><b>In progress</b><span>Human review of the code</span></div>
   <div class="stage"><b>Next</b><span>Releases that have passed review, built reproducibly and signed</span></div>
   <div class="stage"><b>Later</b><span>Automatic updates, native installers, a stable 1.0</span></div>
@@ -139,22 +133,6 @@
   </div>
   <div>
     <h3 style="margin-top:0">
-      <img src="/assets/img/app-code.png" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:.4rem">
-      Code
-    </h3>
-    <ul class="does" style="grid-template-columns:1fr">
-      <li>Open a folder or solution; browse and edit files</li>
-      <li>C# syntax colouring, and live errors and warnings</li>
-      <li>A Problems list you can click through</li>
-      <li>Build, rebuild, publish, cancel</li>
-      <li>A review pane that records what has been read, per file or per declaration</li>
-      <li class="no">C# only — no other languages, no extensions marketplace</li>
-      <li class="no">No debugger</li>
-      <li class="no">Its current source does not build in the project's automation</li>
-    </ul>
-  </div>
-  <div>
-    <h3 style="margin-top:0">
       <img src="/assets/img/app-plate.png" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:.4rem">
       Plate
     </h3>
@@ -176,7 +154,8 @@
     <ul class="does" style="grid-template-columns:1fr">
       <li>One IMAP account, password kept in Windows Credential Manager</li>
       <li>Receive and read mail, with a preview of formatted (HTML) mail</li>
-      <li>Writing, replying and sending — tested only against the project's own test servers</li>
+      <li>Writing, replying and sending — checked against test servers</li>
+      <li>Preview state on Windows and Android</li>
       <li class="no">No attachments, folders or search</li>
       <li class="no">Not tested with any real mail provider; Android newer than Windows, Linux a placeholder</li>
     </ul>

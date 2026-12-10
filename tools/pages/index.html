@@ -1,4 +1,4 @@
-{"title": "Broiler — everyday apps built from scratch, on one open-source platform", "desc": "Broiler is an open-source browser, word processor, document viewer, code editor, mail app and spreadsheet for Windows, Linux and Android, built on one platform written from scratch in .NET. An early preview.", "og_title": "Broiler", "og_desc": "An open-source browser, word processor, viewer, code editor, mail app and spreadsheet, built on one platform written from scratch in .NET. An early preview.", "og_url": "https://broiler-platform.github.io/"}
+{"title": "Broiler — everyday apps built from scratch, on one open-source platform", "desc": "Broiler is an open-source browser, word processor, document viewer, mail app and spreadsheet for Windows, Linux and Android, built on one platform written from scratch in .NET. An early preview.", "og_title": "Broiler", "og_desc": "An open-source browser, word processor, viewer, mail app and spreadsheet, built on one platform written from scratch in .NET. An early preview.", "og_url": "https://broiler-platform.github.io/"}
 ---
 <section class="hero">
   <div class="wrap hero-layout"><div class="hero-copy">
@@ -6,8 +6,8 @@
     <h1>Everyday apps, built from scratch.</h1>
     <p class="lede">
       Broiler is a <strong>web browser</strong>, a <strong>word processor</strong>, a
-      <strong>spreadsheet</strong>, a <strong>document viewer</strong>, a <strong>code editor</strong> and — still in
-      development — a <strong>mail app</strong>, all built on one platform written from the
+      <strong>spreadsheet</strong>, a <strong>document viewer</strong> and a
+      <strong>mail app</strong>, all built on one platform written from the
       ground up in .NET. Same look, same behaviour, whether you run them on Windows, Linux or
       Android.
     </p>
@@ -38,8 +38,8 @@
     <h2 style="margin-top:0">What you can actually run</h2>
     <p class="lede" style="margin-bottom:2rem">
       Real applications, not demos. They share one toolkit, one renderer and one set of file
-      handling — so a habit you learn in one carries into the next. Four of them can now be
-      downloaded as early previews.
+      handling — so a habit you learn in one carries into the next. All five main applications
+      are now in preview.
     </p>
 
     <div class="app-grid">
@@ -81,28 +81,15 @@
         </div>
       </a>
 
-      <a class="app-card" href="/applications/code.html">
-        <img class="app-icon app-artwork" src="/assets/img/app-code.png" alt="" width="56" height="56">
-        <h3>Broiler Code</h3>
-        <p>
-          A C# editor with syntax colouring, live error checking and a build button. It also
-          carries a review workspace that tracks, file by file, what a person has actually
-          read.
-        </p>
-        <div class="platforms">
-          <span class="plat on">Windows</span><span class="plat on">Linux</span>
-        </div>
-      </a>
-
       <a class="app-card" href="/applications/mail.html">
         <img class="app-icon app-artwork" src="/assets/img/app-mail.png" alt="" width="56" height="56">
         <h3>Broiler Mail</h3>
         <p>
-          A small mail app for one account: receive and read your mail, formatted messages
-          included, and write and send it in the version being finished now.
+          A small mail app for one account: receive and read your mail over IMAP, render
+          formatted messages, and write and send replies over encrypted connections.
         </p>
         <div class="platforms">
-          <span class="plat on">Windows</span><span class="plat on">Android</span><span class="pill pill-pending">In development</span>
+          <span class="plat on">Windows</span><span class="plat on">Android</span><span class="pill pill-preview">Preview</span>
         </div>
       </a>
 
@@ -129,17 +116,18 @@
     <div class="split" style="gap:2.5rem">
       <div>
         <p>
-          Broiler is an <strong>early preview</strong>. You can now download preview builds of
+          Broiler is an <strong>early preview</strong>. You can download preview builds of
           the <strong>Browser</strong> and the <strong>Writer</strong> (Windows, Linux and
-          Android), of <strong>Plate</strong> (Windows), and of <strong>Cells</strong> (Windows) from GitHub. They are for trying out, not for real
-          work: the desktop files are not code-signed, and no person has yet reviewed the code
-          behind them — the safety review the project set as its own bar.
+          Android), of <strong>Plate</strong> (Windows and Linux), and of <strong>Cells</strong> (Windows) from GitHub,
+          and <strong>Mail</strong> is in a preview state with automated Windows and Android builds.
+          They are for trying out, not for real work: the desktop files are not code-signed, and
+          no person has yet reviewed the code behind them — the safety review the project set as
+          its own bar.
         </p>
         <p>
-          Code and Mail have no preview yet.
-          If you are a developer you can build them yourself. If you are not, the useful thing
-          to do is try a preview on something that doesn't matter, watch the project — or help
-          fund it.
+          If you are a developer you can also build any of the apps from source. If you are not,
+          the useful thing to do is try a preview on something that doesn't matter, watch the
+          project — or help fund it.
         </p>
         <p>
           <a class="btn" href="/status.html">What works, what doesn't
@@ -149,7 +137,7 @@
       </div>
       <div>
         <div class="progress-row" style="grid-template-columns:1fr;margin-top:0">
-          <div class="stage done"><b>Done</b><span>Apps that build and run on their supported systems; first preview downloads of the Browser, Writer, Plate and Cells</span></div>
+          <div class="stage done"><b>Done</b><span>Apps that build and run on their supported systems; preview builds of Browser, Writer, Plate, Mail and Cells</span></div>
           <div class="stage now"><b>Now</b><span>Human review of the code</span></div>
           <div class="stage"><b>Next</b><span>Reviewed, signed releases you can install with confidence</span></div>
           <div class="stage"><b>Later</b><span>Automatic updates, and a stable 1.0</span></div>
@@ -183,9 +171,9 @@
       <div class="feature">
         <h3>Small and self-contained</h3>
         <p>
-          The desktop Writer compiles to a single 9.2&nbsp;MB file that runs with nothing else
-          installed — no runtime to download first, no folder of 162 files. Its Windows preview
-          download is a 5&nbsp;MB zip.
+          On Windows 11 with NativeAOT, the apps run with no separate .NET runtime installed:
+          Writer is a 9&nbsp;MB download (21&nbsp;MB executable, 30&nbsp;MB private working set after start)
+          and Cells is a 7&nbsp;MB download (17&nbsp;MB executable, 27&nbsp;MB private working set after start).
         </p>
       </div>
       <div class="feature">
@@ -221,7 +209,7 @@
     <h2 style="margin-top:0">Built out of parts, each of which does one job</h2>
     <p class="lede" style="margin-bottom:2rem">
       The apps are assembled from a set of independent building blocks. You never need to think
-      about them — but they are why one browser, one word processor, one spreadsheet and one editor can share so
+      about them — but they are why one browser, one word processor, one viewer, one mail app and one spreadsheet can share so
       much. (Broiler stands for Browser and Office in Intermediate Language with Enhance Reliability; the project mascot is a chicken.)
     </p>
 

@@ -1,11 +1,11 @@
-{"title": "About Broiler — what it is and why it exists", "desc": "What Broiler is in plain language: an open-source browser, word processor, viewer, code editor, mail app and spreadsheet built on one platform written from scratch in .NET, how it is made, and where it came from.", "nav": "about"}
+{"title": "About Broiler — what it is and why it exists", "desc": "What Broiler is in plain language: an open-source browser, word processor, viewer, mail app and spreadsheet built on one platform written from scratch in .NET, how it is made, and where it came from.", "nav": "about"}
 ---
 <section class="page-head">
   <div class="wrap">
     <span class="eyebrow">About</span>
     <h1>What Broiler is</h1>
     <p class="lede">
-      A browser, a word processor, a viewer, a code editor, a mail app and a spreadsheet — plus the platform
+      A browser, a word processor, a viewer, a mail app and a spreadsheet — plus the platform
       underneath them, which is the actual project. Everything is open source, and everything was written from
       scratch rather than wrapped around somebody else's engine.
     </p>
@@ -55,15 +55,10 @@
     <h3>Plate</h3>
     <p>Opens a document or a picture and shows it. The Writer's read-only half.</p>
   </a>
-  <a class="app-card" href="/applications/code.html">
-    <img class="app-icon app-artwork" src="/assets/img/app-code.png" alt="" width="56" height="56">
-    <h3>Code</h3>
-    <p>Edits C#, checks it as you type, builds it — and records what a person has reviewed.</p>
-  </a>
   <a class="app-card" href="/applications/mail.html">
     <img class="app-icon app-artwork" src="/assets/img/app-mail.png" alt="" width="56" height="56">
     <h3>Mail</h3>
-    <p>Receives and reads mail for one account, formatted mail included; sending is being finished. In development.</p>
+    <p>Receives and reads mail over IMAP, renders formatted mail, and composes and sends replies over encrypted connections. Preview.</p>
   </a>
   <a class="app-card" href="/applications/cells.html">
     <img class="app-icon app-artwork" src="/assets/img/app-cells.png" alt="" width="56" height="56">
@@ -92,7 +87,7 @@
 <h3 id="why-shared">One platform, many apps, several kinds of machine</h3>
 
 <p>
-  The word processor, the viewer and the code editor are not separate products that happen to
+  The word processor, the viewer, the mail app and the spreadsheet are not separate products that happen to
   look similar. They are the same application framework with different content in it. That is
   why a dialog behaves identically in each, and why adding a platform means writing a thin
   adapter rather than a new app.
@@ -100,13 +95,13 @@
 
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Runs on</th><th>Browser</th><th>Writer</th><th>Plate</th><th>Code</th><th>Mail</th><th>Cells</th></tr></thead>
+  <thead><tr><th>Runs on</th><th>Browser</th><th>Writer</th><th>Plate</th><th>Mail</th><th>Cells</th></tr></thead>
   <tbody>
-    <tr><td><strong>Windows</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-    <tr><td><strong>Linux</strong></td><td>Yes</td><td>Yes</td><td>—</td><td>Yes</td><td>Planned</td><td>—</td></tr>
-    <tr><td><strong>Android</strong></td><td>Yes — tested on an emulator, not yet on a real phone</td><td>Yes — same</td><td>—</td><td>Planned</td><td>In development</td><td>—</td></tr>
-    <tr><td><strong>Inside a web browser</strong></td><td>—</td><td>Paused</td><td>—</td><td>Experimental</td><td>—</td><td>—</td></tr>
-    <tr><td><strong>macOS</strong></td><td colspan="6">Not yet. It needs work on windowing, graphics, input and Apple's signing process first.</td></tr>
+    <tr><td><strong>Windows</strong></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td><strong>Linux</strong></td><td>Yes</td><td>Yes</td><td>—</td><td>Planned</td><td>—</td></tr>
+    <tr><td><strong>Android</strong></td><td>Yes — tested on an emulator, not yet on a real phone</td><td>Yes — same</td><td>—</td><td>Preview</td><td>—</td></tr>
+    <tr><td><strong>Inside a web browser</strong></td><td>—</td><td>Paused</td><td>—</td><td>—</td><td>Preview</td></tr>
+    <tr><td><strong>macOS</strong></td><td colspan="5">Not yet. It needs work on windowing, graphics, input and Apple's signing process first.</td></tr>
   </tbody>
 </table>
 </div>
@@ -230,9 +225,27 @@
   </div>
 </div>
 
+<h2 id="story">The Broiler story</h2>
+
+<p>
+  How an idea more than twenty years in the making grew into an open-source platform — and why
+  a long-time C and C++ developer eventually built it on .NET and NativeAOT.
+</p>
+
+<div class="grid grid-2" style="margin-bottom:2rem">
+  <a class="card" href="/story.html">
+    <h3>Story Part I: Story behind Broiler</h3>
+    <p>From DOS and Linux From Scratch to Asymptotic Simplicity and HAIRS.</p>
+  </a>
+  <a class="card" href="/cpp-to-dotnet.html">
+    <h3>Story Part II: From C/C++ to .NET</h3>
+    <p>NativeAOT, leaving WinForms and WPF behind, and wanting only to build a browser.</p>
+  </a>
+</div>
+
 <div class="pager">
   <a href="/applications.html"><span class="dir">Previous</span><span class="ttl">The apps</span></a>
-  <a class="next" href="/status.html"><span class="dir">Next</span><span class="ttl">Where it stands</span></a>
+  <a class="next" href="/story.html"><span class="dir">Next</span><span class="ttl">Story Part I: Story behind Broiler</span></a>
 </div>
 
       </div>
