@@ -42,7 +42,7 @@ class WebProductsTests(unittest.TestCase):
         prefix={'launcher':'launcher','writer':'writer','cell':'cells','plate':'plate'}[product]
         tag=prefix+('-web-v' if legacy else '-v')+version
         identity=dict(product=product,productName={'writer':'Writer','cell':'Cells','launcher':'Launcher','plate':'Plate'}[product],repository=repo,version=version,tag=tag,commit='a'*40,
-            sdk="10.0.403",workload="10.0.114/10.0.100",workloadSet=["10.0.403", ""],runtimeMode=web.artifact.MODE,publishTrimmed=True,runAotCompilation=True,dirty=False,verificationOnly=False)
+            sdk="10.0.403",workload="10.0.114/10.0.100",workloadSet="10.0.405.1",runtimeMode=web.artifact.MODE,publishTrimmed=True,runAotCompilation=True,dirty=False,verificationOnly=False)
         meta=web.artifact.pack(source,self.root/('release-'+str(release_id)),identity)
         archive=meta.parent/json.loads(meta.read_text())['archive']
         assets=[dict(id=release_id*10+i,name=p.name,size=p.stat().st_size) for i,p in enumerate((meta,archive))]

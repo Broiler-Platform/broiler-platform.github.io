@@ -315,7 +315,7 @@ mark { background: var(--mark-bg); color: var(--text); padding: 0 .2em; border-r
   position: absolute;
   top: calc(100% + .35rem);
   left: 0;
-  min-width: 265px;
+  min-width: 310px;
   flex-direction: column;
   gap: .15rem;
   padding: .4rem;
