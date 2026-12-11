@@ -241,9 +241,12 @@ dotnet test  Broiler.Browser.Tests.slnx -c Release</code></pre>
 <h2 id="releases">Releases</h2>
 
 <p>Published GitHub preview {{release:browser}}</p>
+<p>Users can select and copy rendered HTML content. <kbd>Ctrl+P</kbd> prints the live document
+  with current form values and supported CSS print styles. Printing omits iframe content
+  and does not support <code>@page</code> sizing or script-triggered print requests.</p>
 <p>The Windows and Linux x64 downloads include self-contained and framework-dependent variants.
   The latter require the .NET 10 runtime. Android has an ARM64 APK and an app bundle.
-  Desktop executables are unsigned. The release notes list the Android signing certificate.</p>
+  Desktop executables are unsigned. The release includes <code>SHA256SUMS.txt</code> for checking downloads.</p>
 <p>The <a href="https://github.com/Broiler-Platform/Broiler.Browser/blob/main/HUMAN_REVIEW.md">pending review summary</a>
   does not approve the release. Use controlled content only. Broiler.JS is not a security sandbox.</p>
 
