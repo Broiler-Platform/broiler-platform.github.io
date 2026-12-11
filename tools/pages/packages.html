@@ -1,15 +1,12 @@
-{"title": "Packages — Broiler Platform", "desc": "Every Broiler NuGet package: nineteen components on nuget.org, each repository at its own 0.1.0-preview number, how they are published, and what is deliberately not published.", "nav": "developers"}
+{"title": "Packages — Broiler Platform", "desc": "Find Broiler libraries on NuGet, compare independent preview versions and choose UI, hosting, document, graphics and web engine packages.", "nav": "developers"}
 ---
 <section class="page-head">
   <div class="wrap">
     <p class="crumb"><a href="/developers.html">For developers</a></p>
     <span class="eyebrow">Packages</span>
-    <h1>Take one component, not the platform</h1>
-    <p class="lede">
-      All nineteen component libraries publish as NuGet packages on nuget.org, as
-      <code>0.1.0-preview.N</code> prereleases. The versions are <strong>not</strong> in lockstep:
-      each repository numbers its own previews. There is no bundle of the whole platform — an
-      application takes the abstractions it needs plus exactly the implementations it composes.
+    <h1>Choosing Broiler packages</h1>
+    <p class="lede">Add the libraries your application uses. NuGet packages and GitHub app
+      releases have separate version histories. Check the package ID as well as the version.
     </p>
   </div>
 </section>
@@ -27,8 +24,7 @@
     <strong>Being on nuget.org says nothing about human review.</strong> The review records are
     revision-scoped and most read <code>PENDING</code> or cover an older commit; Broiler.VM's
     eight packages were published while its <code>HUMAN_REVIEW.md</code> read
-    <code>PENDING</code>, and Input, Media, Documents and Native publish with no review record at
-    all. Read <a href="/assurance.html">Assurance</a> before depending on any of this in anything
+    <code>PENDING</code>. Read <a href="/assurance.html">Assurance</a> before depending on any of this in anything
     that matters.
   </p>
 </div>
@@ -40,7 +36,7 @@
   <pre><code>dotnet add package Broiler.Layout --prerelease                  # the layout engine alone
 dotnet add package Broiler.HTML.Image --prerelease              # render HTML to bitmaps and PNG
 dotnet add package Broiler.JavaScript.All --prerelease          # the whole JavaScript engine
-dotnet add package Broiler.UI.All --prerelease                  # the whole UI toolkit
+dotnet add package Broiler.UI.All --prerelease                  # the core Standard controls
 dotnet add package Broiler.Media.All --prerelease               # the media stack
 dotnet add package Broiler.Input.All --prerelease               # the neutral input contracts
 dotnet add package Broiler.Graphics --prerelease                # the neutral rendering core
@@ -48,50 +44,142 @@ dotnet add package Broiler.Graphics.Windows --prerelease        # + the Direct2D
 dotnet add package Broiler.Documents.Rtf --prerelease           # one document codec</code></pre>
 </div>
 
-<h2 id="versions">Versions: one sequence per repository</h2>
+<h2 id="versions">NuGet preview versions</h2>
 
-<p>
-  A repository's packages share one version, but each repository advances its own preview
-  sequence — the publish workflow picks the next preview number nobody has used yet. So the
-  numbers below have nothing to do with each other, and nothing waits for a suite-wide release.
-  Checked against nuget.org on <strong>2026-09-30</strong>:
-</p>
+<p>One example package per repository, checked against nuget.org on
+  <time datetime="2026-12-11">11 December 2026</time>. Select a package to see its current version,
+  dependency list and history. A consuming project can pin an older version in
+  <code>Directory.Packages.props</code>.</p>
 
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Component</th><th class="num">Packages</th><th>Latest on nuget.org</th></tr></thead>
+  <thead><tr><th>Source repository</th><th>Package on NuGet</th><th>Preview on 11 Dec</th></tr></thead>
   <tbody>
-    <tr><td><a href="#graphics">Broiler.Graphics</a></td><td class="num">7</td><td><code>0.1.0-preview.7</code></td></tr>
-    <tr><td><a href="#media">Broiler.Media</a></td><td class="num">9</td><td><code>0.1.0-preview.14</code></td></tr>
-    <tr><td><a href="#input">Broiler.Input</a></td><td class="num">23</td><td><code>0.1.0-preview.5</code></td></tr>
-    <tr><td><a href="#ui">Broiler.UI</a></td><td class="num">60</td><td><code>0.1.0-preview.10</code></td></tr>
-    <tr><td><a href="#documents">Broiler.Documents</a></td><td class="num">11</td><td><code>0.1.0-preview.21</code></td></tr>
-    <tr><td><a href="#dom">Broiler.DOM</a></td><td class="num">2</td><td><code>0.1.0-preview.11</code></td></tr>
-    <tr><td><a href="#css">Broiler.CSS</a></td><td class="num">2</td><td><code>0.1.0-preview.8</code></td></tr>
-    <tr><td><a href="#layout">Broiler.Layout</a></td><td class="num">1</td><td><code>0.1.0-preview.10</code></td></tr>
-    <tr><td><a href="#html">Broiler.HTML</a></td><td class="num">6</td><td><code>0.1.0-preview.10</code></td></tr>
-    <tr><td><a href="#js">Broiler.JS</a></td><td class="num">20</td><td><code>0.1.0-preview.5</code></td></tr>
-    <tr><td><a href="#htmlbridge">Broiler.HtmlBridge</a></td><td class="num">5</td><td><code>0.1.0-preview.10</code></td></tr>
-    <tr><td><a href="#jseal">Broiler.JSeal</a></td><td class="num">3</td><td><code>0.1.0-preview.3</code></td></tr>
-    <tr><td><a href="#vm">Broiler.VM</a></td><td class="num">8</td><td><code>0.1.0-preview.5</code></td></tr>
-    <tr><td><a href="#native">Broiler.Native</a></td><td class="num">5</td><td><code>0.1.0-preview.6</code></td></tr>
-    <tr><td><a href="#unicode">Broiler.Unicode</a></td><td class="num">3</td><td><code>0.1.0-preview.2</code></td></tr>
-    <tr><td><a href="#single">Broiler.Net</a></td><td class="num">1</td><td><code>0.1.0-preview.1</code></td></tr>
-    <tr><td><a href="#single">Broiler.Regex</a></td><td class="num">1</td><td><code>0.1.0-preview.3</code></td></tr>
-    <tr><td><a href="#single">Broiler.DateTime</a></td><td class="num">1</td><td><code>0.1.0-preview.1</code></td></tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.DOM">Broiler.DOM</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Dom">Broiler.Dom</a></td>
+      <td><code>0.1.0-preview.17</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.CSS">Broiler.CSS</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.CSS">Broiler.CSS</a></td>
+      <td><code>0.1.0-preview.18</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Layout">Broiler.Layout</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Layout">Broiler.Layout</a></td>
+      <td><code>0.1.0-preview.25</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Graphics">Broiler.Graphics</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Graphics">Broiler.Graphics</a></td>
+      <td><code>0.1.0-preview.20</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Media">Broiler.Media</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Media">Broiler.Media</a></td>
+      <td><code>0.1.0-preview.20</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Input">Broiler.Input</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Input">Broiler.Input</a></td>
+      <td><code>0.1.0-preview.11</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.HTML">Broiler.HTML</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.HTML.Core">Broiler.HTML.Core</a></td>
+      <td><code>0.1.0-preview.35</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.JS">Broiler.JS</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.JavaScript.Engine">Broiler.JavaScript.Engine</a></td>
+      <td><code>0.1.0-preview.10</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.UI">Broiler.UI</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.UI">Broiler.UI</a></td>
+      <td><code>0.1.0-preview.36</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.UI.Extended">Broiler.UI.Extended</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.UI.RichEdit">Broiler.UI.RichEdit</a></td>
+      <td><code>0.1.0-preview.36</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.UI.Shell">Broiler.UI.Shell</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.UI.FileDialog">Broiler.UI.FileDialog</a></td>
+      <td><code>0.1.0-preview.36</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Documents">Broiler.Documents</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Documents">Broiler.Documents</a></td>
+      <td><code>0.1.0-preview.39</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Documents.Codecs">Broiler.Documents.Codecs</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Documents.Docx">Broiler.Documents.Docx</a></td>
+      <td><code>0.1.0-preview.40</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Documents.Codecs.Pdf">Broiler.Documents.Codecs.Pdf</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Documents.Pdf">Broiler.Documents.Pdf</a></td>
+      <td><code>0.1.0-preview.40</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.VM">Broiler.VM</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.VM.Runtime">Broiler.VM.Runtime</a></td>
+      <td><code>0.1.0-preview.6</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.HtmlBridge">Broiler.HtmlBridge</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.HtmlBridge.Core">Broiler.HtmlBridge.Core</a></td>
+      <td><code>0.1.0-preview.29</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.JSeal">Broiler.JSeal</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.JSeal">Broiler.JSeal</a></td>
+      <td><code>0.1.0-preview.8</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Hosting">Broiler.Hosting</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Hosting.Windows">Broiler.Hosting.Windows</a></td>
+      <td><code>0.1.0-preview.18</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Net">Broiler.Net</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Net">Broiler.Net</a></td>
+      <td><code>0.1.0-preview.4</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Native">Broiler.Native</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Native">Broiler.Native</a></td>
+      <td><code>0.1.0-preview.12</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.RegEx">Broiler.RegEx</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Regex">Broiler.Regex</a></td>
+      <td><code>0.1.0-preview.6</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.DateTime">Broiler.DateTime</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.DateTime">Broiler.DateTime</a></td>
+      <td><code>0.1.0-preview.2</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Broiler-Platform/Broiler.Unicode">Broiler.Unicode</a></td>
+      <td><a href="https://www.nuget.org/packages/Broiler.Unicode.Properties">Broiler.Unicode.Properties</a></td>
+      <td><code>0.1.0-preview.6</code></td>
+    </tr>
   </tbody>
 </table>
 </div>
 
-<p>
-  Consumers pin their own versions, and the pins differ. On 2026-09-30 Broiler.HTML pins <code>Broiler.Graphics</code> at <code>preview.7</code> while
-  Broiler.Documents pins <code>preview.6</code> and Broiler.Layout <code>preview.5</code>; Broiler.CSS
-  and Broiler.Documents pin <code>Broiler.Dom</code> at <code>preview.8</code>, three behind the
-  latest. Do not assume that two Broiler packages with the same number belong together, or that
-  the latest of each is what the others were tested against.
-</p>
+<h2 id="hosting">Broiler.Hosting</h2>
+<p>Choose <code>Broiler.Hosting.Windows</code>, <code>.Linux</code>, <code>.Android</code> or
+  <code>.WebAssembly</code> to match the host. <code>Broiler.Hosting.Contracts</code>
+  defines platform-neutral document operations. The browser host adapts Canvas input and lifecycle events.</p>
 
-<h2 id="graphics">Broiler.Graphics — 7 packages</h2>
+<h2 id="graphics">Broiler.Graphics</h2>
 
 <p>
   No meta-package: an application takes the core plus exactly the backends it presents with.
@@ -121,10 +209,10 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
   Windows backend either way.
 </p>
 
-<h2 id="media">Broiler.Media — 9 packages</h2>
+<h2 id="media">Broiler.Media</h2>
 
 <p>
-  <code>Broiler.Media.All</code> is a dependencies-only meta-package over all eight runtime
+  <code>Broiler.Media.All</code> is a dependencies-only meta-package over the runtime
   packages — the Windows video contracts and the Media Foundation backend included. Every package
   targets <code>net10.0</code>. <a href="/components/media.html">Component page →</a>
 </p>
@@ -135,6 +223,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
   <tbody>
     <tr><td><code>Broiler.Media</code></td><td>Shared base — codec contract, immutable catalog, probing, input, limits, diagnostics</td></tr>
     <tr><td><code>Broiler.Media.Image</code> / <code>.Image.Managed</code></td><td>Image abstraction / managed PNG, APNG, JPEG, BMP, GIF, WebP, JBIG2 and JPEG 2000 codecs</td></tr>
+    <tr><td><code>Broiler.Media.Containers</code></td><td>Container identification, bounded readers, demultiplexing and Matroska/WebM writing.</td></tr>
     <tr><td><code>Broiler.Media.Audio</code> / <code>.Audio.Managed</code></td><td>Audio abstraction / RIFF-WAVE PCM decoders</td></tr>
     <tr><td><code>Broiler.Media.Video</code></td><td>Video abstraction — codec, session, output, state and events</td></tr>
     <tr><td><code>Broiler.Media.Video.Windows</code></td><td>Borrowed-HWND presentation contracts, including <code>IHwndVideoOutput</code></td></tr>
@@ -144,7 +233,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 </table>
 </div>
 
-<h2 id="input">Broiler.Input — 23 packages</h2>
+<h2 id="input">Broiler.Input</h2>
 
 <p>
   One package per assembly. <code>Broiler.Input.All</code> covers the neutral contracts; platform
@@ -159,10 +248,11 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
   <tbody>
     <tr><td><code>Broiler.Input</code></td><td>Device lifecycle, discovery, timing and delivery contracts</td></tr>
     <tr><td><code>Broiler.Input.All</code></td><td>Meta-package over the neutral contracts</td></tr>
-    <tr><td><code>Broiler.Input.{Camera, Keyboard, Microphone, Mouse, Pen, Text, Touch}</code></td><td>Per-kind neutral abstractions</td></tr>
+    <tr><td><code>Broiler.Input.{Camera, Keyboard, Microphone, Mouse, Pen, Scanner, Text, Touch}</code></td><td>Per-kind neutral abstractions</td></tr>
     <tr><td><code>Broiler.Input.Windows</code> + <code>.&lt;Kind&gt;.Windows</code></td><td>Windows providers — Raw Input, QPC, WASAPI, Media Foundation. <code>net10.0-windows</code></td></tr>
     <tr><td><code>Broiler.Input.Linux</code> + <code>.&lt;Kind&gt;.Linux</code></td><td>Linux evdev providers</td></tr>
     <tr><td><code>Broiler.Input.Android</code> + <code>.&lt;Kind&gt;.Android</code></td><td>Android translation layer — plain <code>net10.0</code>, no Android SDK dependency</td></tr>
+    <tr><td><code>Broiler.Input.Scanner</code></td><td>Paper sources, scanner capabilities and page leases, with Windows, Linux and Android providers.</td></tr>
     <tr><td><code>Broiler.Input.Legacy</code></td><td>Window-callback compatibility adapter for migration</td></tr>
   </tbody>
 </table>
@@ -173,77 +263,33 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
   runners are development-only and are not published.
 </p>
 
-<h2 id="ui">Broiler.UI — 60 packages</h2>
+<h2 id="ui">Broiler.UI and its companion libraries</h2>
+<p>Start with <code>Broiler.UI</code> for the element tree, session and input routing.
+  Add a control implementation such as <code>Broiler.UI.Button.Standard</code> to pull in
+  its contract and shared Standard infrastructure. Stage offers an alternative set of controls.</p>
+<ul>
+  <li><a href="https://github.com/Broiler-Platform/Broiler.UI.Extended">UI.Extended</a>
+    owns <code>Broiler.UI.RichEdit</code>, <code>Broiler.UI.CodeEditor</code>,
+    <code>Broiler.UI.FormatCodeView</code> and the RichEdit RTF adapter.</li>
+  <li><a href="https://github.com/Broiler-Platform/Broiler.UI.Shell">UI.Shell</a>
+    supplies the file, colour, font, About, print and scan dialogs.</li>
+</ul>
+<p><a href="/components/ui.html">UI architecture and examples →</a></p>
 
-<p>
-  Every one is plain <code>net10.0</code>. Each control type ships as a contract package and a
-  <code>.Standard</code> implementation; an implementation depends on its own contract and on
-  <code>Broiler.UI.Standard</code>, so one <code>.Standard</code> reference pulls in everything
-  that control needs. <a href="/components/ui.html">Component page →</a>
-</p>
+<h2 id="documents">Broiler.Documents and file formats</h2>
+<p>The core repository supplies <code>Broiler.Documents.Model</code>,
+  <code>Broiler.Documents.Pagination</code>, <code>Broiler.Documents.FormatCodes</code> and
+  <code>Broiler.Documents</code>. Add each format separately.</p>
+<ul>
+  <li>Text and spreadsheets from <a href="https://github.com/Broiler-Platform/Broiler.Documents.Codecs">Documents.Codecs</a>
+    use the <code>Broiler.Documents.</code> prefix with Rtf, Doc, Docx, Odt, Html, Markdown,
+    Csv, Xls, Xlsx or Ods. The legacy binary formats share <code>Broiler.Documents.LegacyOffice</code>.</li>
+  <li><a href="https://github.com/Broiler-Platform/Broiler.Documents.Codecs.Pdf">Documents.Codecs.Pdf</a>
+    supplies <code>Broiler.Documents.Pdf</code> and the optional <code>.Fonts</code> and <code>.Images</code> adapters.</li>
+</ul>
+<p><a href="/components/documents.html">Document architecture, diagnostics and CLI →</a></p>
 
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Family</th><th>Controls (each a contract + <code>.Standard</code> pair)</th></tr></thead>
-  <tbody>
-    <tr><td>Foundation</td><td><code>Broiler.UI</code>, <code>Broiler.UI.Standard</code>, <code>Broiler.UI.All</code></td></tr>
-    <tr><td>Shell</td><td><code>Window</code>, <code>Dialog</code>, <code>AboutDialog</code>, <code>Tooltip</code>, <code>FileDialog</code>, <code>FontDialog</code></td></tr>
-    <tr><td>Layout</td><td><code>Panel</code>, <code>ScrollView</code>, <code>Splitter</code>, <code>TabView</code></td></tr>
-    <tr><td>Content</td><td><code>Label</code>, <code>ImageView</code>, <code>ProgressBar</code></td></tr>
-    <tr><td>Commands</td><td><code>Button</code>, <code>ToggleButton</code>, <code>Toolbar</code>, <code>Menu</code></td></tr>
-    <tr><td>Value and selection</td><td><code>CheckBox</code>, <code>RadioButton</code>, <code>Slider</code>, <code>SpinBox</code>, <code>ListView</code>, <code>ComboBox</code>, <code>TreeView</code></td></tr>
-    <tr><td>Text</td><td><code>Edit</code>, <code>CodeEditor</code>, <code>RichEdit</code>, <code>FormatCodeView</code></td></tr>
-    <tr><td>Integration</td><td><code>Broiler.UI.RichEdit.Rtf</code> — optional RTF load/save through <code>Broiler.Documents.Rtf</code></td></tr>
-  </tbody>
-</table>
-</div>
-
-<p class="small">
-  The published UI packages depend on <code>Broiler.Graphics</code>, <code>Broiler.Input.*</code>
-  and — for the rich-text and formatting-code family — <code>Broiler.Documents.*</code>. UI pins
-  those dependency versions independently of its own in <code>eng/Broiler.Dependencies.props</code>
-  (on 2026-09-30: Graphics <code>preview.7</code>, Input <code>preview.5</code>, Documents
-  <code>preview.21</code>), all restored from nuget.org.
-</p>
-
-<h2 id="documents">Broiler.Documents — 11 packages</h2>
-
-<p>
-  No meta-package: add a package per format you actually read or write. All target
-  <code>net10.0</code>. <a href="/components/documents.html">Component page →</a>
-</p>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Package</th><th>Role</th></tr></thead>
-  <tbody>
-    <tr><td><code>Broiler.Documents.Model</code></td><td>Platform-neutral rich-text document model</td></tr>
-    <tr><td><code>Broiler.Documents.FormatCodes</code></td><td>Deterministic, versioned Formatting Codes projection</td></tr>
-    <tr><td><code>Broiler.Documents</code></td><td>Codec contract, catalog, descriptors, options, limits, diagnostics, probe results</td></tr>
-    <tr><td><code>Broiler.Documents.Rtf</code></td><td>RTF reader and writer</td></tr>
-    <tr><td><code>Broiler.Documents.Docx</code></td><td>Open XML WordprocessingML subset</td></tr>
-    <tr><td><code>Broiler.Documents.Odt</code></td><td>OASIS OpenDocument text subset</td></tr>
-    <tr><td><code>Broiler.Documents.Html</code></td><td>HTML document/fragment codec over the canonical DOM</td></tr>
-    <tr><td><code>Broiler.Documents.Markdown</code></td><td>CommonMark-oriented subset</td></tr>
-    <tr><td><code>Broiler.Documents.Pdf</code></td><td>Preview PDF codec — logical text import and a deterministic PDF 1.7 writer</td></tr>
-    <tr><td><code>Broiler.Documents.Pdf.Fonts</code></td><td>Optional PDF font-program reader over <code>Broiler.Graphics</code></td></tr>
-    <tr><td><code>Broiler.Documents.Pdf.Images</code></td><td>Optional PDF image filters over the managed <code>Broiler.Media</code> image codecs</td></tr>
-  </tbody>
-</table>
-</div>
-
-<div class="callout callout-info">
-  <p class="callout-title">A published PDF package is not a PDF feature</p>
-  <p style="margin-bottom:0">
-    The PDF codec and its font and image providers are now packed and published as preview
-    packages. In the component's words, package generation <strong>does not enable application
-    features or certify PDF conformance</strong>: application integration keeps the read-preview
-    and write-preview gates of the
-    <a href="https://github.com/Broiler-Platform/Broiler.Documents/blob/main/docs/pdf-support-roadmap.md">PDF support roadmap</a>.
-  </p>
-</div>
-
-<h2 id="dom">Broiler.DOM — 2 packages</h2>
+<h2 id="dom">Broiler.DOM</h2>
 
 <p>
   The canonical, dependency-free DOM. Neither library takes a package reference.
@@ -260,7 +306,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 </table>
 </div>
 
-<h2 id="css">Broiler.CSS — 2 packages</h2>
+<h2 id="css">Broiler.CSS</h2>
 
 <p><a href="/components/css.html">Component page →</a></p>
 
@@ -284,7 +330,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
   <a href="/components/layout.html">Component page →</a>
 </p>
 
-<h2 id="html">Broiler.HTML — 6 packages</h2>
+<h2 id="html">Broiler.HTML</h2>
 
 <p>
   Published together under one version. CSS, the DOM, layout, graphics, media and networking come
@@ -305,7 +351,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 </table>
 </div>
 
-<h2 id="js">Broiler.JS — 20 packages</h2>
+<h2 id="js">Broiler.JS</h2>
 
 <p>
   The package IDs are <code>Broiler.JavaScript.*</code>. Reference the smallest assembly that
@@ -337,7 +383,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
   records each change.
 </p>
 
-<h2 id="htmlbridge">Broiler.HtmlBridge — 5 packages</h2>
+<h2 id="htmlbridge">Broiler.HtmlBridge</h2>
 
 <p>
   An embeddable HTML control for .NET — a live DOM, a running JavaScript realm and the host
@@ -359,7 +405,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 </table>
 </div>
 
-<h2 id="jseal">Broiler.JSeal — 3 packages</h2>
+<h2 id="jseal">Broiler.JSeal</h2>
 
 <p>
   The JavaScript Engine Abstraction Layer: engine-neutral contracts, and one provider per engine.
@@ -377,7 +423,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 </table>
 </div>
 
-<h2 id="vm">Broiler.VM — 8 packages</h2>
+<h2 id="vm">Broiler.VM</h2>
 
 <div class="callout callout-danger">
   <p class="callout-title">Published while the review record read PENDING</p>
@@ -385,7 +431,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
     Eight packages were published to nuget.org on <strong>2026-09-23</strong>, at
     <code>0.1.0-preview.4</code> and <code>preview.5</code>, <strong>while
     <code>HUMAN_REVIEW.md</code> read <code>PENDING</code></strong> — and it still does: 0 of
-    5,773 relevant code units reviewed. The owner's rule recorded in the component's
+    6,081 relevant code units reviewed. The owner's rule recorded in the component's
     <a href="https://github.com/Broiler-Platform/Broiler.VM/blob/main/docs/roadmap.status.md">status ledger</a>
     is that publishing a package may not proceed without a review decision. The ledger records
     the publication, moves no milestone for it, and leaves whether the prohibition is revised or
@@ -416,7 +462,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
   <a href="/components/vm.html">Component page →</a>
 </p>
 
-<h2 id="native">Broiler.Native — 5 packages</h2>
+<h2 id="native">Broiler.Native</h2>
 
 <p>
   Shared native API bindings for Broiler.Graphics, Broiler.Input and Broiler.Media — entry points,
@@ -438,7 +484,7 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 </table>
 </div>
 
-<h2 id="unicode">Broiler.Unicode — 3 packages</h2>
+<h2 id="unicode">Broiler.Unicode</h2>
 
 <p>
   Unicode property, emoji string-property and CLDR locale-data components. The only Broiler
@@ -475,53 +521,19 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 </table>
 </div>
 
-<h2 id="notpublished">What is deliberately not published</h2>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Not on nuget.org</th><th>Why, and what exists instead</th></tr></thead>
-  <tbody>
-    <tr>
-      <td><strong>The applications</strong><br><span class="small">Browser, Writer, Code, Plate, Mail, Cells</span></td>
-      <td>They are products, not libraries. Some now publish outside NuGet:
-        <a href="https://github.com/Broiler-Platform/Broiler.Browser/releases/tag/browser-v0.1.0-preview.1">Broiler Browser</a>
-        (<code>0.1.0-preview.1</code>),
-        <a href="https://github.com/Broiler-Platform/Broiler.Writer/releases">Broiler Writer</a>
-        (<code>0.1.0-preview.3</code> to <code>.5</code>) and
-        <a href="https://github.com/Broiler-Platform/Broiler.Plate/releases">Broiler Plate</a>
-        (<code>0.1.0-preview.2</code>) have public GitHub pre-releases, whose desktop builds are
-        not code-signed; Broiler Code, Broiler Mail and Broiler Cells have none. None of them has a human review decision — see
-        <a href="/assurance.html#component-records">Assurance</a>.</td>
-    </tr>
-    <tr>
-      <td><strong>Development-only assemblies</strong></td>
-      <td>Test runners, the Linux evdev diagnostic tool, the demo and sample hosts, the input testing helpers, the <code>broilerdoc</code> command line (<code>IsPackable=false</code>), <code>Broiler.HTML.Tool</code> and Broiler.VM's composition roots never pack.</td>
-    </tr>
-    <tr>
-      <td><strong>Two packable Broiler.VM assemblies</strong></td>
-      <td><code>Broiler.VM.Ubc</code> and <code>Broiler.VM.Emitter.Bytecode</code> pack since 2026-09-25 but have not been published.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+<h2 id="notpublished">Applications and tools</h2>
+<p>Use <a href="/status.html#download">GitHub releases</a> for Browser, Writer, Plate and Cells.
+  Desktop downloads are unsigned and human review is incomplete. Mail and Code have no public
+  release. Build development tools and samples from their source repositories.</p>
 
 <h2 id="feeds">Feeds and the package-source mapping</h2>
 
 <p>
-  Packages publish to <strong>nuget.org only</strong>; the Broiler-Platform GitHub Packages feed is
-  retired. With the one exception listed below, every component repository's
-  <code>NuGet.config</code> lists nuget.org alone, <strong>clears whatever the machine has
-  configured</strong>, and maps every package (<code>*</code>) to it — so a restore resolves
-  identically everywhere and needs no credentials. Cross-component dependencies are ordinary
-  <code>PackageReference</code>s at versions each repository pins itself, not submodules or
-  project references.
-</p>
-
-<p>
-  The retired feed still matters in one way: the preview numbers already spent there must never
-  be reused. Some repositories record them as a <code>VersionSuffix</code> floor (Layout, CSS,
-  HTML); others read the old feed as version history when they choose the next number
-  (HtmlBridge, JSeal).
+  Restore the published libraries from <a href="https://www.nuget.org/packages?q=Broiler">nuget.org</a>.
+  Broiler.Code, Broiler.Unicode, Broiler.Plate and Broiler.DOM now map packages to nuget.org.
+  You do not need credentials for the retired GitHub Packages feed.
+  Check each repository’s <code>NuGet.config</code> and <code>Directory.Packages.props</code>
+  for sources and pinned dependencies.
 </p>
 
 <div class="callout callout-info">
@@ -533,31 +545,6 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
     <code>~/.nuget/packages/&lt;id&gt;/</code> and restore again.
   </p>
 </div>
-
-<p><strong>The exceptions, on 2026-09-30:</strong></p>
-
-<ul class="checklist neutral">
-  <li><strong>Broiler Code</strong>'s <code>NuGet.config</code> still maps <code>Broiler.*</code> to the GitHub Packages feed (<code>broiler-github</code>).</li>
-  <li><strong>Broiler.Unicode</strong>'s still lists both feeds and maps <code>Broiler.*</code> to GitHub Packages.</li>
-  <li><strong>Broiler Plate</strong>'s still lists the GitHub Packages feed, although its source mapping sends every package to nuget.org; its README still asks for a token that can read the feed.</li>
-  <li><strong>Broiler.DOM</strong>'s packaging guide still offers GitHub Packages as a publish target.</li>
-</ul>
-
-<p>
-  Where one of those needs the old feed, GitHub Packages requires authentication <strong>even for
-  public packages</strong>: a personal access token with the <code>read:packages</code> scope, in
-  your <strong>user-level</strong> config, never in the committed one:
-</p>
-
-<div class="code">
-  <div class="code-head"><span class="code-title">user-level credentials</span><button class="copy-btn" type="button">Copy</button></div>
-  <pre><code>dotnet nuget update source broiler-github \
-  --username &lt;github-user&gt; --password &lt;pat&gt; \
-  --store-password-in-clear-text \
-  --configfile "$APPDATA/NuGet/NuGet.Config"</code></pre>
-</div>
-
-<p class="small">Use the source name the repository's own <code>NuGet.config</code> gives the feed. In GitHub Actions use <code>secrets.GITHUB_TOKEN</code> rather than a personal token.</p>
 
 <h2 id="quality">What every package ships with</h2>
 
@@ -571,12 +558,10 @@ dotnet add package Broiler.Documents.Rtf --prerelease           # one document c
 <h2 id="publishing">How publishing works</h2>
 
 <p>
-  Each component's <code>publish.yml</code> targets nuget.org only. A manual run <strong>defaults
-  to a dry run</strong> that packs and attaches the packages without pushing; pushing a
-  <code>v*</code> tag publishes that exact version, which must be on the release line and unused.
-  The workflow resolves the next unused <code>0.1.0-preview.N</code> from nuget.org, reruns CI with
-  it, proves that a clean consumer can restore the packages with nuget.org as its only feed, and
-  only then pushes the <code>.nupkg</code> and <code>.snupkg</code> files.
+  The <a href="https://github.com/Broiler-Platform/Broiler/blob/main/eng/nuget-publishers.json">publisher inventory</a>
+  maps repositories to their package and test workflows. Check the owning workflow for triggers,
+  version selection and dry-run options. A successful build alone does not establish that a
+  version reached nuget.org.
 </p>
 
 <p>

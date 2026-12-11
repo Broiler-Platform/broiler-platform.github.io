@@ -1,4 +1,4 @@
-{"title": "Broiler.Writer — technical detail", "desc": "The Writer application repository: four platform heads, NativeAOT desktop publishes, GitHub pre-releases, document codec policy, generated solutions, CI and known issues.", "nav": "developers"}
+{"title": "Broiler.Writer — technical detail", "desc": "The Writer application repository: four platform heads, NativeAOT and framework-dependent desktop publishes, GitHub pre-releases, document codec policy, generated solutions, CI and known issues.", "nav": "developers"}
 ---
 <section class="page-head">
   <div class="wrap">
@@ -13,7 +13,7 @@
     </p>
     <div class="tag-row" style="margin-top:1.4rem">
       <span class="pill pill-risk">No HUMAN_REVIEW record</span>
-      <span class="pill pill-preview">GitHub pre-release 0.1.0-preview.5</span>
+      <span class="pill pill-preview">GitHub previews</span>
       <span class="pill pill-plain">4 heads</span>
       <span class="pill pill-plain">No submodules</span>
       <span class="pill pill-plain">Apache-2.0</span>
@@ -35,8 +35,7 @@
     fuzzing campaign, dependency scan or independent security audit is recorded for this
     repository. Substantial implementation work was AI-assisted, and <strong>this repository
     carries no <code>HUMAN_REVIEW.md</code></strong>, so no checkout or release of it should be
-    described as human-approved. The latest pre-release, <code>0.1.0-preview.5</code>, was
-    published from a commit whose CI test jobs failed — see <a href="#releases">Releases</a>.
+    described as human-approved. See <a href="#releases">releases and historical CI evidence</a>.
   </p>
 </div>
 
@@ -57,36 +56,12 @@ dotnet run --project src/Broiler.Writer.Windows/Broiler.Writer.Windows.csproj -c
 dotnet test  Broiler.Writer.Tests.slnx -c Release</code></pre>
 </div>
 
-<p class="small">
-  The repository's README still says to clone with <code>--recurse-submodules</code>. That is
-  out of date: the tree records no submodule commits. A leftover <code>.gitmodules</code> still
-  names six components, but there is nothing for Git to check out.
-</p>
-
 <h2 id="formats">Document formats</h2>
 
-<p>
-  <code>Broiler.Writer.Core</code> registers the RTF, DOCX, ODT, HTML and Markdown codecs for
-  both opening and saving.
-</p>
-
-<div class="callout callout-info">
-  <p class="callout-title">PDF is deliberately not part of the shared set</p>
-  <p>
-    The Windows and Linux heads register <code>Broiler.Documents.Pdf</code> themselves, for
-    <strong>opening only</strong>, so that no head acquires the codec transitively.
-    <code>Broiler.Writer.FormatCodes.Tests</code> asserts that this separation holds — the policy
-    is a test, not a convention. Both heads compose three of the codec's optional providers: the
-    JPEG decoder, the sfnt font-program reader and the ICC colour-profile reader.
-  </p>
-</div>
-
-<p>
-  An opened PDF can be saved in any of the save formats with its pictures. The PDF reader hands
-  them over as decoded pixels and every save format needs an encoded picture, so a save encodes
-  each one as PNG first (<code>WriterPictureEncoding</code>). The document in the editor is not
-  changed.
-</p>
+<p>All four heads open and save RTF, DOC, DOCX, ODT, HTML and Markdown.
+  Windows, Linux and WebAssembly additionally compose the PDF reader.
+  The <a href="https://github.com/Broiler-Platform/Broiler.Writer/blob/main/docs/browser-pdf-support.md">browser PDF guide</a>
+  describes import limits and conversion diagnostics. Android does not import PDFs and no Writer head exports them.</p>
 
 <h2 id="dialogs">Dialogs are real OS windows</h2>
 
@@ -118,90 +93,21 @@ dotnet test  Broiler.Writer.Tests.slnx -c Release</code></pre>
   current graphics package exposes only a latched close flag, without a way to cancel or reset it.
 </p>
 
-<h2 id="aot">NativeAOT on both desktop heads</h2>
+<h2 id="aot">Desktop packaging</h2>
 
-<p>
-  The <code>win-x64</code> and <code>linux-x64</code> artifacts are <strong>a single
-  self-contained native binary that runs with no .NET runtime installed</strong> —
-  <strong>9.2&nbsp;MB</strong> for the Windows head, against a 162-file framework-dependent drop.
-</p>
-
-<div class="stats" style="margin:1.5rem 0">
-  <div class="stat"><span class="stat-num accent">9.2 MB</span><span class="stat-label">Windows head, single self-contained native binary</span></div>
-  <div class="stat"><span class="stat-num accent">162 → 1</span><span class="stat-label">Files, against the framework-dependent drop</span></div>
-  <div class="stat"><span class="stat-num accent">0</span><span class="stat-label"><code>IL2xxx</code>/<code>IL3xxx</code> warnings on an AOT publish</span></div>
-</div>
-
-<p>
-  This works because nothing in the Writer's closure needs the reflection AOT cannot see through.
-  In particular the Direct2D backend dispatches COM through manual vtable offsets and
-  <code>delegate* unmanaged</code> function pointers rather than <code>ComImport</code>
-  interfaces — which is the one pattern that would otherwise rule it out. The Linux head reports
-  zero warnings under the trim, AOT and single-file analyzers.
-</p>
-
-<div class="callout callout-warn">
-  <p class="callout-title">Keeping it that way is a maintenance rule</p>
-  <p>
-    Reflection, <code>Activator.CreateInstance</code>, and reflection-based serialization in a
-    head or in <code>Broiler.Writer.Core</code> will break the AOT publish <em>while leaving an
-    ordinary build green</em>. CI publishes both desktop heads with AOT for exactly that reason.
-  </p>
-</div>
-
-<p>
-  The other two heads are not published with NativeAOT. <strong>Android</strong> — the SDK raises
-  <code>XA1040</code> ("the NativeAOT runtime on Android is an experimental feature and not yet
-  suitable for production use"), so the head builds on Mono and keeps
-  <code>PublishTrimmed=false</code>. <strong>WebAssembly</strong> — NativeAOT emits a native
-  binary for a desktop OS and does not apply; the wasm analogue is mono's own
-  <code>RunAOTCompilation</code>, a separate feature that is not enabled.
-</p>
+<p>The self-contained Windows and Linux x64 builds use NativeAOT.
+  The framework-dependent ZIP requires the .NET 10 runtime and includes multiple files.
+  Keep the executable, assemblies and runtime configuration together.</p>
 
 <h2 id="releases">Releases</h2>
 
-<p>
-  Three Writer GitHub pre-releases have been published on the repository's
-  <a href="https://github.com/Broiler-Platform/Broiler.Writer/releases">Releases page</a>;
-  <code>preview.1</code> and <code>preview.2</code> exist only as tags.
-</p>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Pre-release</th><th>Published</th></tr></thead>
-  <tbody>
-    <tr><td><code>writer-v0.1.0-preview.5</code> (latest)</td><td>2026-09-30</td></tr>
-    <tr><td><code>writer-v0.1.0-preview.4</code></td><td>2026-09-23</td></tr>
-    <tr><td><code>writer-v0.1.0-preview.3</code></td><td>2026-09-22</td></tr>
-  </tbody>
-</table>
-</div>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Asset</th><th>What it is</th></tr></thead>
-  <tbody>
-    <tr><td><code>…-win-x64.zip</code>, <code>…-linux-x64.zip</code></td><td>One self-contained NativeAOT executable each. <strong>Not code-signed</strong> — the release notes warn that Windows SmartScreen may ask before the first start.</td></tr>
-    <tr><td><code>…-arm64.apk</code>, <code>….aab</code></td><td>The APK for sideloading and the app bundle (arm64 + x86_64), <strong>signed with the Broiler release key</strong>; the release notes quote the certificate's SHA-256 fingerprint.</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>
-  The release notes call each one "a preview build for evaluation and testing, not for
-  production use". <strong>No release includes a web build</strong>, and there is no store
-  listing.
-</p>
-
-<div class="callout callout-warn">
-  <p class="callout-title"><code>preview.5</code> was published from a red commit</p>
-  <p>
-    It was built from <code>954a057</code>, where CI's <strong>Tests (Linux)</strong> and
-    <strong>Tests (Windows)</strong> jobs failed; the build, Android and NativeAOT publish jobs
-    passed. The publish workflow does not run the test suite, and the draft it made was then
-    published.
-  </p>
-</div>
+<p>Windows, Linux and Android {{release:writer}}</p>
+<p><a href="/writer/">WebAssembly</a> {{release:writer-web}}</p>
+<p>Desktop files are unsigned. The Android package uses the Broiler release key.
+  The browser archive has a separate web artifact descriptor and checksums.</p>
+<p class="small">Historical CI issue — the 30 September 2026 release came from commit
+  <code>954a057</code>, whose Linux and Windows test jobs failed.
+  Check the workflow results for the specific revision you plan to use.</p>
 
 <h2 id="solutions">Solutions</h2>
 
@@ -288,41 +194,14 @@ dotnet test  Broiler.Writer.Tests.slnx -c Release</code></pre>
 </p>
 
 <h2 id="known">Known issues</h2>
-
-<p>
-  The README records the three issues this page used to list — duplicate compilation, a nested
-  <code>Broiler.DOM</code> gitlink pinned off <code>main</code>, and <code>NU1504</code> — as
-  fixed upstream. What is open now:
-</p>
-
-<ul class="checklist neutral">
-  <li><strong>The test jobs fail on <code>main</code>.</strong> Both CI runs on 2026-09-30 failed; on <code>954a057</code> the failures are Tests (Linux) and Tests (Windows). The last green run on <code>main</code> was 2026-09-24.</li>
-  <li><strong>The WebAssembly head is not built by CI</strong>, and whether it currently builds is unknown. The README still describes it as a working head.</li>
-  <li><strong>Linux window-manager close skips the unsaved-changes prompt</strong> — see <a href="#dialogs">Dialogs</a>.</li>
-  <li><strong>The README lags the repository</strong> — submodule instructions, solution counts and a Solution manifest CI job that <code>ci.yml</code> no longer has.</li>
-</ul>
+<p>Document conversion can lose unsupported content. Check diagnostics and keep the original file.
+  Review the <a href="https://github.com/Broiler-Platform/Broiler.Writer/blob/main/FEATURE_CARD.md">feature card</a>
+  for platform-specific limits.</p>
 
 <h2 id="ci">Continuous integration</h2>
-
-<p><code>ci.yml</code> runs on every push to <code>main</code> and every pull request:</p>
-
-<ul class="checklist neutral">
-  <li><strong>Build</strong> — the Windows head on <code>windows-latest</code>, the Linux head on <code>ubuntu-latest</code>.</li>
-  <li><strong>Tests</strong> — the suite on both hosts.</li>
-  <li><strong>Android head</strong> — a separate job, since it pays for the <code>android</code> workload.</li>
-  <li><strong>Publish (NativeAOT)</strong> — <code>Release-Windows</code> and <code>Release-Linux</code> with <code>PublishAot=true</code>, because AOT is the one build mode that fails on reflection the rest of the build accepts.</li>
-  <li><strong>WebAssembly head — commented out</strong> since <code>32aadaa</code> (2026-09-14), "until WebAssembly head is migrated" from submodules to NuGet packages.</li>
-</ul>
-
-<p>
-  <code>publish.yml</code> replaced the old release workflow. It is dispatch-only and builds the
-  Windows and Linux Writer with NativeAOT and the Android Writer as a release-signed app bundle
-  and APK — Mono, not NativeAOT, on Android — and drafts a GitHub pre-release carrying them.
-  <strong>Nothing is public until someone publishes the draft by hand.</strong> There is no
-  WebAssembly output. Each run takes the next preview number past every earlier
-  <code>writer-v*</code> tag, so numbers only increase, and the preview number becomes the
-  Android <code>versionCode</code> so each release installs over the one before.
-</p>
+<p>See <a href="https://github.com/Broiler-Platform/Broiler.Writer/actions">Writer workflow runs</a>
+  for build, test and publish results. The website verifies public web artifacts before deployment.
+  Drafts stay out of the <a href="/status.html#download">preview list</a>.</p>
 
 <div class="pager">
   <a href="/developers/browser.html"><span class="dir">Previous</span><span class="ttl">Broiler.Browser</span></a>

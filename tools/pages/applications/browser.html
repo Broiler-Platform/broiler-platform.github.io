@@ -1,4 +1,4 @@
-{"title": "Broiler Browser — a web browser with no Chromium inside", "desc": "Broiler Browser renders real websites with an engine written from scratch in .NET. What it does today, what it can't do yet, and how well it actually renders the web.", "nav": "apps"}
+{"title": "Broiler Browser — Web browser", "desc": "Explore the web with Broiler’s .NET rendering and JavaScript engines. Try forms, favourites and navigation on trusted test pages.", "nav": "apps"}
 ---
 <section class="app-head">
   <div class="wrap">
@@ -7,15 +7,12 @@
       <div style="flex:1 1 320px">
         <span class="eyebrow">App</span>
         <h1>Broiler Browser</h1>
-        <p class="lede">
-          A web browser whose engine is its own code, top to bottom — the HTML parser, the
-          layout, the text rendering and the JavaScript. Not a shell around somebody else's.
-        </p>
+        <p class="lede">Explore the web with Broiler’s .NET rendering and JavaScript engines. Try forms, favourites and navigation on trusted test pages.</p>
         <div class="tag-row" style="margin-top:1.2rem;margin-bottom:0">
           <span class="plat on">Windows</span>
           <span class="plat on">Linux</span>
-          <span class="plat on">Android · emulator-tested</span>
-          <span class="pill pill-preview">Preview download</span>
+          <span class="plat on">Android</span>
+          <span class="pill pill-preview">Preview</span>
         </div>
       </div>
     </div>
@@ -46,66 +43,14 @@
   <li>Keyboard, mouse and — on Android — touch</li>
 </ul>
 
-<h2 id="doesnt">What it doesn't do yet</h2>
+<h2 id="doesnt">Where pages can fail</h2>
+<p>Web platform support is incomplete. Script-heavy sites can be slow, and pages can break
+  when they rely on missing browser APIs. Test with controlled content. Broiler.JS is not a security sandbox.</p>
 
-<ul class="does">
-  <li class="no">Tabs</li>
-  <li class="no">Extensions or add-ons</li>
-  <li class="no">A password manager or autofill</li>
-  <li class="no">Remember anything after you close it — cookies are kept only while the browser is running, so every site signs you out when you quit</li>
-  <li class="no">Cookie settings — no way yet to block third-party cookies or clear them by site</li>
-  <li class="no">Sync, or a Broiler sign-in of any kind</li>
-  <li class="no">History search, or importing bookmarks</li>
-  <li class="no">Video calls, screen sharing or WebRTC</li>
-  <li class="no">WebSockets</li>
-  <li class="no">Private browsing as a separate mode</li>
-</ul>
-
-<div class="callout callout-info">
-  <p class="callout-title">One consequence you may notice</p>
-  <p style="margin-bottom:0">
-    Some pages deliberately test for video-calling support and print an error to the console
-    when it is missing. That is the page detecting an absent feature and handling it — not the
-    browser crashing. The project has an implementation plan for it and, until that lands,
-    <strong>refuses to fake the feature by exposing an API that does nothing</strong>.
-  </p>
-</div>
-
-<h2 id="howgood">How well does it render the web?</h2>
-
-<p>
-  Better than you would expect, and the project measures it rather than claiming it. Every
-  week it renders Wikipedia, GitHub, MDN, Hacker News, heise, 7-Zip, W3C and MediaWiki at a
-  fixed window size and compares the result with Chrome, pixel by pixel.
-</p>
-
-<div class="stats" style="margin:1.6rem 0">
-  <div class="stat">
-    <span class="stat-num accent">38.9 → 82.7 %</span>
-    <span class="stat-label">Pixels matching Chrome on <code>mediawiki.org</code>, before and after fixing the twenty-odd engine bugs that comparison exposed</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">51</span>
-    <span class="stat-label">Known rendering gaps still open, each written up with what is missing and who owns it</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">170</span>
-    <span class="stat-label">HTML conformance cases in the project's own suite, none quarantined</span>
-  </div>
-</div>
-
-<p>
-  That MediaWiki number is worth explaining, because it is typical of how this engine improves.
-  The page looked wrong; comparing it with Chrome turned up a <code>calc()</code> bug that
-  broke 25 stylesheet rules at once, floated items escaping their layout, a margin counted
-  twice, and bold and italic text falling back to the regular font. Each fix was a general
-  engine fix, not a patch for that site.
-</p>
-
-<p>
-  <strong>Expect breakage</strong> on sites that lean on very new CSS, on video calling, or on
-  aggressive bot detection. <a href="/conformance.html">How it is all measured →</a>
-</p>
+<h2 id="howgood">Checking compatibility</h2>
+<p>The project compares screenshots with Chrome and runs web platform tests.
+  The <a href="/conformance.html">conformance guide</a> explains which code each suite exercises
+  and how to reproduce the measurements. Results on the development branch can differ from a preview.</p>
 
 <h2 id="platforms">On each platform</h2>
 
@@ -147,31 +92,14 @@
   <a href="/security.html">The full safety statement →</a>
 </p>
 
-<h2 id="get">Getting it</h2>
+<h2 id="get">Try the preview</h2>
 
 <div class="status-band">
-  <h3>A first preview you can download — with caveats</h3>
-  <p>
-    <a href="https://github.com/Broiler-Platform/Broiler.Browser/releases/tag/browser-v0.1.0-preview.1">Broiler Browser 0.1.0-preview.1</a> was published on 30 September 2026 as a GitHub
-    pre-release — "a preview build for evaluation and testing, not for production use". Its own
-    notes add that the JavaScript engine "is <strong>not a security sandbox</strong>: open
-    controlled content only".
-  </p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>Download</th><th>What it is</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Windows</strong> <code>…-win-x64.zip</code></td><td>One program file with the .NET runtime inside, about 47&nbsp;MB zipped. Unzip and run it; nothing to install. <strong>Not code-signed</strong>, so Windows SmartScreen may warn you before the first start.</td></tr>
-      <tr><td><strong>Linux</strong> <code>…-linux-x64.zip</code></td><td>The same for X11, about 48&nbsp;MB zipped. Also not code-signed.</td></tr>
-      <tr><td><strong>Android</strong> <code>…-arm64.apk</code></td><td>Installed by hand (sideloaded). Signed with the Broiler release key, whose fingerprint the release notes quote. Emulator-tested only.</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p style="margin-bottom:0">
-    What is <em>not</em> behind it yet: the Browser's review record reads pending, and is a
-    summary rather than a human review of its code. Its automated tests did pass on the exact
-    version the preview was built from. <a href="/status.html#download">What that means →</a>
-  </p>
+  <p>GitHub downloads {{release:browser}}</p>
+  <p>For Windows or Linux x64, choose the self-contained ZIP or install .NET 10 for the framework-dependent ZIP. Android users can install the ARM64 APK. Emulator testing alone does not establish physical-device support.</p>
+  <p>Desktop builds are unsigned. Human review is incomplete. Use trusted test content.
+    <a href="/status.html#download">All previews and limitations</a> ·
+    <a href="https://github.com/Broiler-Platform/Broiler.Browser">Source and documentation</a></p>
 </div>
 
 <div class="dev-strip">

@@ -11,7 +11,7 @@
       builds on.
     </p>
     <div class="tag-row" style="margin-top:1.4rem">
-      <span class="pill pill-pending">PENDING review for preview.2</span>
+      <span class="pill pill-pending">Human review pending</span>
       <span class="pill pill-plain">net10.0</span>
       <span class="pill pill-plain">Apache-2.0</span>
       <span class="pill pill-plain">2 assemblies</span>
@@ -126,10 +126,7 @@ dotnet test Broiler.Dom.slnx</code></pre>
 <p>
   CI builds both libraries and runs both suites on Linux and Windows — deliberately, because a
   tokenizer is where two hosts disagree about newlines, string comparison and culture. The
-  repository restores from nuget.org only, and the packages are there: consumers currently pin
-  <code>Broiler.Dom</code> at <code>0.1.0-preview.8</code> and <code>Broiler.Dom.Html</code> at
-  <code>0.1.0-preview.11</code>. This is the one component whose packaging document still also
-  offers GitHub Packages as a publish target.
+  repository publishes <a href="/packages.html#dom">Broiler.Dom and Broiler.Dom.Html</a> on NuGet.
 </p>
 
 <h2 id="status">Status and known issues</h2>

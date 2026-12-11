@@ -1,4 +1,4 @@
-{"title": "Broiler.UI — Broiler Platform", "desc": "Broiler's platform-neutral retained-mode UI toolkit: 60 packages, one contract and one Standard implementation per control, real break-out OS windows and owner-drawn chrome.", "nav": "developers"}
+{"title": "Broiler.UI — Broiler Platform", "desc": "The retained-mode UI framework, Standard and Stage controls, extended editors, shell dialogs and host integration.", "nav": "developers"}
 ---
 <section class="page-head">
   <div class="wrap">
@@ -12,7 +12,6 @@
     </p>
     <div class="tag-row" style="margin-top:1.4rem">
       <span class="pill pill-pending">HUMAN_REVIEW pending</span>
-      <span class="pill pill-plain">60 packages</span>
       <span class="pill pill-plain">net10.0</span>
       <span class="pill pill-plain">Apache-2.0</span>
     </div>
@@ -27,9 +26,12 @@
 <h2 id="shape">The shape of the toolkit</h2>
 
 <p>
-  60 packages, all plain <code>net10.0</code>, published to nuget.org only. Every one ships XML
-  documentation and a <code>.snupkg</code> symbol package and is built deterministically with
-  SourceLink.
+  The core repository supplies general-purpose controls, the Standard theme and Stage controls.
+  <a href="https://github.com/Broiler-Platform/Broiler.UI.Extended">Broiler.UI.Extended</a>
+  provides rich text, code editing and formatting-code views.
+  <a href="https://github.com/Broiler-Platform/Broiler.UI.Shell">Broiler.UI.Shell</a>
+  provides file, colour, font, About, print and scan dialogs. All three use the
+  <code>Broiler.UI</code> package prefix.
 </p>
 
 <div class="table-wrap">
@@ -38,7 +40,8 @@
   <tbody>
     <tr><td><code>Broiler.UI</code></td><td>Neutral root: element tree, <code>UiSession</code>, layout protocol, input routing, host and accessibility contracts. <strong>No controls.</strong></td></tr>
     <tr><td><code>Broiler.UI.Standard</code></td><td>Shared Standard-control infrastructure — theme tokens, visual states, painting and service plumbing. Exposes no concrete control.</td></tr>
-    <tr><td><code>Broiler.UI.All</code></td><td>Meta-package: every contract and its Standard implementation. Dependencies only, no assembly.</td></tr>
+    <tr><td><code>Broiler.UI.Stage.All</code></td><td>Stage controls, including media and tile views.</td></tr>
+    <tr><td><code>Broiler.UI.All</code></td><td>Bundle of core Standard controls and their contracts.</td></tr>
   </tbody>
 </table>
 </div>
@@ -46,7 +49,7 @@
 <h3 id="controls">Control families</h3>
 
 <p>
-  Each control type ships as a contract package and a <code>.Standard</code> implementation —
+  A typical Standard control ships as a contract package and a <code>.Standard</code> implementation —
   <code>Broiler.UI.Button</code> and <code>Broiler.UI.Button.Standard</code>, and so on. An
   implementation depends on its own contract and on <code>Broiler.UI.Standard</code>, so a
   single <code>.Standard</code> reference pulls in everything that control needs.
@@ -56,9 +59,10 @@
 <table>
   <thead><tr><th>Family</th><th>Controls</th></tr></thead>
   <tbody>
-    <tr><td>Shell</td><td><code>Window</code>, <code>Dialog</code>, <code>AboutDialog</code>, <code>Tooltip</code>, <code>FileDialog</code>, <code>FontDialog</code></td></tr>
+    <tr><td>Shell</td><td><code>Window</code>, <code>Dialog</code>, <code>AboutDialog</code>, <code>Tooltip</code>, <code>FileDialog</code>, <code>FontDialog</code>, <code>ColorDialog</code>, <code>PrintDialog</code>, <code>ScanDialog</code></td></tr>
     <tr><td>Layout</td><td><code>Panel</code>, <code>ScrollView</code>, <code>Splitter</code>, <code>TabView</code></td></tr>
     <tr><td>Content</td><td><code>Label</code>, <code>ImageView</code>, <code>ProgressBar</code></td></tr>
+    <tr><td>Stage</td><td><code>MediaCard</code>, <code>MediaStage</code>, <code>MediaTransport</code>, <code>TileGrid</code></td></tr>
     <tr><td>Commands</td><td><code>Button</code>, <code>ToggleButton</code>, <code>Toolbar</code>, <code>Menu</code></td></tr>
     <tr><td>Value and selection</td><td><code>CheckBox</code>, <code>RadioButton</code>, <code>Slider</code>, <code>SpinBox</code>, <code>ListView</code>, <code>ComboBox</code>, <code>TreeView</code></td></tr>
     <tr><td>Text</td><td><code>Edit</code>, <code>CodeEditor</code>, <code>RichEdit</code>, <code>FormatCodeView</code></td></tr>
@@ -69,7 +73,7 @@
 <p class="small">
   <code>Broiler.UI.RichEdit.Rtf</code> sits outside the pairing: it is an optional integration
   that adds RTF load and save to <code>Broiler.UI.RichEdit</code> through
-  <code>Broiler.Documents.Rtf</code>. The newest control, <code>StandardAboutDialog</code>, shows
+  <code>Broiler.Documents.Rtf</code>. The About dialog, <code>StandardAboutDialog</code>, shows
   application metadata and a scrollable list of the loaded <code>Broiler.*</code> component
   versions.
 </p>

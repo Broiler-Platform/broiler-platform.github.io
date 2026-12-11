@@ -27,6 +27,8 @@ try {
     '/applications/browser.html', '/de/applications/browser.html',
     '/applications/writer.html', '/de/applications/writer.html',
     '/applications/code.html', '/de/applications/code.html',
+    '/applications/cells.html', '/de/applications/cells.html',
+    '/applications/plate.html', '/de/applications/plate.html',
     '/applications/mail.html', '/de/applications/mail.html', '/de/about.html']) {
     await page.goto(origin + path);
     const broken = await page.locator('img').evaluateAll(async images => {
@@ -56,7 +58,8 @@ try {
   for (const headerFont of [null, 'monospace']) {
     for (const width of [320, 390, 768]) {
       await page.setViewportSize({ width, height: 844 });
-      for (const path of ['/de/', '/de/applications.html', '/de/applications/writer.html', '/architecture.html']) {
+      for (const path of ['/de/', '/de/applications.html', '/de/applications/writer.html', '/architecture.html',
+        '/applications.html', '/about.html', '/status.html', '/de/status.html', '/components.html', '/packages.html']) {
         await page.goto(origin + path);
         if (headerFont) await page.addStyleTag({ content: '.site-header { --font-sans: monospace; --font-display: monospace; }' });
         const dimensions = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, viewport: innerWidth }));

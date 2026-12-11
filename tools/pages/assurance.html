@@ -26,7 +26,7 @@
     and evaluation</strong>. It must not be presented as production-ready, security-audited, or
     free of defects or vulnerabilities. Several components were approved for first-preview use,
     usually with conditions — but every one of those approvals names a 2026-07-01 commit that the
-    source has since moved past. The other review records remain pending, explicitly state that
+    source has since moved past. Other review records show partial or pending coverage, explicitly state that
     they are not approvals, or do not exist.
   </p>
 </div>
@@ -46,7 +46,7 @@
   </div>
   <div class="card">
     <span class="card-kicker">Per file</span>
-    <h3><code>.broiler-review/</code></h3>
+    <h3><code>.hairs-review/</code></h3>
     <p>
       A review record per source file, committed beside the source: status, reviewer, date, the
       hash of the reviewed content, provenance revision and notes. Staleness is decided by
@@ -59,8 +59,7 @@
     <h3><code>CODE-ASSURANCE.md</code></h3>
     <p>
       Generated per-unit metadata — review state, security risk, IP risk, resource impact —
-      fingerprinted against the version certified. Four components and three applications carry
-      it so far; four more have opted in without a report yet.
+      fingerprinted against the version certified. See the <a href="#adoption">per-unit reports</a> for coverage.
     </p>
     <p class="small"><strong>Strength:</strong> it measures the absence of review precisely, rather than leaving it blank.</p>
   </div>
@@ -73,7 +72,7 @@
   older commit. The review files deliberately require a real developer to supply the evidence and
   sign the decision; AI tools must not select or sign it. Every approval below names one exact
   commit and says that any later source change invalidates it — so where the source has moved
-  on, the table says so. Five repositories carry no record at all.
+  on, the table says so.
 </p>
 
 <h3 id="records-components">Components</h3>
@@ -89,14 +88,16 @@
     <tr><td><code>Broiler.JS</code></td><td><span class="pill pill-pending">Pending</span> final human review. Available only for first preview with safety warnings; execution and host integration are security-sensitive and are <strong>not a sandbox</strong>.</td></tr>
     <tr><td><code>Broiler.Layout</code></td><td><span class="pill pill-pending">Approval is stale</span>. Approved with conditions for first preview at commit <code>6eaa76c</code> (2026-07-01); the component has changed substantially since, so its README says the approval must not be treated as covering current source.</td></tr>
     <tr><td><code>Broiler.UI</code></td><td><span class="pill pill-pending">Pending</span>. Text editing, IME, clipboard and privacy handling unreviewed; accessibility has no recorded evidence. A 2026-09-13 engineering review in <code>docs/component-review.md</code> states that it is not the human approval.</td></tr>
-    <tr><td><code>Broiler.VM</code></td><td><span class="pill pill-pending">Pending</span>, generated. 0 of 5,773 relevant code units reviewed — and eight packages were published on 2026-09-23 regardless (<a href="#policy">below</a>).</td></tr>
+    <tr><td><code>Broiler.VM</code></td><td><span class="pill pill-pending">Pending</span>, generated. 0 of 6,081 relevant code units reviewed — and eight packages were published on 2026-09-23 regardless (<a href="#policy">below</a>).</td></tr>
     <tr><td><code>Broiler.HtmlBridge</code></td><td><span class="pill pill-pending">Pending</span>. No reviewer assigned; the component must not be described as human-approved.</td></tr>
     <tr><td><code>Broiler.JSeal</code></td><td><span class="pill pill-pending">Pending</span> in all four scopes — the contracts, both providers and the test suite. No reviewer assigned, no reviewed commit.</td></tr>
-    <tr><td><code>Broiler.Net</code></td><td><span class="pill pill-pending">Pending</span>, generated. 0 of 270 relevant code units reviewed.</td></tr>
+    <tr><td><code>Broiler.Net</code></td><td><span class="pill pill-pending">Pending</span>, generated. 0 of 297 relevant code units reviewed.</td></tr>
     <tr><td><code>Broiler.DateTime</code></td><td><span class="pill pill-ok">Approved</span> for preview at commit <code>3decee8</code> (2026-07-01), and the source has changed since, which the record says invalidates the approval. Its new per-unit record reads <code>PENDING</code>, 0 of 64 units. Residual risk is normal parser/date-time semantics and caller misuse in critical domains.</td></tr>
-    <tr><td><code>Broiler.Regex</code></td><td><span class="pill pill-ok">Approved</span> for preview at commit <code>d5b07a0</code> (2026-07-01), and the engine source has changed since, which the record says invalidates the approval. Its new per-unit record reads <code>PENDING</code>, 0 of 222 units. Resource-exhaustion risk from large or adversarial input remains <em>despite</em> a step budget.</td></tr>
+    <tr><td><code>Broiler.Regex</code></td><td><span class="pill pill-ok">Approved</span> for preview at commit <code>d5b07a0</code> (2026-07-01), and the engine source has changed since, which the record says invalidates the approval. Its new per-unit record reads <code>PENDING</code>, 0 of 384 units. Resource-exhaustion risk from large or adversarial input remains <em>despite</em> a step budget.</td></tr>
     <tr><td><code>Broiler.Unicode</code></td><td><span class="pill pill-ok">Approved with conditions</span> at commit <code>89f134e</code> (2026-07-01); the source has changed since. Runtime libraries use committed data; developer-operated tools download Unicode/CLDR data and require review for refreshes.</td></tr>
-    <tr><td><code>Broiler.Input</code>, <code>Broiler.Media</code>, <code>Broiler.Documents</code>, <code>Broiler.Native</code></td><td><span class="pill pill-risk">No record at all</span>. None of these repositories carries a <code>HUMAN_REVIEW.md</code>, and all four publish preview packages to nuget.org.</td></tr>
+    <tr><td>Broiler.Input, Broiler.Media, Broiler.UI.Extended, Broiler.UI.Shell</td><td>Pending. See the <a href="/components.html">component records</a>.</td></tr>
+    <tr><td>Broiler.Native</td><td>Partial review. The remaining units still need a decision.</td></tr>
+    <tr><td>Broiler.Documents, Documents.Codecs, Documents.Codecs.Pdf, Hosting, Data, Terminal</td><td>No top-level HUMAN_REVIEW.md in the inspected checkouts.</td></tr>
   </tbody>
 </table>
 </div>
@@ -114,11 +115,10 @@
 <table>
   <thead><tr><th>Application</th><th>Recorded status</th></tr></thead>
   <tbody>
-    <tr><td><code>Broiler.Browser</code></td><td><span class="pill pill-pending">Pending</span> for the repository — and a summary only, not a repository-level approval. Its public pre-release <code>0.1.0-preview.1</code> was published on 2026-09-30.</td></tr>
-    <tr><td><code>Broiler.Writer</code></td><td><span class="pill pill-risk">No record at all</span>. The repository carries no <code>HUMAN_REVIEW.md</code>, so no checkout should be described as human-approved. <strong>It nonetheless has public GitHub pre-releases</strong> — <code>0.1.0-preview.3</code>, <code>.4</code> and <code>.5</code>, published 2026-09-22 to 2026-09-30.</td></tr>
-    <tr><td><code>Broiler.Plate</code></td><td><span class="pill pill-pending">Pending</span>, generated on 2026-09-30. 0 of 248 relevant code units reviewed. Its public pre-release <code>0.1.0-preview.2</code> was published on 2026-09-22, before the record existed.</td></tr>
-    <tr><td><code>Broiler.Mail</code></td><td><span class="pill pill-pending">Pending</span>, generated. 0 of 420 relevant code units reviewed.</td></tr>
-    <tr><td><code>Broiler.Code</code></td><td><span class="pill pill-pending">Pending</span>, generated. 0 of 1,499 relevant code units reviewed.</td></tr>
+    <tr><td>Broiler.Browser</td><td>Pending summary only. No repository-level approval.</td></tr>
+    <tr><td>Broiler.Writer and Broiler.Cells</td><td>No top-level HUMAN_REVIEW.md. Neither preview has a recorded human approval.</td></tr>
+    <tr><td>Broiler.Plate, Broiler.Mail, Broiler.Code and Broiler.Broadplay</td><td>Pending. See <a href="#adoption">per-unit records</a>.</td></tr>
+    <tr><td>Broiler.Fond</td><td>Pending. No distributable candidate approved.</td></tr>
   </tbody>
 </table>
 </div>
@@ -139,12 +139,13 @@
 </p>
 
 <div class="code">
-  <div class="code-head"><span class="code-title">coverage over any repository</span><button class="copy-btn" type="button">Copy</button></div>
-  <pre><code>dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -- coverage --root .</code></pre>
+  <div class="code-head"><span class="code-title">coverage in Broiler.Code</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre><code>dotnet tool restore
+dotnet tool run hairs -- coverage --root .</code></pre>
 </div>
 
 <p>
-  Records live in <code>.broiler-review/</code> beside the source and are committed, so human
+  Records live in <code>.hairs-review/</code> beside the source and are committed, so human
   review becomes part of the project's history — and a pull request can be told which reviews it
   invalidated.
 </p>
@@ -176,7 +177,7 @@
   <div class="card">
     <h3>The editor and CI cannot disagree</h3>
     <p>
-      <code>Broiler.Code.Review</code> has no UI reference at all, so the coverage number CI
+      <code>Hairs</code> has no UI reference at all, so the coverage number CI
       publishes and the badge the editor draws are computed by the same code. A dirty document
       cannot be marked reviewed, and a review cannot be recorded without a reviewer.
     </p>
@@ -201,93 +202,39 @@
 </table>
 </div>
 
-<div class="callout callout-ember">
-  <p class="callout-title">A component that has not adopted the system is not at 0 %</p>
-  <p>
-    It is <strong>unmeasured</strong> — which is a weaker position, not a stronger one. Every
-    record that exists reads 0 %. Everything else — CSS, Graphics, HTML, Input, Layout,
-    Documents, HtmlBridge, JSeal, Native, Unicode, Writer and the browser's own <code>src/</code>
-    — reports nothing.
-  </p>
-</div>
+<h3 id="adoption">Per-unit records</h3>
 
-<h3 id="adoption">Who carries per-unit records</h3>
-
+<p>These figures come from the component reports in the aggregate checkout on 11 December 2026.
+  Each link opens the repository’s current report. A missing measurement gives no information
+  about coverage. Partial review does not certify the whole component.</p>
 <div class="table-wrap">
 <table>
-  <thead><tr><th>Repository</th><th class="num">Relevant units</th><th class="num">Human reviewed</th><th class="num">Security: High</th><th class="num">Critical</th></tr></thead>
+  <thead><tr><th>Report</th><th class="num">Relevant units</th><th class="num">Human reviewed</th></tr></thead>
   <tbody>
-    <tr><td><code>Broiler.VM</code></td><td class="num">5,773</td><td class="num"><strong>0 %</strong></td><td class="num">1,576</td><td class="num">253</td></tr>
-    <tr><td><code>Broiler.Net</code></td><td class="num">270</td><td class="num"><strong>0 %</strong></td><td class="num">185</td><td class="num">0</td></tr>
-    <tr><td><code>Broiler.Regex</code></td><td class="num">222</td><td class="num"><strong>0 %</strong></td><td class="num">96</td><td class="num">0</td></tr>
-    <tr><td><code>Broiler.DateTime</code></td><td class="num">64</td><td class="num"><strong>0 %</strong></td><td class="num">16</td><td class="num">8</td></tr>
-    <tr><td><code>Broiler.Code</code></td><td class="num">1,499</td><td class="num"><strong>0 %</strong></td><td class="num">650</td><td class="num">36</td></tr>
-    <tr><td><code>Broiler.Mail</code></td><td class="num">420</td><td class="num"><strong>0 %</strong></td><td class="num">191</td><td class="num">18</td></tr>
-    <tr><td><code>Broiler.Plate</code></td><td class="num">248</td><td class="num"><strong>0 %</strong></td><td class="num">58</td><td class="num">10</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Broadplay/blob/main/CODE-ASSURANCE.md">Broiler.Broadplay</a></td><td class="num">253</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Code/blob/main/CODE-ASSURANCE.md">Broiler.Code</a></td><td class="num">799</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.DateTime/blob/main/CODE-ASSURANCE.md">Broiler.DateTime</a></td><td class="num">64</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Input/blob/main/CODE-ASSURANCE.md">Broiler.Input</a></td><td class="num">972</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Mail/blob/main/CODE-ASSURANCE.md">Broiler.Mail</a></td><td class="num">3,250</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Media/blob/main/CODE-ASSURANCE.md">Broiler.Media</a></td><td class="num">1,496</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Native/blob/main/CODE-ASSURANCE.md">Broiler.Native</a></td><td class="num">1,008</td><td class="num">66</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Net/blob/main/CODE-ASSURANCE.md">Broiler.Net</a></td><td class="num">297</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Plate/blob/main/CODE-ASSURANCE.md">Broiler.Plate</a></td><td class="num">253</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.RegEx/blob/main/CODE-ASSURANCE.md">Broiler.RegEx</a></td><td class="num">384</td><td class="num">0</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.VM/blob/main/CODE-ASSURANCE.md">Broiler.VM</a></td><td class="num">6,081</td><td class="num">0</td></tr>
   </tbody>
 </table>
 </div>
 
-<p class="small">
-  Net, Regex and DateTime generated their first records on 2026-09-30. Broiler.JS, Broiler.DOM,
-  Broiler.UI and Broiler.Media committed their <code>assurance.config.json</code> the same day:
-  they have opted in and annotation is under way, but there is no generated report yet and so no
-  coverage figure to quote.
-</p>
+<h3 id="vm-numbers">Reading the VM report</h3>
+<p>Broiler.VM records 10,719 code units across 316 files. Its rules exempt 4,638 units.
+  All 6,081 relevant units have an assessment and all still await human review.
+  The <a href="/components/vm.html#assurance">VM guide</a> explains the distinction.</p>
 
-<h3 id="vm-numbers">Broiler.VM, the largest record, in full</h3>
-
-<div class="stats" style="margin:1.6rem 0">
-  <div class="stat"><span class="stat-num">235</span><span class="stat-label">Files scanned, all carrying an annotation</span></div>
-  <div class="stat"><span class="stat-num">5,773</span><span class="stat-label">Relevant code units of 10,226, 100 % annotated (4,453 exempt by predicate)</span></div>
-  <div class="stat"><span class="stat-num accent">0 %</span><span class="stat-label">Human reviewed — every relevant unit <code>HUMAN_PENDING</code></span></div>
-  <div class="stat"><span class="stat-num">1,576</span><span class="stat-label">Units at <em>High</em> security risk, 253 <em>Critical</em> (4,201 Medium, 954 Low, 9 None)</span></div>
-</div>
-
-<p>
-  Resource impact peaks at 8 / 10 and averages 1.7 / 10 over the annotated units. The high-risk
-  list is not abstract: it opens with the bounded binary reader, the bounded allocator, the
-  verifier contracts and the profile-identity parser — exactly the code that stands between a
-  malformed artifact and the host.
-</p>
-
-<p>
-  The report is generated, not written. It is regenerated by the test run itself, which also
-  rewrites <code>HUMAN_REVIEW.md</code>, the manifest and every generated source header — so the
-  file and the code cannot drift apart.
-</p>
-
-<h3 id="tooling">Signing one declaration, and the shared tool</h3>
-
-<p>
-  Broiler Code now does both halves outside Broiler.VM. Its review pane signs <strong>one
-  declaration at a time</strong>: it writes the reviewer's name into that declaration's
-  <code>// Broiler-Human:</code> line and never writes a fingerprint. And its
-  <code>broiler-review</code> command line brings the same annotation to other repositories — a
-  component commits <code>assurance.config.json</code>, then <code>list</code>s the units that need
-  a block, <code>insert</code>s machine assessments, and <code>generate</code>s the headers and the
-  three component-level files; from then on <code>check</code> holds the tree to what
-  <code>generate</code> would write.
-</p>
-
-<div class="code">
-  <div class="code-head"><span class="code-title">the assurance commands</span><button class="copy-btn" type="button">Copy</button></div>
-  <pre><code>broiler-review assurance list     --root &lt;dir&gt;
-broiler-review assurance insert   --root &lt;dir&gt; --assessments &lt;file.json&gt;
-broiler-review assurance generate --root &lt;dir&gt;
-broiler-review assurance check    --root &lt;dir&gt; [--release]
-broiler-review assurance status   --root &lt;dir&gt;
-
-# no command of that name is installed; a workflow runs it as
-dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -c Release -- assurance ...</code></pre>
-</div>
-
-<p class="small">
-  With <code>--release</code>, <code>check</code> fails while any relevant unit lacks a decision
-  bound to its current fingerprint — the gate each generated <code>HUMAN_REVIEW.md</code> names.
-  The design is in Broiler Code's
-  <a href="https://github.com/Broiler-Platform/Broiler.Code/blob/main/docs/architecture/broiler-code-assurance-cli.md">assurance CLI record</a>.
-</p>
+<h3 id="tooling">Review tooling</h3>
+<p>Broiler.Code uses the Hairs library and command-line tool.
+  See the <a href="/developers/code.html#assurance-cli">commands for file coverage and declaration checks</a>.
+  Only human reviewers can make and sign a review decision.</p>
 
 <h3 id="policy">The release policy</h3>
 
@@ -296,10 +243,8 @@ dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -c Release -- assu
   <p>
     An official release fails on <strong>any</strong> unresolved assurance state —
     <code>PENDING</code>, <code>STALE</code>, an unknown reviewer, a missing review, a fingerprint
-    mismatch, or an invalid review transition. Because every relevant unit in every adopted
-    record is <code>PENDING</code>, <strong>no component is currently eligible for an official
-    release</strong>, and the components that have not adopted the system cannot be assessed
-    against that gate at all.
+    mismatch, or an invalid review transition. Each measured repository still has pending decisions.
+    Components without a report cannot be assessed against that gate.
   </p>
   <p style="margin-bottom:0">
     Implementing, landing and evidencing a milestone may proceed without a review decision.
@@ -312,23 +257,11 @@ dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -c Release -- assu
   <p class="callout-title">Things have shipped ahead of that gate</p>
   <ul style="margin-bottom:0">
     <li><strong>Broiler.VM</strong> published eight packages to nuget.org on 2026-09-23 while its <code>HUMAN_REVIEW.md</code> read <code>PENDING</code>. Its status ledger records the publication and leaves to the owner whether the prohibition is revised or the publication answered.</li>
-    <li><strong>Broiler Writer</strong> published public GitHub pre-releases <code>0.1.0-preview.3</code> to <code>.5</code> (2026-09-22 to 2026-09-30) from a repository with no <code>HUMAN_REVIEW.md</code>. The desktop builds are not code-signed; the Android packages are signed with the Broiler release key.</li>
-    <li><strong>Broiler Plate</strong> published a public GitHub pre-release, <code>0.1.0-preview.2</code>, on 2026-09-22, when the repository had no review record at all; the generated record added on 2026-09-30 reads <code>PENDING</code>, 0 of 248 units. The build is not code-signed.</li>
-    <li><strong>Broiler Browser</strong> published a public GitHub pre-release, <code>0.1.0-preview.1</code>, on 2026-09-30, while its <code>HUMAN_REVIEW.md</code> reads <code>PENDING</code> as a summary only. The desktop builds are not code-signed; the Android packages are signed with the Broiler release key.</li>
-    <li><strong>Every component</strong> publishes preview packages to nuget.org — the four with no review record at all (Input, Media, Documents, Native) included.</li>
+    <li>Browser, Writer, Plate and Cells have <a href="/status.html#download">public previews</a>
+      ahead of full human approval. Desktop builds are unsigned.</li>
+    <li>Publishing a <a href="/packages.html#versions">NuGet package</a> does not confer approval.</li>
   </ul>
 </div>
-
-<p>
-  The platform-wide table that is meant to summarise all of this — kept in the Broiler.Browser
-  repository's <code>CODE-ASSURANCE.md</code> — is <strong>hand-maintained</strong>, which is
-  exactly the kind of summary the policy warns against, and it says so itself. It has fallen
-  behind: last touched on 2026-09-16, it still reads "one component has adopted", lists Broiler.VM
-  at 905 relevant units, and says a platform-wide tool every component could share does not exist
-  yet — although Broiler Code's <a href="#tooling"><code>broiler-review assurance</code></a> commands
-  are exactly that. The table on this page is taken from the components' generated reports
-  instead.
-</p>
 
 <h2 id="ai">AI-assisted development</h2>
 

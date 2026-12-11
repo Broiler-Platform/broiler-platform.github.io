@@ -109,7 +109,7 @@
 <ul class="checklist">
   <li>Background Raw Input and evdev event streaming require <strong>explicit acknowledgement</strong>.</li>
   <li>Diagnostics must not emit typed text, movement timelines or native device paths by default — a keylogger-shaped diagnostic is not an acceptable default even in a debug build.</li>
-  <li>On Android, only the Browser declares <code>INTERNET</code>, and cleartext traffic is disabled for both applications.</li>
+  <li>The Android manifests for Browser and Mail declare <code>INTERNET</code>. Writer and Cells omit it. All four disable cleartext traffic.</li>
   <li>The Browser's cookies live in memory only: there is no cookie persistence yet, so every cookie ends when the process does.</li>
   <li>The Android input providers make no native or Java calls at all: the host reads the real Android objects and forwards primitives.</li>
 </ul>
@@ -177,12 +177,10 @@
 </ul>
 
 <p>
-  That position now applies to files people can download. The Browser, Writer and Plate
-  previews on GitHub describe themselves as builds "for evaluation and testing, not for
-  production use", and the Browser's adds that Broiler.JS is not a security sandbox and only
-  controlled content should be opened. None of those builds is covered by a human review: the
-  Browser's record is a <code>PENDING</code> summary, the Writer has no review record, and
-  Plate's reads <code>PENDING</code>. <a href="/status.html#download">What can be downloaded →</a>
+  Browser, Writer, Cells and Plate have public previews ahead of complete review.
+  Desktop downloads are unsigned. Use only trusted content, keep copies of your documents
+  and avoid sensitive information. See <a href="/status.html#download">downloads</a> and
+  <a href="/assurance.html#records-apps">review status</a>.
 </p>
 
 <p>

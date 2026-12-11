@@ -12,8 +12,6 @@
       behaviour deliberately live outside it.
     </p>
     <div class="tag-row" style="margin-top:1.4rem">
-      <span class="pill pill-preview">Consumers pin preview.14</span>
-      <span class="pill pill-plain">9 packages</span>
       <span class="pill pill-plain">Apache-2.0</span>
       <span class="pill pill-risk">Untrusted binary input</span>
     </div>
@@ -59,6 +57,7 @@
   <thead><tr><th>Assembly</th><th>Role</th></tr></thead>
   <tbody>
     <tr><td><code>Broiler.Media</code></td><td>Shared base: <code>MediaCodec</code>, the immutable <code>MediaCodecCatalog</code>, probing, <code>MediaInput</code>, limits, diagnostics, the base output lifecycle</td></tr>
+    <tr><td><code>Broiler.Media.Containers</code></td><td>Container identification, bounded readers, demultiplexing and Matroska/WebM writing.</td></tr>
     <tr><td><code>Broiler.Media.Audio</code></td><td>Audio abstraction: <code>AudioCodec</code>, <code>AudioBuffer</code>, <code>AudioStreamInfo</code>, <code>IAudioOutput</code></td></tr>
     <tr><td><code>Broiler.Media.Audio.Managed</code></td><td>Managed audio decoders (RIFF/WAVE PCM)</td></tr>
     <tr><td><code>Broiler.Media.Video</code></td><td>Video abstraction: <code>VideoCodec</code>, <code>IVideoSession</code>, <code>IVideoOutput</code>, session state and events</td></tr>
@@ -66,7 +65,7 @@
     <tr><td><code>Broiler.Media.Video.MediaFoundation</code></td><td>Windows-only video via <code>IMFMediaEngine</code>, presenting to a borrowed HWND. Targets plain <code>net10.0</code> with platform annotations, so it restores and builds on Linux too; playback needs Windows</td></tr>
     <tr><td><code>Broiler.Media.Image</code></td><td>Image abstraction: <code>ImageCodec</code>, <code>ImageBuffer</code>, <code>ImageFrame</code>, <code>ImageSequence</code></td></tr>
     <tr><td><code>Broiler.Media.Image.Managed</code></td><td>Managed image codecs (PNG/APNG, JPEG, BMP, GIF, WebP, JBIG2, JPEG 2000)</td></tr>
-    <tr><td><code>Broiler.Media.All</code></td><td>Dependencies-only meta-package over all eight runtime assemblies — <strong>now including</strong> the Windows video contracts and the Media Foundation backend.</td></tr>
+    <tr><td><code>Broiler.Media.All</code></td><td>Dependencies-only meta-package over the runtime assemblies — <strong>now including</strong> the Windows video contracts and the Media Foundation backend.</td></tr>
   </tbody>
 </table>
 </div>
@@ -138,7 +137,7 @@ dotnet build Broiler.Media.slnx -c Release
 <p class="small">
   Tests are self-hosted console runners rather than a test framework, so there is nothing for
   <code>dotnet test</code> to discover. CI builds and tests <code>Release</code> on Ubuntu and
-  Windows and packs all nine packages on Windows; publishing goes to nuget.org only. There is no
+  Windows and packs the libraries on Windows; publishing goes to nuget.org only. There is no
   <code>HUMAN_REVIEW.md</code> in this repository.
 </p>
 

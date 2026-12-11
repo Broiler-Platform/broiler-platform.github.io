@@ -33,6 +33,11 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Refresh public preview links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/previews.py
+
       - name: Build
         run: python tools/build.py --out _site
 

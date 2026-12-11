@@ -6,6 +6,25 @@ written from scratch in .NET. Broiler stands for Browser and Office in Intermedi
 
 Live at **<https://broiler-platform.github.io/>**.
 
+## Release numbers and shared content
+
+The Site workflow runs `python tools/previews.py` before rendering the pages.
+It reads public GitHub releases by publication time, including prereleases and
+excluding drafts. Desktop and Android downloads require native assets. Browser
+editions require a web artifact descriptor and can ship separately. The existing
+web integration checks the artifacts before deployment.
+
+Run the same command with an authenticated GitHub CLI to refresh
+`tools/previews.json` for offline builds. Commit that snapshot when updating
+the site. Pages use `{{release:writer}}` and `{{release:writer-web}}` for the
+linked versions and publication dates. The English and German app cards and
+download tables live in `tools/partials/` and are included with `{{apps}}`
+and `{{downloads}}`. Rebuild all pages after changing a shared file.
+
+The package table is a dated NuGet snapshot. Check the linked package IDs
+on nuget.org when updating it. A version pinned in a consuming project
+can be older than the published package.
+
 ## Browser app entry points
 
 The website also hosts the independently published WebAssembly products:
@@ -59,8 +78,8 @@ stable .NET 10 versions without a patch-version lock. Early descriptors containi
 a workload-set version plus blank output lines remain supported. Prerelease SDKs
 and workloads, other .NET major versions and ambiguous provenance are rejected.
 
-Files live under `/demo/releases/<version>/`, `/writer/releases/<version>/` and
-`/cell/releases/<version>/`. All published web versions discovered in the
+Files live under `/demo/releases/<version>/`, `/writer/releases/<version>/`,
+`/cell/releases/<version>/` and `/plate/releases/<version>/`. All published web versions discovered in the
 producer release history are retained, and duplicate component versions are
 rejected. Keep those producer releases/assets published while historical URLs
 are required. The build stops before a 900 MiB site storage budget rather than
@@ -68,23 +87,24 @@ silently pruning rollback versions.
 
 `/office-web-site.json` records selected versions, producer release/asset IDs,
 tags/commits, digests and retained file inventories. `/office-web.json` pins the
-Launcher to the selected Writer and Cell version URLs on this website. The
+Launcher to the selected Writer, Cells and Plate version URLs on this website. The
 complete marketing site, products and catalog are one Pages deployment; there
-is no separate three-repository promotion step in this hosting configuration.
+is no separate cross-repository promotion step in this hosting configuration.
 The Launcher and editors must include their website-path support before their
-producer releases are published. Browser/Plate remain disabled.
+producer releases are published. Browser remains disabled.
 
 The workflow runs extracted-product smoke tests plus website entry/navigation
 tests in Chromium, Firefox and WebKit, checks website links and markup, and
 rechecks every deployed product file. Evidence and the resolved release ledger
 are uploaded as `website-web-product-evidence`. Pull requests perform the same
 checks without deploying. Only `main` deploys. Use the manual `require_products`
-option to fail until all three producer releases are available; its default
+option to fail until all four producer releases are available; its default
 permits the honest availability pages while the first releases are prepared.
 
 To reproduce locally (Python 3, authenticated GitHub CLI, Node 24):
 
 ```bash
+python tools/previews.py
 python tools/build.py --out _site
 python -m unittest discover -s tools/tests -v
 python tools/web_products.py --out _site
@@ -102,10 +122,10 @@ build produces marketing and availability pages without accessing GitHub.
 ### Short-domain forwarding
 
 Configure **HTTP URL forwarding** at the domain provider or another redirect
-service, with HTTPS certificates for all three source domains, to the table's
+service, with HTTPS certificates for all four source domains, to the table's
 targets. Use ordinary redirects, not framed/masked forwarding. A DNS CNAME
 cannot redirect to a path, and setting the website's single Pages custom domain
-to one of these subdomains does not implement three path redirects. Keep this
+to one of these subdomains does not implement four path redirects. Keep this
 Pages site at `broiler-platform.github.io`.
 
 After a redirect the browser address and application origin are the website's.
@@ -113,7 +133,7 @@ Writer and Cell keep separate recovery database names, but share the website
 origin and storage quota. Existing recovery drafts on the old subdomain origins
 are not automatically migrated. Product return links go to `/demo/` on this
 origin, so working website navigation does not depend on the forwarding service.
-Check the three real HTTPS redirects after configuring the provider.
+Check the four real HTTPS redirects after configuring the provider.
 
 ## Who the site is for
 

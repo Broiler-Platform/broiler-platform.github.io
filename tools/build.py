@@ -46,6 +46,8 @@ import sys
 from pathlib import Path
 from html.parser import HTMLParser
 
+import previews
+
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "tools" / "pages"
 SHELL = ROOT / "tools" / "shell.html"
@@ -206,6 +208,16 @@ def render(shell: str, meta: dict, body: str) -> str:
     left = re.findall(r"%%(?!CONTENT%%)[A-Z_]+%%", page)
     if left:
         raise BuildError(f"unsubstituted placeholder(s) in shell.html: {sorted(set(left))}")
+    partials = ROOT / "tools/partials"
+    if language == "de":
+        partials /= "de"
+    body = re.sub(r"{{(apps|downloads)}}",
+                  lambda m: (partials / (m[1] + ".html")).read_text(encoding="utf-8").strip(), body)
+    if "{{release:" in body:
+        snapshot = json.loads(previews.SNAPSHOT.read_text(encoding="utf-8"))
+        body = re.sub(r"{{release:([a-z-]+)}}", lambda m: previews.link(m[1], snapshot, language), body)
+    if "{{" in body:
+        raise BuildError(f"{relative}: unresolved content placeholder")
     return page.replace("%%CONTENT%%", body)
 
 

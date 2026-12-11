@@ -1,4 +1,4 @@
-{"title": "The apps — Broiler Browser, Writer, Plate, Mail and Cells", "desc": "Open-source apps built on one platform: a web browser, a word processor, a document viewer, a mail app and a minimal spreadsheet, for Windows, Linux and Android.", "nav": "apps"}
+{"title": "The apps — Broiler Browser, Writer, Plate, Mail and Cells", "desc": "Open-source apps built on one platform: a web browser, a word processor, a document viewer, a mail app and a spreadsheet for Windows, Linux, Android and the web.", "nav": "apps"}
 ---
 <section class="page-head">
   <div class="wrap">
@@ -13,84 +13,18 @@
 </section>
 
 <section class="section">
-  <div class="wrap"><h2>Browser previews</h2><p>Open the browser edition directly, or check its current availability.</p><div class="hero-actions"><a class="btn btn-primary" href="/demo/">Broiler Office</a><a class="btn" href="/writer/">Broiler Writer</a><a class="btn" href="/cell/">Broiler Cell</a><a class="btn" href="/plate/">Broiler Plate</a></div></div>
+  <div class="wrap"><h2>Browser previews</h2><p>Open the browser edition directly, or check its current availability.</p><div class="hero-actions"><a class="btn btn-primary" href="/demo/">Broiler Office</a><a class="btn" href="/writer/">Broiler Writer</a><a class="btn" href="/cell/">Broiler Cells</a><a class="btn" href="/plate/">Broiler Plate</a></div></div>
 </section>
 
 <section class="section">
   <div class="wrap">
 
-    <div class="app-grid">
-      <a class="app-card" href="/applications/browser.html">
-        <img class="app-icon app-artwork" src="/assets/img/app-browser.png" alt="" width="56" height="56">
-        <h3>Broiler Browser</h3>
-        <p>
-          Type an address, follow links, fill in forms, keep favourites. It renders real pages
-          with an engine written from scratch — no Chromium inside.
-        </p>
-        <div class="platforms">
-          <span class="plat on">Windows</span><span class="plat on">Linux</span><span class="plat on">Android</span><span class="pill pill-preview">Preview download</span>
-        </div>
-      </a>
-
-      <a class="app-card" href="/applications/writer.html">
-        <img class="app-icon app-artwork" src="/assets/img/app-writer.png" alt="" width="56" height="56">
-        <h3>Broiler Writer</h3>
-        <p>
-          Write, format and save documents — DOCX, ODT, RTF, HTML, Markdown — with a
-          reveal-codes view that shows exactly what formatting is where.
-        </p>
-        <div class="platforms">
-          <span class="plat on">Windows</span><span class="plat on">Linux</span><span class="plat on">Android</span><span class="pill pill-preview">Preview download</span>
-        </div>
-      </a>
-
-      <a class="app-card" href="/applications/plate.html">
-        <img class="app-icon app-artwork" src="/assets/img/app-plate.png" alt="" width="56" height="56">
-        <h3>Broiler Plate</h3>
-        <p>
-          Open a document or picture, or browse folders as a thumbnail gallery. The read-only half of the
-          Writer, with pictures added.
-        </p>
-        <div class="platforms">
-          <span class="plat on">Windows</span><span class="plat on">Linux</span><span class="plat on">Web preview</span><span class="pill pill-preview">Preview download</span>
-        </div>
-      </a>
-
-      <a class="app-card" href="/applications/mail.html">
-        <img class="app-icon app-artwork" src="/assets/img/app-mail.png" alt="" width="56" height="56">
-        <h3>Broiler Mail</h3>
-        <p>
-          One mail account: receive and read mail over IMAP, render formatted mail, and compose
-          and send replies over encrypted connections. Deliberately small.
-        </p>
-        <div class="platforms">
-          <span class="plat on">Windows</span><span class="plat on">Android</span><span class="pill pill-preview">Preview</span>
-        </div>
-      </a>
-
-      <a class="app-card" href="/applications/cells.html">
-        <img class="app-icon app-artwork" src="/assets/img/app-cells.png" alt="" width="56" height="56">
-        <h3>Broiler Cells</h3>
-        <p>
-          A minimal spreadsheet: a grid of up to 100 by 100 cells with addresses like A1, typed
-          into directly and saved as CSV. No formulas — deliberately small.
-        </p>
-        <div class="platforms">
-          <span class="plat on">Windows</span><span class="plat on">Web preview</span><span class="pill pill-preview">Preview download</span>
-        </div>
-      </a>
-    </div>
+    {{apps}}
 
     <div class="status-band" style="margin-top:2.5rem">
-      <h3>Preview availability across the five main apps</h3>
-      <p style="margin-bottom:0">
-        The <a href="/applications/browser.html#get">Browser</a>,
-        <a href="/applications/writer.html#get">Writer</a>,
-        <a href="/applications/plate.html#get">Plate</a> and <a href="/applications/cells.html#get">Cells</a> have early preview builds on GitHub,
-        and <a href="/applications/mail.html#get">Mail</a> is in a preview state with automated builds for Windows and Android.
-        They are for trying out, not for real work: the desktop files are not code-signed, and
-        none of the code behind them has been through human review yet. <a href="/status.html#download">What that means in practice →</a>
-      </p>
+      <h3>Trying a preview</h3>
+      <p>Desktop builds are unsigned and human review is incomplete. Use trusted files and keep copies.
+        <a href="/status.html#download">Read the release and review notes →</a></p>
     </div>
 
     <h2 id="common">What they have in common</h2>
@@ -114,8 +48,7 @@
         <h3>No Broiler account, ever</h3>
         <p>
           None of the apps has a Broiler sign-in or telemetry. Mail signs in to your own mail
-          server only. On Android only the Browser may use the network at all, and unencrypted
-          connections are off.
+          server. Web editions can keep recovery drafts in local browser storage.
         </p>
       </div>
       <div class="feature">
@@ -133,78 +66,22 @@
         </p>
       </div>
       <div class="feature">
-        <h3>Small footprint (Windows 11, NativeAOT)</h3>
-        <p>
-          With NativeAOT there is no separate .NET runtime to install:
-          <a href="/applications/writer.html#footprint">Writer</a> is a 9&nbsp;MB download (21&nbsp;MB executable, 30&nbsp;MB private working set after start), and
-          <a href="/applications/cells.html#footprint">Cells</a> is a 7&nbsp;MB download (17&nbsp;MB executable, 27&nbsp;MB private working set after start).
-          The Browser's preview is larger, about 47&nbsp;MB zipped, because its JavaScript engine cannot be compiled that way yet.
-        </p>
+        <h3>Two desktop downloads</h3>
+        <p>Choose the self-contained ZIP for a complete app, or the smaller framework-dependent ZIP if you have .NET 10 installed.</p>
       </div>
     </div>
 
-    <h2 id="which">Which platforms</h2>
+    <h2 id="which">Platforms and previews</h2>
+    <p>Version links open the release notes and files on GitHub. The web links open the apps on this site.</p>
+    {{downloads}}
+    <p class="small">Mail has development builds for Windows and Android. A published Android package does not establish physical-device testing.</p>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>App</th><th class="center">Windows</th><th class="center">Linux</th><th class="center">Android</th><th class="center">In a browser</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Browser</strong></td>
-            <td class="center">Yes</td><td class="center">Yes</td>
-            <td class="center">Emulator-tested</td><td class="center">—</td>
-          </tr>
-          <tr>
-            <td><strong>Writer</strong></td>
-            <td class="center">Yes</td><td class="center">Yes</td>
-            <td class="center">Emulator-tested</td><td class="center">Paused</td>
-          </tr>
-          <tr>
-            <td><strong>Plate</strong></td>
-            <td class="center">Yes</td><td class="center">—</td>
-            <td class="center">—</td><td class="center">—</td>
-          </tr>
-          <tr>
-            <td><strong>Mail</strong></td>
-            <td class="center">Yes</td><td class="center">Planned</td>
-            <td class="center">Preview</td><td class="center">—</td>
-          </tr>
-          <tr>
-            <td><strong>Cells</strong></td>
-            <td class="center">Yes</td><td class="center">—</td>
-            <td class="center">—</td><td class="center">—</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="small">
-      "Emulator-tested" means it builds and runs on an emulated Android 16 device.
-      <strong>Nobody has verified either app on a physical phone yet</strong> — even though
-      the Writer's preview now includes an Android package you can install. "Paused" means the
-      Writer's web version is not being built while it is moved onto the platform's new
-      packages; no preview includes it. macOS is not supported and is not close.
-    </p>
-
-    <h2 id="planned">Further out</h2>
-
-    <p>
-      <strong>Broiler Fond</strong> — "Finance on Demand" — is a planned home-banking app: one
-      program on your own computer that talks directly to your own bank accounts, with nothing
-      passing through the project. It is at the stage of groundwork only. Its own description
-      is blunt: it has no bank connection, no handling of credentials, no payments and no user
-      interface yet, and it is not a registered banking product.
-      <a href="https://github.com/Broiler-Platform/Broiler.Fond">Its repository</a> tracks the
-      plan.
-    </p>
-    <p>
-      <strong>Broiler Code</strong> — an experimental C# editor and human-review workspace — is
-      at the very beginning of development and is not part of the main application lineup.
-      <a href="/applications/code.html">Its status page</a> and
-      <a href="/developers/code.html">developer documentation</a> track that work.
-    </p>
+    <h2 id="planned">Other projects in development</h2>
+    <p><a href="/applications/code.html">Broiler Code</a> combines a desktop C# editor with a human review workspace.
+      <a href="https://github.com/Broiler-Platform/Broiler.Broadplay">Broadplay</a> plays audio and video on Windows.
+      Its Linux and web versions inspect files without playing them.</p>
+    <p><a href="https://github.com/Broiler-Platform/Broiler.Fond">Broiler Fond</a> is a Windows banking prototype.
+      Balance refresh has scripted tests, but no live bank procedure has been qualified.</p>
 
     <div class="dev-strip">
       <div class="dev-text">

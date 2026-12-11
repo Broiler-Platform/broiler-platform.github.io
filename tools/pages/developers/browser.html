@@ -1,4 +1,4 @@
-{"title": "Broiler.Browser — technical detail", "desc": "The browser application repository: platform heads, configurations, generated solutions, the NuGet packages it composes, network and cookies, the command line, CI, and the first preview release.", "nav": "developers"}
+{"title": "Broiler.Browser — technical detail", "desc": "The browser application repository: platform heads, configurations, generated solutions, the NuGet packages it composes, network and cookies, the command line, CI, and preview downloads.", "nav": "developers"}
 ---
 <section class="page-head">
   <div class="wrap">
@@ -14,7 +14,7 @@
     <div class="tag-row" style="margin-top:1.4rem">
       <span class="pill pill-pending">HUMAN_REVIEW pending</span>
       <span class="pill pill-plain">3 heads</span>
-      <span class="pill pill-plain">No submodules — 11 NuGet components</span>
+      <span class="pill pill-plain">NuGet dependencies</span>
       <span class="pill pill-plain">Apache-2.0</span>
     </div>
   </div>
@@ -240,53 +240,12 @@ dotnet test  Broiler.Browser.Tests.slnx -c Release</code></pre>
 
 <h2 id="releases">Releases</h2>
 
-<p>
-  <code>release.yml</code> is dispatch-only. Each run picks the next preview version, builds every
-  head with it, tags the commit <code>browser-v&lt;version&gt;</code> and drafts a GitHub
-  pre-release. <strong>The release stays a draft until someone reviews and publishes it.</strong>
-</p>
-
-<div class="callout callout-warn">
-  <p class="callout-title"><code>browser-v0.1.0-preview.1</code> is a public pre-release</p>
-  <p>
-    The tag was cut on 2026-09-30 at <code>5fff149</code>, whose CI run passed, and the drafted
-    release was published on 2026-09-30:
-    <a href="https://github.com/Broiler-Platform/Broiler.Browser/releases/tag/browser-v0.1.0-preview.1">Broiler Browser 0.1.0-preview.1</a>. <code>HUMAN_REVIEW.md</code> still reads
-    <code>PENDING</code> — a summary, not a repository-level approval — so it was published
-    ahead of the exact-commit review the root roadmap sets as the release gate.
-  </p>
-</div>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Asset</th><th>What it is</th></tr></thead>
-  <tbody>
-    <tr><td><code>…-win-x64.zip</code>, <code>…-linux-x64.zip</code></td><td>One self-contained single-file executable each — the .NET runtime and every assembly in one file. <strong>Not NativeAOT</strong>, as Broiler.Writer's are, because Broiler.JS does not start under NativeAOT. <strong>Not code-signed</strong>, so Windows SmartScreen may ask before the first start.</td></tr>
-    <tr><td><code>…-arm64.apk</code>, <code>….aab</code></td><td>The Android APK for sideloading and the app bundle (arm64 + x86_64), signed with the Broiler release key by <code>eng/sign-android-packages.ps1</code>.</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p>
-  The release optimisations live in the head projects, so CI and a publish from Visual Studio get
-  them too — and the README records what they cost as well as what they buy:
-</p>
-
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Head</th><th>Optimisations</th><th>Measured</th></tr></thead>
-  <tbody>
-    <tr><td>Windows, Linux</td><td>ReadyToRun for a release publish with a runtime identifier; tiered compilation with dynamic PGO</td><td>A script-driven page finishes in 1.46&nbsp;s instead of 2.11&nbsp;s, first render 62&nbsp;ms instead of 273&nbsp;ms; the executable grows to <strong>115&nbsp;MB</strong> from 84&nbsp;MB</td></tr>
-    <tr><td>Android</td><td>Profiled AOT (the SDK's startup profile) for Release, with the partial trimming AOT requires</td><td>Cold start 1.98&nbsp;s instead of 3.15&nbsp;s <em>on the API 36 emulator</em>; APK 10&nbsp;MB instead of 24&nbsp;MB</td></tr>
-  </tbody>
-</table>
-</div>
-
-<p class="small">
-  Nothing is fully trimmed: Broiler.JS reflects over its own members, and one of its assemblies,
-  <code>Broiler.JavaScript.Expressions</code>, declares itself trimmable wrongly. The Android head
-  roots it; without that, every page with a script fails to load there.
-</p>
+<p>Published GitHub preview {{release:browser}}</p>
+<p>The Windows and Linux x64 downloads include self-contained and framework-dependent variants.
+  The latter require the .NET 10 runtime. Android has an ARM64 APK and an app bundle.
+  Desktop executables are unsigned. The release notes list the Android signing certificate.</p>
+<p>The <a href="https://github.com/Broiler-Platform/Broiler.Browser/blob/main/HUMAN_REVIEW.md">pending review summary</a>
+  does not approve the release. Use controlled content only. Broiler.JS is not a security sandbox.</p>
 
 <h2 id="tools">Diagnosing a page</h2>
 

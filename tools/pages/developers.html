@@ -6,8 +6,7 @@
     <h1>Start here</h1>
     <p class="lede">
       Broiler is one dependency graph split across more than twenty repositories, published
-      as reusable .NET&nbsp;10 packages. This page maps it in one screen; everything below
-      goes deeper. The source is the real documentation — this site indexes it.
+      as reusable .NET&nbsp;10 packages. The source is the real documentation — this site indexes it.
     </p>
     <div class="hero-actions" style="margin-top:1.6rem">
       <a class="btn btn-primary" href="https://github.com/Broiler-Platform/Broiler">
@@ -33,8 +32,8 @@
   <tbody>
     <tr><td><strong>Language / runtime</strong></td><td>C# on .NET 10, single-targeted — except Broiler.Unicode, which also targets .NET 8. No third-party runtime dependencies in component packages; the Broiler Mail app uses the third-party MailKit.</td></tr>
     <tr><td><strong>Licence</strong></td><td>Apache-2.0, with inherited HTML Renderer material under BSD 3-Clause, and the Public Suffix List data in Broiler.Net under MPL-2.0.</td></tr>
-    <tr><td><strong>Shape</strong></td><td>19 components and 5 main applications — with Broiler Code (early-stage C# editor &amp; review tool) and Broiler Fond (planned) in their own repositories. The aggregate repository gathers them as git submodules; the repositories themselves consume each other as nuget.org packages.</td></tr>
-    <tr><td><strong>Distribution</strong></td><td>Components ship to nuget.org as <code>0.1.0-preview.N</code> prereleases, each repository advancing its own number — no longer in lockstep. The applications are not packages; the Browser, Writer and Plate have downloadable preview builds, and Code, Mail and Cells have no public release. <a href="/status.html#download">Where to get them →</a></td></tr>
+    <tr><td><strong>Shape</strong></td><td>The aggregate brings together applications, libraries and tools as Git submodules. Applications consume the libraries as NuGet packages.</td></tr>
+    <tr><td><strong>Distribution</strong></td><td>Find <a href="/packages.html#versions">component packages on NuGet</a> and <a href="/status.html#download">GitHub releases</a> for Browser, Writer, Plate and Cells. The <a href="/demo/">Office launcher</a> opens the three browser editions.</td></tr>
     <tr><td><strong>Build</strong></td><td><code>dotnet build</code> against a generated, focused <code>.slnx</code> per product and platform.</td></tr>
     <tr><td><strong>Tests</strong></td><td>xUnit for most components; self-hosted console runners for Graphics, Media and Input; test262 for JavaScript; two independent WPT suites for rendering.</td></tr>
     <tr><td><strong>State</strong></td><td>Preview. Public API unstable, most code not human-reviewed, no security audit. <a href="/status.html">Details →</a></td></tr>
@@ -58,9 +57,10 @@
       <a class="stack-item is-app" href="/applications/writer.html">Broiler.Writer<span>Windows · Linux · Android · WebAssembly</span></a>
       <a class="stack-item is-app" href="/applications/plate.html">Broiler.Plate<span>Windows · Linux · WebAssembly</span></a>
       <a class="stack-item is-app" href="/applications/mail.html">Broiler.Mail<span>Windows · Android · preview</span></a>
-      <a class="stack-item is-app" href="/applications/cells.html">Broiler.Cells<span>Windows · WebAssembly</span></a>
+      <a class="stack-item is-app" href="/applications/cells.html">Broiler.Cells<span>Windows · Linux · Android · WebAssembly</span></a>
       <a class="stack-item is-app is-plan" href="/applications/code.html">Broiler.Code<span>Early development · review tool</span></a>
-      <a class="stack-item is-app is-plan" href="https://github.com/Broiler-Platform/Broiler.Fond">Broiler.Fond<span>Planned</span></a>
+      <a class="stack-item is-app is-plan" href="https://github.com/Broiler-Platform/Broiler.Fond">Broiler.Fond<span>Banking prototype</span></a>
+      <a class="stack-item is-app" href="https://github.com/Broiler-Platform/Broiler.Broadplay">Broiler.Broadplay<span>Media player · Windows playback</span></a>
     </div>
   </div>
   <div class="stack-row">
@@ -69,7 +69,10 @@
       <a class="stack-item" href="/architecture.html#htmlbridge">Broiler.HtmlBridge<span>DOM ↔ renderer ↔ JavaScript</span></a>
       <a class="stack-item" href="https://github.com/Broiler-Platform/Broiler.JSeal">Broiler.JSeal<span>JavaScript engine abstraction</span></a>
       <a class="stack-item" href="/components/ui.html">Broiler.UI<span>Retained-mode toolkit</span></a>
-      <a class="stack-item" href="/components/documents.html">Broiler.Documents<span>RTF · DOCX · ODT · HTML · MD · PDF</span></a>
+      <a class="stack-item" href="/components/documents.html">Broiler.Documents<span>Model · pagination · format codes</span></a>
+      <a class="stack-item" href="/packages.html#documents">Documents.Codecs · Codecs.Pdf<span>Text · spreadsheets · PDF</span></a>
+      <a class="stack-item" href="/packages.html#ui">UI.Extended · UI.Shell<span>Editors · dialogs</span></a>
+      <a class="stack-item" href="/packages.html#hosting">Broiler.Hosting<span>Desktop · Android · web</span></a>
     </div>
   </div>
   <div class="stack-row">
@@ -159,7 +162,7 @@
 <div class="code">
   <div class="code-head"><span class="code-title">the common cases</span><button class="copy-btn" type="button">Copy</button></div>
   <pre><code>dotnet add package Broiler.Layout --prerelease                  # the layout engine alone
-dotnet add package Broiler.UI.All --prerelease                  # the whole UI toolkit
+dotnet add package Broiler.UI.All --prerelease                  # the core Standard controls
 dotnet add package Broiler.Media.Image.Managed --prerelease      # PNG/JPEG/GIF/WebP codecs
 dotnet add package Broiler.Documents.Rtf --prerelease            # one document codec
 dotnet add package Broiler.Graphics --prerelease                 # neutral rendering core
@@ -171,7 +174,7 @@ dotnet add package Broiler.Graphics.Windows --prerelease         # + the Direct2
   <a href="/packages.html">The full package index →</a>
 </p>
 
-<h2 id="components">The eighteen components</h2>
+<h2 id="components">Component guides</h2>
 
 <div class="art-grid">
   <a class="art-tile" href="/components/graphics.html">
@@ -180,7 +183,7 @@ dotnet add package Broiler.Graphics.Windows --prerelease         # + the Direct2
   </a>
   <a class="art-tile" href="/components/ui.html">
     <img src="/assets/img/component-ui.png" alt="" width="72" height="72" loading="lazy">
-    <b>Broiler.UI</b><span>60 packages</span>
+    <b>Broiler.UI</b><span>Controls and themes</span>
   </a>
   <a class="art-tile" href="/components/media.html">
     <img src="/assets/img/component-media.png" alt="" width="72" height="72" loading="lazy">
@@ -188,7 +191,7 @@ dotnet add package Broiler.Graphics.Windows --prerelease         # + the Direct2
   </a>
   <a class="art-tile" href="/components/documents.html">
     <img src="/assets/img/component-documents.png" alt="" width="72" height="72" loading="lazy">
-    <b>Broiler.Documents</b><span>Rich-text codecs</span>
+    <b>Broiler.Documents</b><span>Model and pagination</span>
   </a>
   <a class="art-tile" href="/components/input.html">
     <img src="/assets/img/component-input.png" alt="" width="72" height="72" loading="lazy">
@@ -200,7 +203,7 @@ dotnet add package Broiler.Graphics.Windows --prerelease         # + the Direct2
   </a>
   <a class="art-tile" href="/components.html">
     <img src="/assets/img/app-browser.png" alt="" width="72" height="72" loading="lazy">
-    <b>HtmlBridge · JSeal · Net<br>Native · Regex · Unicode · DateTime</b><span>The newer seven</span>
+    <b>HtmlBridge · JSeal · Net<br>Native · Regex · Unicode · DateTime</b><span>Supporting libraries</span>
   </a>
 </div>
 
@@ -237,9 +240,8 @@ dotnet add package Broiler.Graphics.Windows --prerelease         # + the Direct2
   <div class="card">
     <h3>Failures are published</h3>
     <p>
-      51 open rendering gaps, 84 failing tests in one runner suite, 0% code certified by a
-      named human. Those are on the site because leaving them off would make the rest
-      meaningless.
+      The <a href="/conformance.html">conformance guide</a> lists failures by suite.
+      <a href="/assurance.html#adoption">Human review counts</a> vary by repository and revision.
     </p>
   </div>
 </div>
@@ -282,7 +284,7 @@ dotnet add package Broiler.Graphics.Windows --prerelease         # + the Direct2
     <tr><td>Test suites, corpora, measured results</td><td><a href="/conformance.html">Conformance</a></td></tr>
     <tr><td>Review records and the assurance system</td><td><a href="/assurance.html">Assurance</a></td></tr>
     <tr><td>Open cross-repository work and exit gates</td><td><a href="/roadmap.html">Roadmap</a></td></tr>
-    <tr><td>Every NuGet package, and what is not published</td><td><a href="/packages.html">Packages</a></td></tr>
+    <tr><td>Package families, preview versions and installation</td><td><a href="/packages.html">Packages</a></td></tr>
     <tr><td>Threat surface and preview limits</td><td><a href="/security.html">Security &amp; limits</a></td></tr>
     <tr><td>Every markdown document, by topic</td><td><a href="/docs.html">Documentation index</a></td></tr>
   </tbody>

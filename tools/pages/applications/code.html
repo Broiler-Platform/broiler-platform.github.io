@@ -110,13 +110,13 @@
   project's history — and a pull request can be told which reviews it just invalidated. The
   same code computes the badge in the editor and the number published by the project's
   automation, so the two cannot disagree. A command-line companion,
-  <code>broiler-review assurance</code>, lists, checks and reports the same records without the
+  <code>dotnet tool run hairs -- assurance</code>, lists, checks and reports the same records without the
   editor.
 </p>
 
 <p>
   Broiler Code applies the rule to itself: its own review record reads <strong>pending, with 0 of
-  1,499 relevant units reviewed</strong>.
+  799 relevant units reviewed</strong>.
 </p>
 
 <p>
@@ -150,18 +150,10 @@
 <h2 id="get">Getting it</h2>
 
 <div class="status-band">
-  <h3>No download — and the build is currently broken</h3>
-  <p>
-    Nothing has been released, signed or not. On 17 September the repository switched from
-    carrying its building blocks as copies to downloading them as packages, and its automated
-    build has failed on every change since: the build script still tries to fetch the copies
-    that were removed, so it stops before compiling anything. The last passing build is from
-    8 September.
-  </p>
-  <p style="margin-bottom:0">
-    Until that is fixed, building from the current source is for people prepared to repair it.
-    <a href="/developers/code.html">Technical detail →</a>
-  </p>
+  <h3>Build from source</h3>
+  <p>There is no published GitHub release. Follow the
+    <a href="https://github.com/Broiler-Platform/Broiler.Code">repository instructions</a>
+    for the Windows and Linux builds. Human review is pending.</p>
 </div>
 
 <div class="dev-strip">

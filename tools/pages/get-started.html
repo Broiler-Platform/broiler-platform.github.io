@@ -21,11 +21,9 @@
 <div class="callout callout-info">
   <p class="callout-title">Only want to try the apps? You don't need to build anything</p>
   <p>
-    <a href="/applications/browser.html">Broiler Browser</a>,
-    <a href="/applications/writer.html">Broiler Writer</a> and
-    <a href="/applications/plate.html">Broiler Plate</a> have public GitHub pre-releases — preview
-    builds for evaluation and testing, whose desktop executables are not code-signed. Broiler
-    Code and Broiler Mail have no release at all.
+    <a href="/status.html#download">Download Browser, Writer, Cells or Plate</a> or
+    <a href="/demo/">try Office in the browser</a>. Desktop builds are unsigned.
+    Code and Mail have no public GitHub release.
   </p>
 </div>
 
@@ -35,12 +33,12 @@
 <table>
   <thead><tr><th>Requirement</th><th>Needed for</th></tr></thead>
   <tbody>
-    <tr><td><strong>.NET 10 SDK</strong></td><td>Everything. The repositories are developed against 10.0.400.</td></tr>
+    <tr><td><strong>.NET 10 SDK</strong></td><td>App, library and tool builds. Check the chosen repository for its SDK requirements.</td></tr>
     <tr><td><strong>Git</strong></td><td>Cloning. A single application or component needs a plain clone; the aggregate repository composes the rest as submodules.</td></tr>
     <tr><td><strong>Windows</strong></td><td>The Direct2D backend and the Windows application heads.</td></tr>
     <tr><td><strong>.NET Android workload, JDK 21, Android SDK API 36</strong></td><td>The Android heads.</td></tr>
-    <tr><td><strong><code>wasm-tools</code> workload</strong></td><td>The WebAssembly Writer head and the Broiler Code payload probes.</td></tr>
-    <tr><td><strong>Node.js</strong></td><td>Only for the Broiler.HTML JavaScript-based WPT tooling.</td></tr>
+    <tr><td><strong><code>wasm-tools</code> workload</strong></td><td>The WebAssembly builds of Writer, Cells, Plate and the Office launcher.</td></tr>
+    <tr><td><strong>Node.js</strong></td><td>JavaScript-based WPT tooling and browser smoke tests.</td></tr>
     <tr><td><strong>Python 3 + Playwright</strong></td><td>The real-world render suite and the privacy test pages.</td></tr>
   </tbody>
 </table>
@@ -66,10 +64,9 @@ dotnet build Broiler.Windows.Browser.slnx -c Release</code></pre>
 </p>
 
 <p>
-  To have everything side by side, clone the aggregate repository. It composes
-  <strong>25 repositories</strong> as submodules — the components, the applications, and the
-  newer Layout, HtmlBridge, JSeal, Net, Native, RegEx, DateTime, Unicode, VM, Plate, Mail and
-  Fond repositories.
+  Clone the aggregate repository to work across components. Its
+  <a href="https://github.com/Broiler-Platform/Broiler/blob/main/.gitmodules">submodule list</a>
+  tracks the applications, libraries and website.
 </p>
 
 <div class="code">
@@ -88,9 +85,7 @@ cd Broiler</code></pre>
   <p>
     Between 2026-09-11 and 2026-09-18 every component except Broiler.DOM, which never had any,
     replaced its nested submodules with nuget.org package references, and Writer and Code did the
-    same. At the commits the aggregate pins, none of the 25 records a submodule of its own.
-    Graphics, UI, Writer, Code and Plate still carry a leftover <code>.gitmodules</code> file, but
-    with no submodule commits behind it, so <code>--recursive</code> has nothing extra to fetch.
+    same. The aggregate still tracks each component checkout for development.
   </p>
 </div>
 
@@ -109,32 +104,26 @@ cd Broiler</code></pre>
     <tr><td>Browser applications</td><td><code>Broiler.Browser/Broiler.{Windows,Linux,Android}.Browser.slnx</code></td></tr>
     <tr><td>Writer applications</td><td><code>Broiler.Writer/Broiler.{Windows,Linux,WebAssembly,Android}.Writer.slnx</code></td></tr>
     <tr><td>Broiler Code</td><td><code>Broiler.Code/Broiler.{Windows,Linux}.Code.slnx</code></td></tr>
-    <tr><td>Broiler Plate (viewer)</td><td><code>Broiler.Plate/Broiler.Windows.Plate.slnx</code></td></tr>
+    <tr><td>Broiler Plate (viewer)</td><td><code>Broiler.Plate/Broiler.{Windows,Linux,WebAssembly}.Plate.slnx</code></td></tr>
+    <tr><td>Broiler Cells</td><td><code>Broiler.Cells/Broiler.{Windows,Linux,WebAssembly,Android}.Cells.slnx</code></td></tr>
+    <tr><td>File codecs and CLI</td><td><code>Broiler.Documents.Codecs/Broiler.Documents.Codecs.slnx</code></td></tr>
     <tr><td>Broiler Mail (in development)</td><td><code>Broiler.Mail/Broiler.Mail.slnx</code></td></tr>
-    <tr><td>Hosted Writer</td><td><code>Broiler.Office.Server.slnx</code></td></tr>
-    <tr><td>Rendering and WPT tools</td><td><code>Broiler.Cli.slnx</code>, <code>Broiler.Wpt.slnx</code> — <em>see the warning below</em></td></tr>
-    <tr><td>Developer tooling</td><td><code>Broiler.Tooling.slnx</code> — <em>see the warning below</em></td></tr>
-    <tr><td>Integration tests</td><td><code>Broiler.Tests.slnx</code> — <em>see the warning below</em></td></tr>
+    <tr><td>Office Server</td><td><code>Broiler.Office.Server.slnx</code></td></tr>
+    <tr><td>Rendering and WPT tools</td><td><code>Broiler.Cli.slnx</code>, <code>Broiler.Wpt.slnx</code></td></tr>
+    <tr><td>Developer tooling</td><td><code>Broiler.Tooling.slnx</code></td></tr>
+    <tr><td>Integration tests</td><td><code>Broiler.Tests.slnx</code></td></tr>
     <tr><td>Platform tests</td><td><code>Broiler.{Windows,Linux,WebAssembly,Android}.Tests.slnx</code></td></tr>
-    <tr><td>Performance harnesses</td><td><code>Broiler.Benchmarks.slnx</code> — <em>see the warning below</em></td></tr>
+    <tr><td>Performance harnesses</td><td><code>Broiler.Benchmarks.slnx</code></td></tr>
   </tbody>
 </table>
 </div>
 
 <div class="callout callout-warn">
-  <p class="callout-title">Five root solutions list projects that are no longer there</p>
-  <p>
-    The 2026-09-29 restructuring deleted <code>src/Broiler.HtmlBridge.*</code> from the aggregate
-    (HtmlBridge is its own repository now) and moved the JS and HTML pins past the removal of
-    Broiler.JS's nested <code>Broiler.{DateTime,Regex,Unicode}</code> checkouts and of
-    <code>Broiler.HTML.Headless</code>. The root solutions were not regenerated:
-    <code>Broiler.Cli.slnx</code>, <code>Broiler.Wpt.slnx</code> and
-    <code>Broiler.Tooling.slnx</code> each list 8 projects at paths that do not resolve,
-    <code>Broiler.Tests.slnx</code> 9, and <code>Broiler.Benchmarks.slnx</code> 5. The aggregate
-    has had no CI run on <code>main</code> since March 2026, so no build of them since the
-    restructuring is on record — treat them as unverified. The application solutions and the
-    platform-test solutions above resolve.
-  </p>
+  <p class="callout-title">Check the document codec paths</p>
+  <p>In the 11 December 2026 checkout, <code>Broiler.Cli.slnx</code> and
+    <code>Broiler.Tests.slnx</code> still list Docx, Html, Markdown and Rtf under
+    <code>Broiler.Documents/src</code>. Those projects now live under
+    <code>Broiler.Documents.Codecs/src</code>. Use the codec solution for format work.</p>
 </div>
 
 <p>
@@ -222,15 +211,9 @@ export ANDROID_HOME=/root/android-sdk ANDROID_SDK_ROOT=/root/android-sdk</code><
 <h2 id="tools">The tools</h2>
 
 <div class="callout callout-warn">
-  <p class="callout-title">The aggregate's own tools reference removed paths</p>
-  <p>
-    In the aggregate, <code>src/Broiler.Cli</code> and <code>src/Broiler.Wpt</code> still
-    reference <code>src/Broiler.HtmlBridge.*</code> and <code>Broiler.HTML.Headless</code>, and
-    <code>src/Broiler.DevConsole</code> references <code>src/Broiler.HtmlBridge.Core</code> — none
-    of which exist any more. The WPT, real-world and privacy runners below build or look for those
-    tools. The paths do not resolve, and no build since the restructuring is on record. The
-    working command line is the one in Broiler.Browser.
-  </p>
+  <p class="callout-title">Choose the right checkout</p>
+  <p>The aggregate runners use the component submodules. Broiler.Browser also has a
+    <a href="/developers/browser.html#tools">standalone CLI</a> for page diagnostics.</p>
 </div>
 
 <h3 id="cli">Broiler.Cli — render, evaluate and analyse a page</h3>
@@ -267,7 +250,7 @@ dotnet run --project src/Broiler.Browser.Cli/Broiler.Browser.Cli.csproj -c Relea
 <h3 id="wpt">Broiler.Wpt — the standards runners</h3>
 
 <p class="small">
-  These run from the aggregate root and are affected by the warning above.
+  These run from the aggregate root.
 </p>
 
 <div class="code">
@@ -314,7 +297,7 @@ python scripts/run-real-world-render-tests.py --sites google-search,mediawiki</c
 <p class="small">
   This is an observational weekly/manual suite, not a standards-conformance rate. It writes JSON,
   Markdown, HTML, screenshots and diffs under <code>artifacts/real-world-render-tests</code>. It
-  drives the aggregate's <code>src/Broiler.Cli</code> build, so the warning above applies.
+  drives the aggregate's <code>src/Broiler.Cli</code> build.
 </p>
 
 <h3 id="privacy">Privacy test pages</h3>
@@ -333,34 +316,28 @@ python scripts/run-privacy-test-pages.py --no-reference</code></pre>
 <h3 id="documents-cli">Document round-trips and comparison</h3>
 
 <p>
-  <code>broilerdoc</code> is <code>src/Broiler.Documents.Cli</code> in the Broiler.Documents
-  repository (<code>Broiler.Documents/src/Broiler.Documents.Cli</code> in the aggregate). It
+  <code>broilerdoc</code> is <code>src/Broiler.Documents.Cli</code> in the Broiler.Documents.Codecs
+  repository (<code>Broiler.Documents.Codecs/src/Broiler.Documents.Cli</code> in the aggregate). It
   composes the PDF codec read-only.
 </p>
 
 <div class="code">
-  <div class="code-head"><span class="code-title">broilerdoc, in a Broiler.Documents clone</span><button class="copy-btn" type="button">Copy</button></div>
+  <div class="code-head"><span class="code-title">broilerdoc, in a Broiler.Documents.Codecs clone</span><button class="copy-btn" type="button">Copy</button></div>
   <pre><code>dotnet run --project src/Broiler.Documents.Cli -- --help
 
 broilerdoc roundtrip report.docx --via docx --via odt --via rtf --via html --via markdown
 broilerdoc compare a.docx b.docx --render --continuous --diff diff.png --tolerance 2</code></pre>
 </div>
 
-<h3 id="review-cli">Human review coverage and assurance</h3>
+<h3 id="review-cli">Human review coverage</h3>
 
+<p>From the Broiler.Code checkout, restore the pinned Hairs tool and read the review records.</p>
 <div class="code">
-  <div class="code-head"><span class="code-title">review coverage and per-unit assurance status, from the aggregate root</span><button class="copy-btn" type="button">Copy</button></div>
-  <pre><code>dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -- coverage --root .
-
-dotnet run --project Broiler.Code/src/Broiler.Code.Review.Cli -c Release -- \
-  assurance status --root Broiler.Code</code></pre>
+  <div class="code-head"><span class="code-title">Broiler.Code</span><button class="copy-btn" type="button">Copy</button></div>
+  <pre><code>dotnet tool restore
+dotnet tool run hairs -- coverage --root .</code></pre>
 </div>
-
-<p class="small">
-  The <code>assurance</code> commands — <code>list</code>, <code>insert</code>,
-  <code>generate</code>, <code>check</code>, <code>status</code> — are described on the
-  <a href="/developers/code.html#assurance-cli">Broiler Code developer page</a>.
-</p>
+<p><a href="/developers/code.html#assurance-cli">Review and assurance commands →</a></p>
 
 <h2 id="gotchas">Things that will trip you up</h2>
 

@@ -17,247 +17,54 @@
     <div class="doc">
       <div class="doc-body">
 
-<h2 id="download">Can I download it?</h2>
+<h2 id="download">Downloads and browser previews</h2>
 
-<div class="status-band">
-  <h3>Four of the apps, as early previews — read the small print first.</h3>
-  <p>
-    Since 22 September 2026 the project has published preview builds of the
-    <a href="/applications/writer.html#get">Writer</a> and of
-    <a href="/applications/plate.html#get">Plate</a> as GitHub pre-releases, of <a href="/applications/cells.html#get">Cells</a>, and since
-    30 September 2026 of the <a href="/applications/browser.html#get">Browser</a>. Each describes
-    itself as "a preview build for evaluation and testing, not for production use". There is
-    still <strong>no installer</strong>: the desktop downloads are single files you unzip and
-    run, and the Android one is a package you install by hand.
-  </p>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>App</th><th>What you can get</th><th>Signed?</th><th>Human review</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><strong>Writer</strong></td>
-        <td><a href="https://github.com/Broiler-Platform/Broiler.Writer/releases">0.1.0-preview.5</a>, 30 Sep — Windows, Linux, Android</td>
-        <td>Windows and Linux: <strong>no</strong>. Android: yes, with the Broiler release key.</td>
-        <td><span class="pill pill-risk">No review record</span></td>
-      </tr>
-      <tr>
-        <td><strong>Plate</strong></td>
-        <td><a href="https://github.com/Broiler-Platform/Broiler.Plate/releases">0.1.0-preview.2</a>, 22 Sep — Windows</td>
-        <td><strong>No</strong></td>
-        <td><span class="pill pill-pending">Pending · 0 of 248</span></td>
-      </tr>
-      <tr>
-        <td><strong>Browser</strong></td>
-        <td><a href="https://github.com/Broiler-Platform/Broiler.Browser/releases/tag/browser-v0.1.0-preview.1">0.1.0-preview.1</a>, 30 Sep — Windows, Linux, Android</td>
-        <td>Windows and Linux: <strong>no</strong>. Android: yes, with the Broiler release key.</td>
-        <td><span class="pill pill-pending">Pending · summary only</span></td>
-      </tr>
-      <tr>
-        <td><strong>Mail</strong></td>
-        <td>Preview state — automated builds for Windows and Android (<a href="/applications/mail.html#get">details</a>).</td>
-        <td><strong>No</strong></td>
-        <td><span class="pill pill-pending">Pending · 0 of 420</span></td>
-      </tr>
-      <tr>
-        <td><strong>Cells</strong></td>
-        <td><a href="https://github.com/Broiler-Platform/Broiler.Cells/releases">0.1.0-preview.1</a> — Windows (plus browser edition)</td>
-        <td>—</td>
-        <td><span class="pill pill-risk">No review record</span></td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-  <p style="margin-bottom:0">
-    Unsigned means Windows SmartScreen may warn you before the first start, and that nothing
-    but GitHub vouches for where the file came from.
-  </p>
-</div>
+<p>Choose a version to see its files and release notes on GitHub. Web editions can ship separately.
+  The Office launcher opens Writer, Cells and Plate without a desktop installation.</p>
+
+{{downloads}}
 
 <div class="callout callout-warn">
-  <p class="callout-title">These previews went out ahead of the project's own release plan</p>
-  <p style="margin-bottom:0">
-    The project's roadmap says a release should come from an exact commit that has passed
-    human, dependency, licence, static-analysis and vulnerability review, should build
-    reproducibly, and should be signed. None of that is recorded for any of the four
-    previews: the Browser's review record is a pending summary rather than a review of its code,
-    the Writer has no human-review record at all, Plate's reads pending with nothing reviewed, and the Writer's latest preview was published from a version whose automated
-    tests were failing. Use them to look around, on copies of files that do not matter.
-  </p>
-</div>
-
-<div class="progress-row">
-  <div class="stage done"><b>Done</b><span>Apps that build and run on their supported systems; preview builds of Browser, Writer, Plate, Mail and Cells</span></div>
-  <div class="stage now"><b>In progress</b><span>Human review of the code</span></div>
-  <div class="stage"><b>Next</b><span>Releases that have passed review, built reproducibly and signed</span></div>
-  <div class="stage"><b>Later</b><span>Automatic updates, native installers, a stable 1.0</span></div>
+  <p class="callout-title">Published ahead of full human review</p>
+  <p>These are evaluation builds. The project published them before completing its own
+    release plan. Desktop builds are unsigned. The Browser review is a pending summary,
+    Plate’s review is pending, and Writer and Cells have no repository-level human approval.
+    See the <a href="/assurance.html#records-apps">review records</a>.</p>
 </div>
 
 <h2 id="works">What works today</h2>
 
-<div class="split">
-  <div>
-    <h3 style="margin-top:0">
-      <img src="/assets/img/app-browser.png" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:.4rem">
-      Browser
-    </h3>
-    <ul class="does" style="grid-template-columns:1fr">
-      <li>Loads real websites and renders them with its own engine</li>
-      <li>Address bar, back, forward, reload, stop, home</li>
-      <li>Favourites</li>
-      <li>Forms — text fields, checkboxes, radio buttons, drop-downs, file pickers</li>
-      <li>Runs the page's JavaScript</li>
-      <li>Cookies, while the browser is open</li>
-      <li>Images, and video on Windows</li>
-      <li class="no">Forgets every cookie when you close it</li>
-      <li class="no">No tabs, extensions, sync, bookmarks import or password manager</li>
-      <li class="no">No video calling, WebRTC or WebSockets</li>
-    </ul>
-  </div>
-  <div>
-    <h3 style="margin-top:0">
-      <img src="/assets/img/app-writer.png" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:.4rem">
-      Writer
-    </h3>
-    <ul class="does" style="grid-template-columns:1fr">
-      <li>Open, edit and save DOCX, ODT, RTF, HTML and Markdown</li>
-      <li>Tables, headers and footers in those files are shown</li>
-      <li>Open PDFs for reading, with their pictures, on Windows and Linux</li>
-      <li>Bold, italic, underline, strikethrough, fonts, colours</li>
-      <li>Alignment including justify, lists, indenting, page breaks</li>
-      <li>Insert pictures; zoom from 25&nbsp;% to 400&nbsp;%</li>
-      <li>Reveal-codes view showing exactly what formatting is where</li>
-      <li>Undo, redo, cut, copy, paste, and a prompt before unsaved work is lost</li>
-      <li>Print with live preview across Windows, Linux and Android</li>
-      <li class="no">No creating tables, footnotes, track changes, spell check or mail merge</li>
-    </ul>
-  </div>
-  <div>
-    <h3 style="margin-top:0">
-      <img src="/assets/img/app-plate.png" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:.4rem">
-      Plate
-    </h3>
-    <ul class="does" style="grid-template-columns:1fr">
-      <li>Opens RTF, DOCX, HTML, Markdown and PDF documents</li>
-      <li>Opens PNG, JPEG, GIF, BMP, TIFF and WebP pictures</li>
-      <li>Thumbnail gallery: browse folders with background image decoding and cached previews</li>
-      <li>Zoom, fit to window, select and copy</li>
-      <li class="no">Read-only — no editing or saving, by design</li>
-      <li class="no">One file at a time; no panning around large pictures</li>
-      <li class="no">Windows only</li>
-    </ul>
-  </div>
-  <div>
-    <h3 style="margin-top:0">
-      <img src="/assets/img/app-mail.png" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:.4rem">
-      Mail
-    </h3>
-    <ul class="does" style="grid-template-columns:1fr">
-      <li>One IMAP account, password kept in Windows Credential Manager</li>
-      <li>Receive and read mail, with a preview of formatted (HTML) mail</li>
-      <li>Writing, replying and sending — checked against test servers</li>
-      <li>Preview state on Windows and Android</li>
-      <li class="no">No attachments, folders or search</li>
-      <li class="no">Not tested with any real mail provider; Android newer than Windows, Linux a placeholder</li>
-    </ul>
-  </div>
-  <div>
-    <h3 style="margin-top:0">
-      <img src="/assets/img/app-cells.png" alt="" width="22" height="22" style="vertical-align:-4px;margin-right:.4rem">
-      Cells
-    </h3>
-    <ul class="does" style="grid-template-columns:1fr">
-      <li>A grid of up to 100 × 100 cells, addressed A1 to CV100</li>
-      <li>Edit in place; select rows, columns and ranges; resize rows and columns</li>
-      <li>Open and save CSV files</li>
-      <li class="no">No formulas or calculation — cells hold text</li>
-      <li>Windows preview download and in-browser preview available</li>
-      <li class="no">Windows only for the desktop app</li>
-    </ul>
-  </div>
-</div>
-
-<h2 id="quality">How good is the browser, really?</h2>
-
-<p>
-  Better than you would guess and worse than a shipping browser — and unusually, the project
-  measures it rather than asserting it.
-</p>
-
-<p>
-  It renders Wikipedia, GitHub, MDN, Hacker News, heise and W3C at a fixed window size and
-  compares every pixel against Chrome. One worked example: <code>mediawiki.org</code> started
-  at <strong>38.9%</strong> of pixels matching Chrome and, after fixing roughly twenty
-  underlying engine bugs found that way, reached <strong>82.7%</strong>. That is a real
-  measurement of a real page, not a marketing number — and the remaining 17% is written up
-  too.
-</p>
-
-<p>
-  Against the web's official test suites the picture is the same shape: a lot passing, a
-  documented tail that is not. There are 51 known rendering gaps still open, each with an
-  owner and a description of what is missing.
-</p>
-
-<div class="callout callout-info">
-  <p class="callout-title">Expect broken pages</p>
-  <p style="margin-bottom:0">
-    Sites that lean hard on very recent CSS, on video calling, or on aggressive bot detection
-    will misbehave or fail outright. That is expected at this stage.
-  </p>
-</div>
-
-<h2 id="safe">Is it safe to use?</h2>
-
-<p>
-  Treat it as a preview, not as a browser for your bank.
-</p>
-
 <ul class="checklist">
-  <li><strong>No security audit has been done.</strong> No fuzzing campaign, no dependency scan, no independent review is recorded for any component.</li>
-  <li><strong>The JavaScript engine is not a sandbox.</strong> It does not claim to isolate a hostile web page from the machine the way a mature browser does.</li>
-  <li><strong>Most of the code has not been read by a person yet.</strong> The project tracks this precisely, and the number is currently very low.</li>
-  <li><strong>There is no privacy problem in the sense of data collection</strong> — no accounts, no telemetry, no sign-in — but that is not the same as being hardened against hostile websites.</li>
+  <li><a href="/applications/writer.html">Writer</a> edits text, tables and pictures in page layout.
+    It imports PDFs on desktop and web, but cannot export PDF.</li>
+  <li><a href="/applications/cells.html">Cells</a> supports multiple worksheets, formulas, filters and
+    XLSX, XLS, ODS and CSV files. Each sheet is limited to 100 × 100 cells.</li>
+  <li><a href="/applications/plate.html">Plate</a> opens documents and pictures read-only.
+    Desktop printing and scanning require local services.</li>
+  <li><a href="/applications/mail.html">Mail</a> has unsigned development builds.
+    On Windows you can switch accounts and read saved messages offline.</li>
 </ul>
 
-<p>
-  Practical advice: browse ordinary public pages with it, open your own documents in it, and do
-  not use it for anything sensitive. <a href="/security.html">The full safety statement →</a>
-</p>
+<h2 id="quality">Browser compatibility</h2>
+<p><a href="/applications/browser.html">Browser</a> loads pages, runs scripts and handles forms.
+  Some sites render incorrectly or respond slowly. The <a href="/conformance.html">test results</a>
+  describe specific runs and do not guarantee that a site works in your version.</p>
 
-<h2 id="platforms">Platform by platform</h2>
+<h2 id="safe">Before you test</h2>
+<p>Use controlled pages, trusted files and copies of your work. The JavaScript engine is not
+  a security sandbox. Avoid sensitive data and real mail accounts.
+  <a href="/security.html">Security and limitations →</a></p>
 
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Platform</th><th>State</th><th>Caveats</th></tr></thead>
-  <tbody>
-    <tr>
-      <td><strong>Windows</strong></td>
-      <td><span class="pill pill-ok">Most complete</span></td>
-      <td>The best-developed path. Hardware-accelerated drawing, real system windows for dialogs, video playback. The only platform Plate and Cells run on.</td>
-    </tr>
-    <tr>
-      <td><strong>Linux</strong></td>
-      <td><span class="pill pill-preview">Working preview</span></td>
-      <td>Runs, but much of the drawing still goes through the processor rather than the graphics card, so it is slower. Dialogs stay inside the main window.</td>
-    </tr>
-    <tr>
-      <td><strong>Android</strong></td>
-      <td><span class="pill pill-pending">Emulator only</span></td>
-      <td>Browser and Writer build and run on an emulated Android 16 device. The Writer preview includes a signed package you can install on a phone, but <strong>nobody has verified the apps on a physical phone yet.</strong></td>
-    </tr>
-    <tr>
-      <td><strong>In a web browser</strong></td>
-      <td><span class="pill pill-pending">Paused</span></td>
-      <td>The Writer was built to run inside another browser as a web app, but since 14 September that version is not being built while it moves onto the platform's new packages, and no preview includes it. The Broiler Browser does not run this way — a browser engine inside a browser is a separate project.</td>
-    </tr>
-    <tr>
-      <td><strong>macOS</strong></td>
-      <td><span class="pill pill-planned">Not started</span></td>
-      <td>Needs native windowing, graphics, input, signing and notarization work first.</td>
-    </tr>
-  </tbody>
-</table>
-</div>
+<h2 id="platforms">Which file should I choose?</h2>
+<ul>
+  <li><strong>Windows and Linux x64</strong> — unzip the self-contained build, or choose
+    the smaller framework-dependent ZIP if you have the .NET 10 runtime. Keep its files together.</li>
+  <li><strong>Android</strong> — the ARM64 APK is the installable file. The AAB is an app bundle.
+    Check signing details in the release notes. The existence of a package does not establish
+    that it was tested on a physical phone.</li>
+  <li><strong>Web</strong> — start with <a href="/demo/">Office</a>. Save files separately.
+    Clearing browser data can remove local recovery drafts.</li>
+</ul>
 
 <h2 id="next">What has to happen before a release you can trust</h2>
 
@@ -292,7 +99,7 @@
   <div class="feature">
     <h3>Try it and break it</h3>
     <p>
-      Download the Browser, Writer or Plate preview, and report what
+      Download the Browser, Writer, Cells or Plate preview, and report what
       breaks — bug reports from real use are worth a lot.
       <a href="/get-started.html">How to build →</a>
     </p>

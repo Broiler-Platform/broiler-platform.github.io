@@ -1,0 +1,34 @@
+{
+  "browser": {
+    "tag": "browser-v0.1.0-preview.3",
+    "date": "2026-10-11"
+  },
+  "writer": {
+    "tag": "writer-v0.1.0-preview.22",
+    "date": "2026-12-10"
+  },
+  "writer-web": {
+    "tag": "writer-v0.1.0-preview.22",
+    "date": "2026-12-10"
+  },
+  "cells": {
+    "tag": "cells-v0.1.0-preview.9",
+    "date": "2026-12-10"
+  },
+  "cells-web": {
+    "tag": "cells-v0.1.0-preview.9",
+    "date": "2026-12-10"
+  },
+  "plate": {
+    "tag": "plate-v0.1.0-preview.6",
+    "date": "2026-12-10"
+  },
+  "plate-web": {
+    "tag": "plate-v0.1.0-preview.6",
+    "date": "2026-12-10"
+  },
+  "launcher-web": {
+    "tag": "launcher-web-v0.1.0-preview.7",
+    "date": "2026-12-11"
+  }
+}

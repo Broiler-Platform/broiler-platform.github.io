@@ -60,15 +60,14 @@
 <div class="callout callout-danger">
   <p class="callout-title">What has shipped since, ahead of that gate</p>
   <p>
-    This item is quoted from the aggregate roadmap, which has not changed since 2026-09-10. The
-    repositories have moved without it:
+    Public downloads and human approval are tracked separately.
   </p>
   <ul style="margin-bottom:0">
-    <li>There is no lockstep preview version any more. Every component publishes to nuget.org at its own <code>0.1.0-preview.N</code> — see <a href="/packages.html#versions">Packages</a>.</li>
-    <li>Broiler.VM published eight packages on 2026-09-23 while its <code>HUMAN_REVIEW.md</code> read <code>PENDING</code>.</li>
-    <li><strong>Broiler Writer</strong> has public GitHub pre-releases — <code>0.1.0-preview.3</code>, <code>.4</code> and <code>.5</code>, 2026-09-22 to 2026-09-30 — although the Writer repository has no <code>HUMAN_REVIEW.md</code>. Its Windows and Linux builds are not code-signed; its Android packages are signed with the Broiler release key. <code>preview.5</code> was published from a commit whose CI test jobs, on Linux and on Windows, failed.</li>
-    <li><strong>Broiler Browser</strong> has a public GitHub pre-release, <code>0.1.0-preview.1</code> (2026-09-30), built from a commit whose CI passed. Its desktop builds are not code-signed; its Android packages are signed with the Broiler release key. Its <code>HUMAN_REVIEW.md</code> reads <code>PENDING</code>, as a summary only.</li>
-    <li><strong>Broiler Plate</strong> has a public GitHub pre-release, <code>0.1.0-preview.2</code> (2026-09-22), not code-signed. Its review record, generated on 2026-09-30, reads <code>PENDING</code>, 0 of 248 units.</li>
+    <li>Libraries publish independent <a href="/packages.html#versions">NuGet previews</a>.</li>
+    <li>Broiler.VM published eight packages on 2026-09-23 while its review was pending.</li>
+    <li>Browser, Writer, Plate and Cells have <a href="/status.html#download">GitHub previews</a>.
+      Their desktop downloads are unsigned. The <a href="/demo/">Office launcher</a> opens
+      Writer, Cells and Plate in a browser.</li>
   </ul>
   <p style="margin-top:.8rem;margin-bottom:0">
     None of these publications went through the exit gate above: no exact-commit human review
@@ -262,42 +261,11 @@
   </p>
 </div>
 
-<h2 id="pdf">PDF conversion decision</h2>
+<h2 id="pdf">PDF support</h2>
 
-<p>
-  The standalone process path is retired. Native PDF support is an explicitly composed, in-process
-  <code>Broiler.Documents.Pdf</code> codec, and any reusable graphics, media, document-model or
-  pagination work belongs in its neutral owner.
-</p>
-
-<p>
-  The base slice is implemented — syntax, cross-references, object streams, the
-  Flate/ASCIIHex/ASCII85/RunLength filters, logical text import and a deterministic PDF 1.7 writer
-  — built only from what the repository implements itself, with no third-party runtime dependency
-  and no bundled font or codec asset. Every remaining PDF technology is detected, skipped with its
-  own stable diagnostic, and reachable by composing a reviewed implementation.
-</p>
-
-<div class="callout callout-ember">
-  <p class="callout-title">Exit gate</p>
-  <p style="margin-bottom:0">
-    The obsolete CLI/process path stays absent; the codec stays unpacked and unregistered until
-    the read-preview and write-preview gates pass; and PDF behaviour is advertised only after the
-    implementation, corpus, security, interoperability and clearance gates pass. Enabling PDF in
-    an application head means building the shared contracts first, not referencing the package.
-  </p>
-</div>
-
-<p>
-  That gate, too, is the aggregate roadmap's text, and the owning component has since moved past
-  its first half. Broiler.Documents now packs the codec and its font and image providers and
-  publishes them to nuget.org as preview packages; its
-  <a href="https://github.com/Broiler-Platform/Broiler.Documents/blob/main/docs/pdf-support-roadmap.md">PDF support roadmap</a>
-  says packaging is separate from application readiness. On the application side, the same
-  roadmap records that the Windows and Linux Writer heads register the codec for opening, while
-  its read-preview integration row still lists the exit-gate evidence as outstanding — and those
-  Writer heads are in Writer's public pre-releases.
-</p>
+<p>PDF packages now live in <a href="https://github.com/Broiler-Platform/Broiler.Documents.Codecs.Pdf/blob/main/docs/roadmap.md">Broiler.Documents.Codecs.Pdf</a>.
+  The application decides which services to activate. Writer imports PDFs on desktop and web,
+  Plate displays them and Cells exports the active worksheet. Review and conformance work continues.</p>
 
 <h2 id="components">Component-owned roadmaps</h2>
 
@@ -324,8 +292,9 @@
     <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Native/blob/main/docs/roadmap.md">Broiler.Native</a></td><td>Two open items: validate live graphics and device access on Linux and Android hardware, and publish the initial Native packages before releasing updated consumers (still unticked, although preview packages are on nuget.org)</td></tr>
     <tr><td><a href="/developers/browser.html">Broiler Browser</a></td><td>Cookie support, <a href="https://github.com/Broiler-Platform/Broiler.Browser/blob/main/docs/cookie-support-stage-3.md">staged</a>: stages 1–3 live; stage 4 (script and fetch gates) largely done with open items; stage 5 — third-party cookie settings — not built; stage 6 — persistence — not built, so every cookie ends with the process</td></tr>
     <tr><td><a href="/applications/code.html">Broiler Code</a></td><td>MVP-0, MVP-0.1 (per-declaration review) and Phases 0–3 delivered; later phases toward building ordinary .NET projects, Android and WebAssembly targets, and a stabilized preview</td></tr>
-    <tr><td><a href="/applications/mail.html">Broiler Mail</a></td><td>Version 1, a one-account reader, complete and packaged for Windows x64 with no public provider certified; version 2, sending, under way; versions 3–7 — multiple accounts, everyday mailbox management, sync and offline use, productivity, then Linux and wider availability</td></tr>
-    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Fond/blob/main/docs/roadmap.md">Broiler Fond</a></td><td>A planned homebanking application. Milestone 1 in progress; the host is still an inert development shell — no bank connection, credential handling or graphical UI — and not a registered FinTS product</td></tr>
+    <tr><td><a href="/applications/mail.html">Broiler Mail</a></td><td>Windows supports offline reading, account selection and SMTP. Renderer isolation and platform validation remain open.</td></tr>
+    <tr><td><a href="/applications/cells.html">Broiler Cells</a></td><td>Multiple sheets, same-sheet formulas and workbook conversion. Feature coverage depends on the file format.</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Fond/blob/main/docs/roadmap.md">Broiler Fond</a></td><td>Windows banking prototype. Scripted balance tests do not qualify a live bank connection.</td></tr>
   </tbody>
 </table>
 </div>

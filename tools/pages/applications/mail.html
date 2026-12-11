@@ -1,4 +1,4 @@
-{"title": "Broiler Mail — a small mail app in preview", "desc": "Broiler Mail is a mail app for one account on Windows and Android: receive and read mail over IMAP, render formatted mail, and write and send replies over encrypted connections.", "nav": "apps"}
+{"title": "Broiler Mail — Email client", "desc": "Read IMAP mail, preview formatted messages and send replies over SMTP. Windows development builds support multiple accounts and offline reading.", "nav": "apps"}
 ---
 <section class="app-head">
   <div class="wrap">
@@ -7,15 +7,11 @@
       <div style="flex:1 1 320px">
         <span class="eyebrow">App</span>
         <h1>Broiler Mail</h1>
-        <p class="lede">
-          A small, straightforward mail app for one account, built on the same toolkit as the
-          other Broiler apps. It receives and reads mail over IMAP, renders formatted messages,
-          and supports composing, replying and sending over encrypted connections.
-        </p>
+        <p class="lede">Read IMAP mail, preview formatted messages and send replies over SMTP. Windows development builds support multiple accounts and offline reading.</p>
         <div class="tag-row" style="margin-top:1.2rem;margin-bottom:0">
           <span class="plat on">Windows</span>
           <span class="plat on">Android</span>
-          <span class="pill pill-preview">Preview</span>
+          <span class="pill pill-preview">Development build</span>
         </div>
       </div>
     </div>
@@ -27,98 +23,27 @@
     <div class="doc">
       <div class="doc-body">
 
-<h2 id="does">What it does</h2>
+<h2 id="does">Reading and organising mail</h2>
+<p>In the Windows development build, switch accounts, read downloaded messages offline and
+  choose which folders to keep locally. The HTML reader displays formatted messages without JavaScript.</p>
 
-<p>
-  The project builds Mail in numbered versions, each with one clear outcome. The first — "I can
-  configure one account and read incoming mail" — is implemented.
-</p>
+<h2 id="v2">Writing and sending</h2>
+<p>Compose plain text, reply to one or all recipients, or forward a message.
+  Mail can recover the active draft after restart. You can set separate SMTP credentials
+  and choose whether your provider or Mail stores the sent copy.</p>
 
-<ul class="does">
-  <li>Set up one mail account that uses IMAP, with your provider's settings</li>
-  <li>Keep its password in Windows' own Credential Manager, not in a file</li>
-  <li>Test the connection before you rely on it</li>
-  <li>Receive mail into your inbox, a page at a time, and read it as plain text</li>
-  <li>Leave messages on the server exactly as they were — reading marks nothing</li>
-  <li>Light, dark or system theme, a keyboard shortcut for every tab, and clipboard support</li>
-</ul>
+<h2 id="doesnt">What is still limited</h2>
+<p>Offline downloads work in batches. They do not automatically mirror an entire mailbox.
+  The Linux host is still a placeholder. Windows features may differ on Android.</p>
 
-<h3 id="v2">Writing, replying and formatted mail</h3>
+<h2 id="privacy">Local storage and review</h2>
+<p>Settings → Local mail storage shows usage and offers backup, restore and cleanup.
+  Renderer isolation and human review remain open. Use a test account and trusted messages.</p>
 
-<p>
-  Mail includes a plain-text editor with Reply, Reply all and Forward, sending over an
-  encrypted connection to your provider, and a draft that is saved on your machine and comes
-  back if the app closes. Sending has been checked against test servers the project controls;
-  live testing against public mail providers is still pending.
-</p>
-
-<p>
-  It also renders formatted (HTML) email using Broiler's own renderer. Running that renderer
-  in a separate, locked-down process remains an open hardening step before a final release.
-</p>
-
-<h2 id="doesnt">What it doesn't do yet</h2>
-
-<ul class="does">
-  <li class="no">Sign in to providers that only allow browser-based (OAuth) sign-in — a password or app password is the only option</li>
-  <li class="no">Open or save attachments</li>
-  <li class="no">Keep your mail — messages are held in memory and must be received again after you restart it</li>
-  <li class="no">Folders other than the inbox, search, or offline reading</li>
-  <li class="no">More than one account</li>
-  <li class="no">Run on Linux — that version is a placeholder; the Android version is newer and less tested than Windows</li>
-</ul>
-
-<p class="small">
-  These are deliberate limits of the early versions, not oversights: multiple accounts,
-  attachments, folders, search, offline use and Linux are each a later version on the
-  <a href="https://github.com/Broiler-Platform/Broiler.Mail/blob/main/docs/roadmap.md">Mail roadmap</a>,
-  which gives no dates.
-</p>
-
-<h2 id="privacy">Your mail and your password</h2>
-
-<ul class="checklist">
-  <li>Mail talks only to the mail server you configure. There is no Broiler account and nothing goes to the project.</li>
-  <li>Certificate errors cannot be clicked away, and a connection set up to be encrypted never falls back to sending your password in the clear.</li>
-  <li>Your password is kept in Windows Credential Manager, and changing the server details invalidates it.</li>
-</ul>
-
-<div class="callout callout-warn">
-  <p class="callout-title">Not tested with your provider</p>
-  <p style="margin-bottom:0">
-    The project states that no public mail provider is claimed as certified: testing against a
-    live provider has been deferred. No person has reviewed the code yet either — its review
-    record reads <strong>pending, 0 of 420</strong> relevant units reviewed.
-  </p>
-</div>
-
-<h2 id="get">Getting it</h2>
-
+<h2 id="get">Development builds</h2>
 <div class="status-band">
-  <h3>Preview builds — not yet code-signed</h3>
-  <p style="margin-bottom:0">
-    Broiler Mail is in a working preview state. Automated builds produce unsigned preview
-    packages for Windows (x64 and ARM64) and Android; you can also build directly from the
-    <a href="https://github.com/Broiler-Platform/Broiler.Mail">repository</a> — including
-    a demo mode that shows the whole app with sample messages and no account at all.
-  </p>
-</div>
-
-<div class="dev-strip">
-  <div class="dev-text">
-    <h3>
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-      For developers
-    </h3>
-    <p>
-      A platform-neutral core with Windows and Android hosts on Broiler.UI and Broiler.Hosting, taking
-      every Broiler component from nuget.org. Unlike the rest of the platform it uses one
-      third-party library, MailKit, for the mail protocols.
-    </p>
-  </div>
-  <div class="dev-links">
-    <a class="btn" href="https://github.com/Broiler-Platform/Broiler.Mail">Repository</a>
-  </div>
+  <p>There is no public GitHub release. Automated builds produce unsigned Windows and Android validation packages.
+    The <a href="https://github.com/Broiler-Platform/Broiler.Mail">Mail repository</a> explains how to build and test them.</p>
 </div>
 
 <div class="pager">

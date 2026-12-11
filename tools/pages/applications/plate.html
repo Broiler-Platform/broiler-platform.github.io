@@ -1,4 +1,4 @@
-{"title": "Broiler Plate — a document viewer and folder thumbnail gallery", "desc": "Broiler Plate opens documents (RTF, DOCX, HTML, Markdown, PDF) and pictures (PNG, JPEG, GIF, BMP, TIFF, WebP), and browses folders as a thumbnail gallery. Available for Windows, Linux and in your browser.", "nav": "apps"}
+{"title": "Broiler Plate — Document and image viewer", "desc": "View documents, PDFs and pictures. Browse folders as thumbnail galleries, select text and zoom in on details.", "nav": "apps"}
 ---
 <section class="app-head">
   <div class="wrap">
@@ -7,14 +7,12 @@
       <div style="flex:1 1 320px">
         <span class="eyebrow">App</span>
         <h1>Broiler Plate</h1>
-        <p class="lede">
-          A viewer and folder gallery. It opens documents or pictures and browses folders as a thumbnail gallery — the read-only
-          half of the Writer: the same file readers and the same page, with editing and saving
-          taken out.
-        </p>
+        <p class="lede">View documents, PDFs and pictures. Browse folders as thumbnail galleries, select text and zoom in on details.</p>
         <div class="tag-row" style="margin-top:1.2rem;margin-bottom:0">
-          <span class="plat on">Windows</span><span class="plat on">Linux</span><span class="plat on">Web preview</span>
-          <span class="pill pill-preview">Preview download</span>
+          <span class="plat on">Windows</span>
+          <span class="plat on">Linux</span>
+          <span class="plat on">Web</span>
+          <span class="pill pill-preview">Preview</span>
         </div>
       </div>
     </div>
@@ -26,96 +24,30 @@
     <div class="doc">
       <div class="doc-body">
 
-<h2 id="opens">What it opens</h2>
+<h2 id="opens">Files you can view</h2>
+<p>Open PDF, RTF, DOCX, HTML and Markdown documents, or PNG, JPEG, GIF, BMP, TIFF and WebP pictures.
+  Select and copy document text. Check Notes for items the reader skipped or approximated.</p>
 
-<div class="table-wrap">
-<table>
-  <thead><tr><th>Kind</th><th>Formats</th></tr></thead>
-  <tbody>
-    <tr><td><strong>Documents</strong></td><td>RTF, DOCX, HTML, Markdown and PDF</td></tr>
-    <tr><td><strong>Pictures</strong></td><td>PNG, JPEG, GIF, BMP, TIFF and WebP</td></tr>
-  </tbody>
-</table>
-</div>
+<h2 id="does">Exploring a folder</h2>
+<p>Open a folder, pick a thumbnail with the keyboard or mouse, then return to the same spot in the gallery.
+  Images start fitted to the window. Image and document zoom are separate, from 25% to 400%.</p>
+<p>On Windows and Linux you can print or acquire a scan if the necessary services are installed.
+  PDF permissions may restrict printing. In the web edition you choose files or folders in the browser.</p>
 
-<p>
-  A document looks the same here as it does in the <a href="/applications/writer.html">Writer</a>,
-  because it is drawn by the same control. Plate decides what a file is by looking at its
-  contents first and its name last, so a picture saved with the wrong extension still opens as
-  a picture.
-</p>
+<h2 id="doesnt">Viewing limits</h2>
+<p>Plate is read-only. Use <a href="/applications/writer.html">Writer</a> to edit a document.
+  Opening a file still runs a decoder, so use trusted files while human review is pending.</p>
 
-<h2 id="does">What it does</h2>
-
-<ul class="does">
-  <li>Open a file from the toolbar, the File menu or <kbd>Ctrl</kbd>+<kbd>O</kbd></li>
-  <li>Browse folders with a thumbnail gallery via File → Open folder...: image previews, folder and document tiles, background decoding, and an in-memory cache</li>
-  <li>Navigate galleries using keyboard or mouse, jump with "Up folder", and return with "Back to gallery" keeping scroll position</li>
-  <li>Zoom from 25&nbsp;% to 400&nbsp;% — the same steps as the Writer</li>
-  <li>Fit a picture to the window, which is where every picture starts</li>
-  <li>Select and copy text from a document</li>
-  <li>If a file can't be opened, keep showing what was already there, and say why</li>
-  <li>Notes on anything the file's reader had to approximate</li>
-</ul>
-
-<h2 id="doesnt">What it doesn't do</h2>
-
-<ul class="does">
-  <li class="no">Edit or save anything — that is the Writer's job</li>
-  <li class="no">Open more than one file at a time</li>
-  <li class="no">Move around a picture that is bigger than the window — it is cut off at the edges, with nothing to scroll or pan it yet</li>
-  <li class="no">Play sound or video</li>
-  <li class="no">File management (moving, renaming or deleting files)</li>
-</ul>
-
-<p class="small">
-  The project lists the missing pieces on its roadmap without dates.
-</p>
-
-<div class="callout callout-warn">
-  <p class="callout-title">Opening a file is not risk-free</p>
-  <p style="margin-bottom:0">
-    Reading a document means parsing whatever is inside it, and the code that does that has had
-    no fuzzing, no dependency scan and no independent security audit. The project says plainly
-    that Plate is meant "for evaluation, testing and contribution — not production,
-    security-critical or safety-critical use". Open files you trust.
-  </p>
-</div>
-
-<h2 id="get">Getting it</h2>
+<h2 id="get">Try the preview</h2>
 
 <div class="status-band">
-  <h3>Previews you can download or run in your browser</h3>
-  <p>
-    <a href="https://github.com/Broiler-Platform/Broiler.Plate/releases/tag/plate-v0.1.0-preview.4">Broiler Plate 0.1.0-preview.4</a>
-    is available on GitHub as early previews for evaluation and testing.
-  </p>
-  <ul class="checklist">
-    <li>Zip packages for 64-bit Windows and Linux. Unzip and run — there is nothing to install.</li>
-    <li>It is <strong>not code-signed</strong>, so Windows SmartScreen may ask before the first start.</li>
-    <li>You can also run the web edition via the <a href="/plate/">in-browser Plate preview</a>.</li>
-    <li>No person has reviewed its code yet: its review record reads <strong>pending, 0 of 248</strong> relevant units reviewed.</li>
-  </ul>
-  <p style="margin-bottom:0">
-    <a href="/status.html#download">What "preview" means here →</a>
-  </p>
-</div>
-
-<div class="dev-strip">
-  <div class="dev-text">
-    <h3>
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-      For developers
-    </h3>
-    <p>
-      One Windows head over a shared core, taking the document codecs, the UI toolkit and the
-      graphics stack as versioned NuGet packages. CI builds, tests and publishes a NativeAOT
-      executable, then starts it to check it stays up.
-    </p>
-  </div>
-  <div class="dev-links">
-    <a class="btn" href="https://github.com/Broiler-Platform/Broiler.Plate">Repository</a>
-  </div>
+  <p><a class="btn btn-primary" href="/plate/">Open Plate in your browser</a></p>
+  <p>Web release {{release:plate-web}}</p>
+  <p>GitHub downloads {{release:plate}}</p>
+  <p>For Windows or Linux x64, choose the self-contained ZIP or install .NET 10 for the framework-dependent ZIP.</p>
+  <p>Desktop builds are unsigned. Human review is incomplete. Use trusted test content.
+    <a href="/status.html#download">All previews and limitations</a> ·
+    <a href="https://github.com/Broiler-Platform/Broiler.Plate">Source and documentation</a></p>
 </div>
 
 <div class="pager">

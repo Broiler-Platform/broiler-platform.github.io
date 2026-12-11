@@ -1,170 +1,186 @@
-{"title": "Components — Broiler Platform", "desc": "The nineteen Broiler components: DOM, CSS, Layout, Graphics, Media, Input, HTML, JS, UI, Documents, VM, HtmlBridge, JSeal, Hosting, Net, Native, Regex, DateTime and Unicode. Purpose, packages, dependency direction and release status.", "nav": "developers"}
+{"title": "Components — Broiler Platform", "desc": "Explore the Broiler web engine, UI toolkit, hosting, document codecs and runtime libraries. Find each repository, example package and review record.", "nav": "developers"}
 ---
 <section class="page-head">
   <div class="wrap">
     <p class="crumb"><a href="/developers.html">For developers</a></p>
     <span class="eyebrow">Components</span>
-    <h1>Nineteen components, released independently</h1>
-    <p class="lede">
-      Every reusable part of Broiler is its own repository, with its own solution, its own CI
-      and its own NuGet packages — <code>Broiler.Layout</code>, the last one that lived inside
-      another repository, has had its own since September 2026. An application takes the
-      pieces it needs as packages; nothing is bundled by default, and no abstraction ever
-      references an implementation.
-    </p>
+    <h1>Components of the Broiler platform</h1>
+    <p class="lede">Follow a page from HTML to pixels, or a file from its codec to the editor.
+      Each library has its own source repository. Applications combine the parts they need.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap">
-
     <div class="callout callout-ember">
-      <p class="callout-title">Independent preview versions</p>
-      <p>
-        Component packages are published to nuget.org only, as prereleases, so every install
-        needs <code>--prerelease</code>. They are no longer versioned in lockstep: each
-        repository's publish workflow resolves its own next unused
-        <code>0.1.0-preview.N</code>, and <code>eng/Broiler.Packaging.props</code> is now a
-        floor rather than the version. Consumers pin what they built against — Graphics at
-        preview.7, Media at preview.14 and Documents at preview.21, for example — so there is
-        no single suite version to quote. The <a href="/applications.html">applications</a> are
-        not published as packages.
-      </p>
+      <p class="callout-title">Choosing a version</p>
+      <p>Check <a href="/packages.html#versions">NuGet versions</a> for libraries and
+        <a href="/status.html#download">GitHub releases</a> for applications.
+        A project’s dependency pins can lag behind both.</p>
     </div>
 
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Component</th><th>What it owns</th><th class="nowrap">Packages</th><th class="nowrap">Status</th></tr>
+          <tr><th>Component</th><th>Responsibilities</th><th>Example package</th><th>Human review</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><a href="/components/dom.html"><strong>Broiler.DOM</strong></a></td>
-            <td>Document, node, element, attribute, mutation, range and traversal primitives; HTML tokenization, document and fragment parsing, tree building and serialization</td>
-            <td class="num">2</td>
-            <td><span class="pill pill-pending">Review pending</span></td>
+            <th scope="row"><a href="/components/dom.html">Broiler.DOM</a></th>
+            <td>Document tree, attributes, mutation, ranges and traversal. Broiler.Dom.Html tokenises, parses and serialises HTML.</td>
+            <td><a href="/packages.html#dom">Broiler.Dom</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.DOM/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="/components/css.html"><strong>Broiler.CSS</strong></a></td>
-            <td>CSS syntax, rules, selectors, declarations, values, diagnostics, parsing and serialization; selector matching, cascade, computed values and DOM-facing style services</td>
-            <td class="num">2</td>
-            <td><span class="pill pill-pending">Pending · next preview</span></td>
+            <th scope="row"><a href="/components/css.html">Broiler.CSS</a></th>
+            <td>CSS syntax and values, selector matching, cascade and computed styles for DOM elements.</td>
+            <td><a href="/packages.html#css">Broiler.CSS</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.CSS/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="/components/layout.html"><strong>Broiler.Layout</strong></a></td>
-            <td>Graphics-independent CSS box model and layout engine over the canonical DOM and computed styles</td>
-            <td class="num">1</td>
-            <td><span class="pill pill-pending">Re-review needed</span></td>
+            <th scope="row"><a href="/components/layout.html">Broiler.Layout</a></th>
+            <td>Computes the CSS box tree and layout from the DOM and styles, independently of the graphics backend.</td>
+            <td><a href="/packages.html#layout">Broiler.Layout</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.Layout/blob/main/HUMAN_REVIEW.md">Earlier revision</a></td>
           </tr>
           <tr>
-            <td><a href="/components/graphics.html"><strong>Broiler.Graphics</strong></a></td>
-            <td>Bitmaps, canvas, geometry, colour, deterministic CPU raster, text and fonts, render lists — plus one presentation backend per platform</td>
-            <td class="num">7</td>
-            <td><span class="pill pill-ok">Approved, conditions</span></td>
+            <th scope="row"><a href="/components/graphics.html">Broiler.Graphics</a></th>
+            <td>Bitmaps, canvas, text, CPU rasterisation and render lists with Windows, Linux, Android and WebAssembly backends.</td>
+            <td><a href="/packages.html#graphics">Broiler.Graphics</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.Graphics/blob/main/HUMAN_REVIEW.md">Earlier revision</a></td>
           </tr>
           <tr>
-            <td><a href="/components/media.html"><strong>Broiler.Media</strong></a></td>
-            <td>Image, audio and video decoding, format probing and codec selection behind small abstraction assemblies</td>
-            <td class="num">9</td>
-            <td><span class="pill pill-preview">Preview</span></td>
+            <th scope="row"><a href="/components/media.html">Broiler.Media</a></th>
+            <td>Image, audio and video codecs, format probing, container readers and demultiplexing. Windows playback uses Media Foundation.</td>
+            <td><a href="/packages.html#media">Broiler.Media</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.Media/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="/components/input.html"><strong>Broiler.Input</strong></a></td>
-            <td>Device discovery, lifecycle, timing, bounded delivery, capture leases and diagnostics, with Windows, Linux and Android providers</td>
-            <td class="num">23</td>
-            <td><span class="pill pill-preview">Preview</span></td>
+            <th scope="row"><a href="/components/input.html">Broiler.Input</a></th>
+            <td>Device discovery and capture, keyboards, pointers, touch, pen, text input, cameras, microphones and scanners.</td>
+            <td><a href="/packages.html#input">Broiler.Input</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.Input/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="/components/html.html"><strong>Broiler.HTML</strong></a></td>
-            <td>The modular renderer: parsing, CSS processing, layout integration, painting, image generation and the CLI render tool</td>
-            <td class="num">6</td>
-            <td><span class="pill pill-ok">Approved, conditions</span></td>
+            <th scope="row"><a href="/components/html.html">Broiler.HTML</a></th>
+            <td>Coordinates HTML and CSS processing, layout, painting and image generation. Includes command-line rendering tools.</td>
+            <td><a href="/packages.html#html">Broiler.HTML.Core</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.HTML/blob/main/HUMAN_REVIEW.md">Earlier revision</a></td>
           </tr>
           <tr>
-            <td><a href="/components/js.html"><strong>Broiler.JS</strong></a></td>
-            <td>JavaScript parser, compiler, runtime, built-ins and host integration — compiled to .NET IL at runtime. Takes Broiler.Regex and Broiler.Unicode as packages</td>
-            <td class="num">20</td>
-            <td><span class="pill pill-pending">Review pending</span></td>
+            <th scope="row"><a href="/components/js.html">Broiler.JS</a></th>
+            <td>Parses JavaScript, compiles to .NET IL and supplies built-ins and host bindings. The engine is not a security sandbox.</td>
+            <td><a href="/packages.html#js">Broiler.JavaScript.Engine</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.JS/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="/components/ui.html"><strong>Broiler.UI</strong></a></td>
-            <td>Retained-mode UI: element tree, session, layout protocol, input routing, host and accessibility contracts, and one contract/implementation pair per control</td>
-            <td class="num">60</td>
-            <td><span class="pill pill-pending">Review pending</span></td>
+            <th scope="row"><a href="/components/ui.html">Broiler.UI</a></th>
+            <td>Retained element tree, layout, input routing and accessibility contracts, with Standard and Stage controls.</td>
+            <td><a href="/packages.html#ui">Broiler.UI</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.UI/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="/components/documents.html"><strong>Broiler.Documents</strong></a></td>
-            <td>UI-free rich-text document model, formatting-codes projection, pagination, and the RTF, DOCX, ODT, HTML, Markdown, CSV and PDF codecs — PDF now published as a preview package, with the applications' read/write gates kept</td>
-            <td class="num">11</td>
-            <td><span class="pill pill-preview">Preview</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.UI.Extended">Broiler.UI.Extended</a></th>
+            <td>RichEdit, CodeEditor and FormatCodeView controls, their Standard implementations and RTF integration.</td>
+            <td><a href="/packages.html#ui">Broiler.UI.RichEdit</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.UI.Extended/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="/components/vm.html"><strong>Broiler.VM</strong></a></td>
-            <td>NativeAOT-compatible host for verified bytecode profiles — profile selection, bounded loading, the verification boundary, execution lifecycle, resource authority. Its eight packages were published on 2026-09-23 while its review record read <code>PENDING</code></td>
-            <td class="num">8</td>
-            <td><span class="pill pill-pending">Unaccepted · 0 % reviewed</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.UI.Shell">Broiler.UI.Shell</a></th>
+            <td>File, colour, font, About, print and scan dialogs with host interfaces for printers and scanners.</td>
+            <td><a href="/packages.html#ui">Broiler.UI.FileDialog</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.UI.Shell/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.HtmlBridge"><strong>Broiler.HtmlBridge</strong></a></td>
-            <td>An embeddable HTML control for .NET: a live DOM, a running JavaScript realm, and the host seam — the role WebView2 fills. The named control surface is not written yet; a host composes the pieces itself</td>
-            <td class="num">5</td>
-            <td><span class="pill pill-pending">Review pending</span></td>
+            <th scope="row"><a href="/components/documents.html">Broiler.Documents</a></th>
+            <td>Format-independent document model, pagination, formatting codes, codec contracts and diagnostics.</td>
+            <td><a href="/packages.html#documents">Broiler.Documents</a></td>
+            <td>—</td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.JSeal"><strong>Broiler.JSeal</strong></a></td>
-            <td>The JavaScript Engine Abstraction Layer: engine-neutral contracts with no references at all, and providers over Broiler.JS and the Broiler.VM JavaScript profile</td>
-            <td class="num">3</td>
-            <td><span class="pill pill-pending">Review pending</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Documents.Codecs">Broiler.Documents.Codecs</a></th>
+            <td>Text and spreadsheet codecs for RTF, DOC, DOCX, ODT, HTML, Markdown, CSV, XLS, XLSX and ODS, plus the broilerdoc CLI.</td>
+            <td><a href="/packages.html#documents">Broiler.Documents.Docx</a></td>
+            <td>—</td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.Hosting"><strong>Broiler.Hosting</strong></a></td>
-            <td>The shared desktop and mobile host for the applications: windowing and DPI, clipboard, system theme and high contrast, printing, native input and IME delivery, and the Windows UI Automation bridge — one package per platform</td>
-            <td class="num">3</td>
-            <td><span class="pill pill-preview">Preview · no review record</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Documents.Codecs.Pdf">Broiler.Documents.Codecs.Pdf</a></th>
+            <td>PDF import and export services with optional font and image adapters. Applications choose which operations to expose.</td>
+            <td><a href="/packages.html#documents">Broiler.Documents.Pdf</a></td>
+            <td>—</td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.Net"><strong>Broiler.Net</strong></a></td>
-            <td>A cookie engine, site resolution and a policy-aware HTTP transport, depending only on the .NET base class library. Code under Apache-2.0; the bundled Public Suffix List data under MPL-2.0</td>
-            <td class="num">1</td>
-            <td><span class="pill pill-pending">Pending · 0 of 270 units</span></td>
+            <th scope="row"><a href="/components/vm.html">Broiler.VM</a></th>
+            <td>Verified bytecode execution, profile selection, lifecycle and resource limits. Human review and milestone acceptance remain open.</td>
+            <td><a href="/packages.html#vm">Broiler.VM.Runtime</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.VM/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.Native"><strong>Broiler.Native</strong></a></td>
-            <td>Shared native API bindings for Graphics, Input, Media and Hosting: entry points, ABI structures, COM contracts and library probing. Hardware validation on Linux and Android is still open</td>
-            <td class="num">5</td>
-            <td><span class="pill pill-preview">Preview · no review record</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.HtmlBridge">Broiler.HtmlBridge</a></th>
+            <td>Connects a live DOM to rendering, scripting and the application host for an embedded HTML view.</td>
+            <td><a href="/packages.html#htmlbridge">Broiler.HtmlBridge.Core</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.HtmlBridge/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.RegEx"><strong>Broiler.Regex</strong></a></td>
-            <td>An experimental ECMAScript regular-expression engine for Broiler.JS — a backtracking matcher with a shared step budget</td>
-            <td class="num">1</td>
-            <td><span class="pill pill-pending">Approved for rev. d5b07a0 · source changed since</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.JSeal">Broiler.JSeal</a></th>
+            <td>Engine-neutral scripting contracts with providers for Broiler.JS and the VM JavaScript profile.</td>
+            <td><a href="/packages.html#jseal">Broiler.JSeal</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.JSeal/blob/main/HUMAN_REVIEW.md">Pending</a></td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.DateTime"><strong>Broiler.DateTime</strong></a></td>
-            <td>ISO-8601 / RFC-3339-like date-time values beyond the .NET <code>DateTime</code> year range — expanded and negative years, fixed UTC offsets only</td>
-            <td class="num">1</td>
-            <td><span class="pill pill-pending">Approved for rev. 3decee8 · source changed since</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Hosting">Broiler.Hosting</a></th>
+            <td>Windowing, clipboard, input, printing and accessibility integration. Hosting.Contracts and Hosting.WebAssembly support browser file operations and Canvas events.</td>
+            <td><a href="/packages.html#hosting">Broiler.Hosting.Windows</a></td>
+            <td>—</td>
           </tr>
           <tr>
-            <td><a href="https://github.com/Broiler-Platform/Broiler.Unicode"><strong>Broiler.Unicode</strong></a></td>
-            <td>Unicode property, emoji string-property and CLDR locale-data components used by Broiler.JS. The runtime libraries use committed data; the data tools download Unicode and CLDR data from the internet</td>
-            <td class="num">3</td>
-            <td><span class="pill pill-pending">Approved with conditions for rev. 89f134e · source changed since</span></td>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Net">Broiler.Net</a></th>
+            <td>Cookies, site resolution, HTTP transport policy, MIME types and data URLs.</td>
+            <td><a href="/packages.html#single">Broiler.Net</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.Net/blob/main/HUMAN_REVIEW.md">Pending</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Native">Broiler.Native</a></th>
+            <td>Platform API declarations, ABI structures, COM contracts and library discovery for graphics, input, media and hosting.</td>
+            <td><a href="/packages.html#native">Broiler.Native</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.Native/blob/main/HUMAN_REVIEW.md">Partial</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.RegEx">Broiler.RegEx</a></th>
+            <td>ECMAScript regular-expression matching with a shared step budget.</td>
+            <td><a href="/packages.html#single">Broiler.Regex</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.RegEx/blob/main/HUMAN_REVIEW.md">Earlier revision</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.DateTime">Broiler.DateTime</a></th>
+            <td>Calendar values beyond the .NET year range, including negative years and fixed UTC offsets.</td>
+            <td><a href="/packages.html#single">Broiler.DateTime</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.DateTime/blob/main/HUMAN_REVIEW.md">Earlier revision</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Unicode">Broiler.Unicode</a></th>
+            <td>Unicode properties, emoji sequences, text segmentation and CLDR locale data for the JavaScript engines.</td>
+            <td><a href="/packages.html#unicode">Broiler.Unicode.Properties</a></td>
+            <td><a href="https://github.com/Broiler-Platform/Broiler.Unicode/blob/main/HUMAN_REVIEW.md">Earlier revision</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Data">Broiler.Data</a></th>
+            <td>Managed database engine under development. The source is in preview and awaits human review.</td>
+            <td>Source</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="https://github.com/Broiler-Platform/Broiler.Terminal">Broiler.Terminal</a></th>
+            <td>Design for text-mode output and input in local terminals and over SSH. The repository currently documents the architecture.</td>
+            <td>Design</td>
+            <td>—</td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <p class="small">
-      The first eleven have a page on this site; the last eight link to their repositories.
-      Package counts are the shipping NuGet packages a component publishes to nuget.org, and
-      they are also how the components reach each other — no component builds from a nested
-      checkout of another any more. Review status is summarised from each component's
-      <code>HUMAN_REVIEW.md</code>. An approval covers only the commit it names, and for every
-      approved component above the source has moved on since; see
-      <a href="/assurance.html">Assurance</a> for what each status actually means.
-    </p>
+    <p class="small">Review links lead to the repository records. Earlier decisions cover only their
+      named revision and conditions. A dash means no top-level review record is listed.
+      <a href="/assurance.html">How to read the evidence →</a></p>
 
     <h2 id="direction">Dependency direction at a glance</h2>
 
@@ -219,11 +235,12 @@ Broiler.&lt;App&gt;.&lt;OS&gt; (applications) ──&gt; Broiler.Hosting.&lt;OS&
     <div class="grid grid-2">
       <div class="card">
         <h3>Target .NET 10</h3>
-        <p>No compatibility shims for older runtimes. Platform assemblies target <code>net10.0-windows</code> only where they must. One exception: Broiler.Unicode's three packages target both <code>net8.0</code> and <code>net10.0</code>.</p>
+        <p>No compatibility shims for older runtimes. Platform assemblies target <code>net10.0-windows</code> only where they must. Some Unicode packages target both <code>net8.0</code> and <code>net10.0</code>.</p>
       </div>
       <div class="card">
-        <h3>No third-party runtime dependencies</h3>
-        <p>Image codecs, PDF syntax, regular expressions, Unicode data, networking and the JavaScript engine are implemented in Broiler's own repositories. Test tooling may use external packages; shipping assemblies may not. Broiler.Net bundles the Public Suffix List as data, under MPL-2.0.</p>
+        <h3>Check runtime dependencies</h3>
+        <p>Review the package dependencies and bundled data licences for each component.
+          Broiler.Net includes the Public Suffix List under MPL-2.0.</p>
       </div>
       <div class="card">
         <h3>Trimming- and AOT-friendly, safe code</h3>
@@ -238,7 +255,7 @@ Broiler.&lt;App&gt;.&lt;OS&gt; (applications) ──&gt; Broiler.Hosting.&lt;OS&
     <h2 id="nested">Where the newer components came from</h2>
 
     <p>
-      Most of the seven without a page here are not new code. Three used to ship inside
+      Three libraries used to ship inside
       <a href="/components/js.html">Broiler.JS</a> as nested submodules —
       <code>Broiler.DateTime</code>, <code>Broiler.Regex</code> and <code>Broiler.Unicode</code>
       — and have been promoted to top-level repositories and aggregate submodules of their own.

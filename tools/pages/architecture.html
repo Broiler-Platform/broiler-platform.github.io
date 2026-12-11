@@ -80,12 +80,12 @@
   <thead><tr><th>Tier</th><th>Owns</th><th>Deliberately does not own</th></tr></thead>
   <tbody>
     <tr>
-      <td><strong>Applications</strong><br><span class="small">Browser · Writer · Code · Plate · Mail · Cells</span></td>
+      <td><strong>Applications</strong><br><span class="small">Browser · Writer · Code · Plate · Mail · Cells · Broadplay · Fond</span></td>
       <td>Window and chrome, page/document lifecycle, favourites and recent files, clipboard policy, platform heads</td>
       <td>Rendering, layout, parsing, codecs, control implementations</td>
     </tr>
     <tr>
-      <td><strong>Integration</strong><br><span class="small">HtmlBridge · JSeal · UI · Documents · Hosting</span></td>
+      <td><strong>Integration</strong><br><span class="small">HtmlBridge · JSeal · UI · UI.Extended · UI.Shell · Documents · Documents.Codecs · Documents.Codecs.Pdf · Hosting</span></td>
       <td>JavaScript-facing browser behaviour, the engine-neutral script contracts, retained-mode controls, document codecs and the rich-text model, the shared per-platform application host</td>
       <td>Parallel implementations of the canonical engines below</td>
     </tr>
@@ -197,70 +197,15 @@
 
 <p>
   The aggregate <a href="https://github.com/Broiler-Platform/Broiler">Broiler</a> repository is a
-  composition, not a monolith. It gathers twenty-seven git submodules, each with its own remote
-  under the <code>Broiler-Platform</code> organisation: nineteen components, six applications,
-  Broiler Fond (in development), and <code>Broiler.Terminal</code>, an empty placeholder. Since
-  2026-09-29 no component lives in the aggregate tree any more — the in-tree
-  <code>Broiler.Layout</code>, the Broiler.VM documents and the HtmlBridge sources were deleted
-  and came back as submodules. What remains is the tools and tests under <code>src/</code> and
-  <code>tests/</code>, the cross-component documentation, and the solution files.
-</p>
+  collection of independently maintained repositories. Its
+  <a href="https://github.com/Broiler-Platform/Broiler/blob/main/.gitmodules">submodule manifest</a>
+  names the current checkouts, including the <a href="/components.html">components</a>,
+  applications and this website.</p>
 
-<div class="code">
-  <div class="code-head"><span class="code-title">aggregate layout</span></div>
-  <pre><code>Broiler/
-├── src/                       # tools: CLI, DevConsole, WPT runner, playback
-├── tests/                     # integration and WPT assets
-├── docs/                      # cross-component architecture notes and roadmaps
-├── eng/solutions.json         # solution entry points and platform boundaries
-├── Broiler.*.slnx             # generated workspaces — several now name missing paths
-│
-│   web engine
-├── Broiler.DOM/               # submodule
-├── Broiler.CSS/               # submodule
-├── Broiler.Layout/            # submodule; own repository since 2026-09-09
-├── Broiler.HTML/              # submodule
-├── Broiler.JS/                # submodule
-├── Broiler.RegEx/             # submodule; package Broiler.Regex
-├── Broiler.Unicode/           # submodule
-├── Broiler.DateTime/          # submodule
-│   integration
-├── Broiler.HtmlBridge/        # submodule; out of Broiler.Browser since 2026-09-16
-├── Broiler.JSeal/             # submodule; JavaScript engine abstraction
-├── Broiler.UI/                # submodule
-├── Broiler.Documents/         # submodule
-├── Broiler.Hosting/           # submodule; shared per-platform application host
-│   platform core
-├── Broiler.Graphics/          # submodule
-├── Broiler.Media/             # submodule
-├── Broiler.Input/             # submodule
-├── Broiler.Native/            # submodule; native API bindings
-├── Broiler.Net/               # submodule; cookies, sites, HTTP transport
-├── Broiler.VM/                # submodule; bytecode profile host, unaccepted
-│   applications
-├── Broiler.Browser/           # submodule; browser
-├── Broiler.Writer/            # submodule; word processor
-├── Broiler.Code/              # submodule; Broiler Code, review tool
-├── Broiler.Plate/             # submodule; document and picture viewer
-├── Broiler.Mail/              # submodule; mail app, in development
-├── Broiler.Cells/             # submodule; minimal spreadsheet, in development
-├── Broiler.Fond/              # submodule; homebanking, milestone 1 in progress
-└── Broiler.Terminal/          # submodule; empty placeholder</code></pre>
-</div>
-
-<div class="callout callout-warn">
-  <p class="callout-title">The aggregate itself lags behind its submodules</p>
-  <p>
-    The aggregate's README, <code>docs/</code>, <code>eng/</code>, scripts and every top-level
-    <code>.slnx</code> are unchanged since 2026-09-10. <code>Broiler.Cli.slnx</code>,
-    <code>Broiler.Wpt.slnx</code>, <code>Broiler.Tooling.slnx</code> and
-    <code>Broiler.Tests.slnx</code> still list projects at paths that no longer exist — the
-    removed <code>src/Broiler.HtmlBridge.*</code> projects and the old nested locations inside
-    Broiler.JS and Broiler.HTML — and the tools under <code>src/</code> still reference the
-    removed bridge projects. Whether they build has not been tested; the paths do not resolve.
-    The aggregate has had no CI run on <code>main</code> since March 2026.
-  </p>
-</div>
+<p>The aggregate also owns integration tests, the CLI and WPT tooling, the
+  <a href="https://github.com/Broiler-Platform/Broiler/tree/main/Broiler.Launcher">suite launcher</a>
+  and <a href="https://github.com/Broiler-Platform/Broiler/tree/main/Broiler.Office.Server">Office Server</a>.
+  Office Server hosts the WebAssembly suite locally using ASP.NET Core and Kestrel.</p>
 
 <h3 id="nesting">From nested checkouts to packages</h3>
 
@@ -314,14 +259,9 @@ pwsh scripts/update-solutions.ps1 -Verify    # fail instead of writing — the C
 </div>
 
 <p>
-  The verify form is a CI job in the Browser, Code and Plate repositories, because it is what
-  catches a new <code>ProjectReference</code> that was never folded into a solution; the
-  Writer's README still describes it, but its current workflow no longer runs it. Each solution
-  contains exactly its entry point's transitive closure — and since the components arrive as
-  packages, and a package is not a project a solution lists, that closure is now only the
-  repository's own projects: 2 for the Windows browser head, 3 for the Windows Writer, 6 for the
-  Windows Code head. Broiler Code's CI has been failing since 2026-09-17: its submodules were
-  removed, but its Linux head still references component checkout paths that no longer exist.
+  Verification catches a project reference missing from a generated solution.
+  NuGet dependencies restore separately. See the <a href="/get-started.html#solutions">solution list</a>
+  for the application and platform combinations.
 </p>
 
 <h2 id="configurations">Build configurations</h2>
@@ -393,8 +333,8 @@ pwsh scripts/update-solutions.ps1 -Verify    # fail instead of writing — the C
       <code>JSImport</code>/<code>JSExport</code> Canvas interop gated with
       <code>[SupportedOSPlatform("browser")]</code>. This hosts <em>managed Broiler
       applications</em> in a browser — it is not a port of the HTML/JavaScript engine. The
-      Writer's WebAssembly CI job has been commented out since 2026-09-14, and no release
-      includes a web build.
+      <a href="/demo/">Office launcher</a> opens the published WebAssembly editions
+      of Writer, Cells and Plate. Broiler.Hosting.WebAssembly adapts browser input and Canvas events.
     </p>
   </div>
 </div>
@@ -434,7 +374,7 @@ pwsh scripts/update-solutions.ps1 -Verify    # fail instead of writing — the C
     unaccepted — VM-7, the native artifact form, has an x86-64 backend that executes and an arm64
     backend that only emits. <strong>No milestone is accepted</strong>, because no relevant code
     unit carries a human decision: the generated <code>HUMAN_REVIEW.md</code> reads
-    <code>PENDING</code>, 0 of 5,773 relevant units, and says no package may be published and no
+    <code>PENDING</code>, 0 of 6,081 relevant units, and says no package may be published and no
     RID claimed until that changes. Eight packages — the three core ones and five profile-family
     ones — were published to nuget.org on 2026-09-23 regardless, while it read
     <code>PENDING</code>; the ledger records the publication and moves no row for it. No runtime

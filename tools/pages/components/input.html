@@ -11,8 +11,6 @@
       event construction, browser permissions, encoding and playback all stay outside.
     </p>
     <div class="tag-row" style="margin-top:1.4rem">
-      <span class="pill pill-preview">Consumers pin preview.5</span>
-      <span class="pill pill-plain">23 packages</span>
       <span class="pill pill-plain">Apache-2.0</span>
       <span class="pill pill-info">Privacy-gated capture</span>
     </div>
@@ -27,9 +25,7 @@
 <h2 id="packages">Packages</h2>
 
 <p>
-  23 shipping packages, one per assembly, all at one version and published to nuget.org only.
-  That version is this repository's own preview sequence rather than a suite-wide one: the
-  floor is <code>preview.2</code> and consumers currently pin <code>0.1.0-preview.5</code>.
+  Install the contracts and providers from <a href="/packages.html#input">NuGet</a>.
   <code>Broiler.Input.All</code> is a dependencies-only meta-package over the neutral contracts;
   <strong>platform backends are deliberately separate</strong>, so a consumer takes only the ones
   it runs on.
@@ -42,6 +38,7 @@
     <tr><td><code>Broiler.Input</code></td><td>Device lifecycle, discovery, timing and delivery contracts</td></tr>
     <tr><td><code>Broiler.Input.All</code></td><td>Meta-package over the neutral contracts</td></tr>
     <tr><td><code>Broiler.Input.Camera</code> · <code>.Keyboard</code> · <code>.Microphone</code> · <code>.Mouse</code> · <code>.Pen</code> · <code>.Text</code> · <code>.Touch</code></td><td>Per-kind neutral abstractions</td></tr>
+    <tr><td><code>Broiler.Input.Scanner</code></td><td>Paper sources, scanner capabilities and page leases, with Windows, Linux and Android providers.</td></tr>
     <tr><td><code>Broiler.Input.Legacy</code></td><td>Window-callback compatibility adapter for migration</td></tr>
     <tr><td><code>Broiler.Input.Windows</code> + <code>Broiler.Input.&lt;Kind&gt;.Windows</code></td><td>Windows providers. The keyboard and mouse projects target <code>net10.0-windows</code>; the shared Windows support, camera and microphone projects now target plain <code>net10.0</code>, although the README still describes all of them as <code>net10.0-windows</code></td></tr>
     <tr><td><code>Broiler.Input.Linux</code> + <code>Broiler.Input.&lt;Kind&gt;.Linux</code></td><td>Linux evdev providers</td></tr>

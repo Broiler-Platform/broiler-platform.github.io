@@ -1,4 +1,4 @@
-{"title": "Broiler Cells — a minimal spreadsheet", "desc": "Broiler Cells is a minimal spreadsheet for Windows: a grid of up to 100 by 100 cells with addresses like A1, in-place editing, row and column selection and resizing, and CSV files. A preview you can download.", "nav": "apps"}
+{"title": "Broiler Cells — Spreadsheet", "desc": "Edit multi-sheet workbooks, calculate with formulas and export a worksheet to PDF. Open XLSX, XLS, ODS and CSV files.", "nav": "apps"}
 ---
 <section class="app-head">
   <div class="wrap">
@@ -7,14 +7,13 @@
       <div style="flex:1 1 320px">
         <span class="eyebrow">App</span>
         <h1>Broiler Cells</h1>
-        <p class="lede">
-          The newest and smallest app in the family: a grid you can type into, with every cell
-          named by its column and row, saved as a plain CSV file. A spreadsheet without the
-          formulas — deliberately.
-        </p>
+        <p class="lede">Edit multi-sheet workbooks, calculate with formulas and export a worksheet to PDF. Open XLSX, XLS, ODS and CSV files.</p>
         <div class="tag-row" style="margin-top:1.2rem;margin-bottom:0">
           <span class="plat on">Windows</span>
-          <span class="pill pill-preview">Preview download</span>
+          <span class="plat on">Linux</span>
+          <span class="plat on">Android</span>
+          <span class="plat on">Web</span>
+          <span class="pill pill-preview">Preview</span>
         </div>
       </div>
     </div>
@@ -26,95 +25,38 @@
     <div class="doc">
       <div class="doc-body">
 
-<h2 id="does">What it does</h2>
+<h2 id="does">Working with a workbook</h2>
 
-<p>
-  Cells was built in three small, numbered versions — show cells, edit cells, then label
-  rows and columns — and all three are implemented, plus a menu bar and CSV files on top.
-  That is where its roadmap ends.
-</p>
-
+<p>Add or rename sheets using the tab bar. Each sheet has 100 rows and 100 columns,
+  from <code>A1</code> to <code>CV100</code>. Paste tab-separated values or a copied HTML table into the grid.</p>
 <ul class="does">
-  <li>A sheet of up to 100 rows by 100 columns, labelled A–CV and 1–100</li>
-  <li>The address of the cell you are on, such as A1 or B2, always shown</li>
-  <li>Type to replace a cell, or double-click or press F2 to edit it in place; Enter keeps the change, Escape drops it</li>
-  <li>Move with the arrow keys, Tab, Page Up and Page Down, the mouse wheel and the scrollbars</li>
-  <li>Click a row number or column letter to select it; Shift and Ctrl extend the selection, and dragging selects a range or a rectangle of cells</li>
-  <li>Drag the edge of a row or column to resize it; double-click a column edge to fit its contents</li>
-  <li>New, Open, Save and Save as for CSV files, with the usual keyboard shortcuts</li>
-  <li>Text with commas, quotes and several lines in one cell survives the round trip through CSV</li>
+  <li>Enter <code>=SUM(B2:B10)</code> to total a column, or use <code>AVERAGE</code> and <code>IF</code>.</li>
+  <li>Format dates, percentages and currency. Highlight duplicates or apply a colour scale.</li>
+  <li>Sort on several columns, filter rows, validate entries and freeze panes.</li>
+  <li>Merge cells, adjust borders, add notes and export the current sheet as PDF.</li>
 </ul>
 
-<h2 id="doesnt">What it doesn't do</h2>
+<h2 id="doesnt">File and formula limits</h2>
+<p>Use XLSX or ODS for multiple sheets and supported formatting. Unencrypted XLS workbooks
+  use the older BIFF8 format. Some formulas and styles cannot be saved as XLS.
+  CSV saves only the current sheet’s text. Formulas can refer to cells and ranges on the same sheet.</p>
+<p>Imports that exceed the grid limit are rejected. Work on a copy, especially when testing
+  <a href="https://github.com/Broiler-Platform/Broiler.Cells/blob/main/docs/spreadsheet-file-support.md">format conversion</a>.</p>
 
-<ul class="does">
-  <li class="no">Formulas, sums or any calculation — cells hold text</li>
-  <li class="no">Formatting, charts, several sheets, or spreadsheet formats other than CSV</li>
-  <li class="no">Sheets larger than 100 × 100</li>
-  <li class="no">Run anywhere but Windows</li>
-</ul>
+<h2 id="footprint">Local recovery in the browser</h2>
+<p>Office → Recovery manages checkpoints in this browser. A draft preserves only the visible sheet’s text.
+  Save the workbook separately to keep other sheets, formatting and formulas.</p>
 
-<p class="small">
-  The same grid control is meant to be reusable — for example so the Writer could one day embed
-  a small table. The project calls that a design consideration, not a promise.
-</p>
-
-<h2 id="footprint">Footprint &amp; resources</h2>
-
-<p>
-  Measured on <strong>Windows&nbsp;11 (NativeAOT)</strong> — no separate .NET runtime required:
-</p>
-
-<div class="stats" style="margin:1.2rem 0 1.8rem">
-  <div class="stat">
-    <span class="stat-num accent">7&nbsp;MB</span>
-    <span class="stat-label">Download size</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">17&nbsp;MB</span>
-    <span class="stat-label">Executable size</span>
-  </div>
-  <div class="stat">
-    <span class="stat-num">27&nbsp;MB</span>
-    <span class="stat-label">Private working set (own RAM) after start</span>
-  </div>
-</div>
-
-<h2 id="get">Getting it</h2>
+<h2 id="get">Try the preview</h2>
 
 <div class="status-band">
-  <h3>A preview you can download</h3>
-  <p>
-    <a href="https://github.com/Broiler-Platform/Broiler.Cells/releases">Broiler Cells preview builds</a>
-    are available on GitHub as early previews for evaluation and testing.
-  </p>
-  <ul class="checklist">
-    <li>Available for Windows as an unzip-and-run NativeAOT package (7&nbsp;MB download, 17&nbsp;MB executable, 27&nbsp;MB private working set after start on Windows&nbsp;11).</li>
-    <li>It is <strong>not code-signed</strong>, so Windows SmartScreen may ask before the first start.</li>
-    <li>You can also run the web edition via the <a href="/cell/">in-browser Cell preview</a>.</li>
-  </ul>
-  <p style="margin-bottom:0">
-    <a href="/status.html#download">What "preview" means here →</a>
-  </p>
-</div>
-
-<div class="dev-strip">
-  <div class="dev-text">
-    <h3>
-      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-      For developers
-    </h3>
-    <p>
-      Two platform-neutral libraries — the sheet model and CSV serializer
-      (<code>Broiler.Cells.Core</code>) and the reusable cell control
-      (<code>Broiler.Cells.Controls</code>) — and a Windows head, on
-      Broiler.UI, Broiler.Hosting and the Direct2D backend. CSV goes through
-      <code>Broiler.Documents.Csv</code>. Every Broiler component comes from nuget.org.
-    </p>
-  </div>
-  <div class="dev-links">
-    <a class="btn" href="https://github.com/Broiler-Platform/Broiler.Cells">Repository</a>
-  </div>
+  <p><a class="btn btn-primary" href="/cell/">Open Cells in your browser</a></p>
+  <p>Web release {{release:cells-web}}</p>
+  <p>GitHub downloads {{release:cells}}</p>
+  <p>For Windows or Linux x64, choose the self-contained ZIP or install .NET 10 for the framework-dependent ZIP. Android users can install the ARM64 APK. Emulator testing alone does not establish physical-device support.</p>
+  <p>Desktop builds are unsigned. Human review is incomplete. Use trusted test content.
+    <a href="/status.html#download">All previews and limitations</a> ·
+    <a href="https://github.com/Broiler-Platform/Broiler.Cells">Source and documentation</a></p>
 </div>
 
 <div class="pager">

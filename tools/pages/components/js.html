@@ -114,13 +114,10 @@
 <h2 id="packages">Packages</h2>
 
 <p>
-  Broiler.JS publishes to <strong>nuget.org and nowhere else</strong> — there is no GitHub
-  Packages feed and no per-feed switch in the build. The public API reference lists twenty
-  packages, from <code>Broiler.JavaScript.All</code> down to <code>.Storage</code> and the
-  portable compiler, and every package in the solution ships at one version. The version in
-  <code>eng/Broiler.Packaging.props</code> is a floor: a publish takes one past the highest
-  preview number the repository has ever spent, counting both nuget.org and its own
-  <code>v*</code> tags. The latest tag is <code>v0.1.0-preview.5</code>.
+  The <code>Broiler.JavaScript.Engine</code> package supplies the embeddable engine.
+  Use <code>Broiler.JavaScript.All</code> for the broader package set.
+  See the <a href="/packages.html#versions">NuGet version table</a> and the
+  <a href="https://github.com/Broiler-Platform/Broiler.JS/blob/main/docs/public-api.md">public API reference</a>.
 </p>
 
 <p>
@@ -146,7 +143,7 @@
 <table>
   <thead><tr><th>Component</th><th>Role, and how Broiler.JS uses it</th><th>Review</th></tr></thead>
   <tbody>
-    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.RegEx"><code>Broiler.Regex</code></a></td><td>ECMAScript-compatible regular expressions. Referenced as the <code>Broiler.Regex</code> package. Resource-exhaustion risk from large or adversarial input remains <em>despite</em> a step budget.</td><td><span class="pill pill-pending">Approval covers 2026-07-01 only</span> Approved for preview for commit <code>d5b07a0</code> (2026-07-01), and the record says any source change after it invalidates the approval — the engine source has changed since. The new per-unit record reads <code>PENDING</code>, 0 of 222 relevant units reviewed.</td></tr>
+    <tr><td><a href="https://github.com/Broiler-Platform/Broiler.RegEx"><code>Broiler.Regex</code></a></td><td>ECMAScript-compatible regular expressions. Referenced as the <code>Broiler.Regex</code> package. Resource-exhaustion risk from large or adversarial input remains <em>despite</em> a step budget.</td><td><span class="pill pill-pending">Approval covers 2026-07-01 only</span> Approved for preview for commit <code>d5b07a0</code> (2026-07-01), and the record says any source change after it invalidates the approval — the engine source has changed since. The new per-unit record reads <code>PENDING</code>, 0 of 384 relevant units reviewed.</td></tr>
     <tr><td><a href="https://github.com/Broiler-Platform/Broiler.DateTime"><code>Broiler.DateTime</code></a></td><td>ISO-8601/RFC-3339-like date-time values beyond the .NET year range, with fixed UTC offsets only. <strong>Broiler.JS no longer references it at all.</strong></td><td><span class="pill pill-pending">Approval covers 2026-07-01 only</span> Approved for preview for commit <code>3decee8</code> (2026-07-01); the source has changed since. Per-unit record: <code>PENDING</code>, 0 of 64.</td></tr>
     <tr><td><a href="https://github.com/Broiler-Platform/Broiler.Unicode"><code>Broiler.Unicode</code></a></td><td>Unicode property, emoji string-property and CLDR locale data. Referenced as the <code>Broiler.Unicode.Cldr.LocaleData</code> package. Runtime libraries use committed data; the developer-operated data tools download Unicode/CLDR data and require review for refreshes.</td><td><span class="pill pill-pending">Approval covers 2026-07-01 only</span> Approved with conditions for commit <code>89f134e</code> (2026-07-01); the source has changed since. No per-unit record.</td></tr>
   </tbody>
